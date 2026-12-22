@@ -57,12 +57,15 @@ test("the main action always starts setup, with an optional illustrated guide be
         d.defaultView.Node.DOCUMENT_POSITION_FOLLOWING,
     );
     assert.ok(d.querySelector('[data-do="guide-prev"]').disabled);
-    const pages = id === 0 ? 8 : 3;
+    const pages = id === 0 ? 8 : id === 2 ? 5 : 4;
     for (let i = 1; i <= pages; i++) {
       has("Step " + i + " of " + pages);
       assert.ok(d.querySelector(".picture > *"));
       assert.ok(d.querySelector(".slide p").textContent.length > 0);
-      assert.equal(d.querySelector(".slide button"), null);
+      assert.equal(
+        d.querySelector('.slide button:not([data-do^="example-"])'),
+        null,
+      );
       if (i === pages) has("Read again");
       click("guide-next");
     }
@@ -73,7 +76,8 @@ test("the main action always starts setup, with an optional illustrated guide be
     assert.equal(run("seenWords.size"), count);
     assert.equal(run("match.endAt"), 0);
     start.click();
-    if (id === 0 || id === 1) {
+    if (id <= 2) {
+      if (id === 2) has("Host The Fine Print");
       if (id === 1) has("Host Damage Control");
       has("Create room & show QR");
       assert.equal(d.querySelector("#room-key"), null);
@@ -109,7 +113,10 @@ test("the offline download teaches the real shared-phone game", (t) => {
   has("Hold up three for the van");
   assert.equal(d.querySelectorAll(".fingerKey span").length, 4);
   click("guide-next");
-  has("Step 3 of 3");
+  has("Step 3 of 4");
+  click("guide-next");
+  has("Bike empty · Walk +3");
+  has("Bike taken · Walk +1");
   click("hands");
   has("Score round");
 });
@@ -774,5 +781,361 @@ test("Getaway teaches the diamond, police, betrayal, agenda and finale on all en
     click("guide-next");
     has("3 − 2 = 1 each");
     assert.equal(run("votes.size"), 0);
+  }
+});
+test("interactive guide choices teach the consequences without starting play", (t) => {
+  for (const [game, first, second] of [
+    [0, "You fill the third seat", "both get 0"],
+    [1, "five seconds", "costs nothing"],
+    [7, "Tap Got it!", "Tap Pass for 0"],
+    [8, "up to eight", "Swap once"],
+  ]) {
+    const { run, click, d, has } = session(t, site);
+    click("open-" + game);
+    click("example-0");
+    has(first);
+    click("example-1");
+    has(second);
+    click("guide-next");
+    assert.equal(d.querySelector(".worked [role=status]"), null);
+    if (game === 0) {
+      click("guide-4");
+      click("example-0");
+      has("Both traitors get 0");
+      click("guide-6");
+      click("example-1");
+      has("steal the diamond");
+      has("Bo keeps it");
+    } else if (game === 1) {
+      click("example-1");
+      has("No stars would lose 1");
+      click("guide-next");
+      has("25 seconds");
+      click("guide-next");
+      has("Unplayed evidence");
+      has("Ties share");
+    } else {
+      click("guide-next");
+      click("example-1");
+      has(game === 7 ? "This turn earns 2" : "Yes records a question");
+      click("guide-next");
+      has(game === 7 ? "Three rounds · Six turns" : "Total 4");
+    }
+    assert.equal(run("match.endAt+seenWords.size+votes.size"), 0);
+    assert.equal(run("room"), undefined);
+    assert.equal(run("onlineChoice"), null);
+  }
+});
+test("Fine Print teaches a complete switch, costs, and vote timing on the shelf and both lobby seats", (t) => {
+  for (const entry of ["host", "guest", "shelf"]) {
+    const { run, click, has, d } = session(
+      t,
+      site +
+        (entry === "guest"
+          ? "#room=FRESH234&fine=1"
+          : entry === "host"
+            ? "#fine"
+            : ""),
+    );
+    if (entry === "shelf") click("open-2");
+    else {
+      has("The Fine Print");
+      if (entry === "guest")
+        assert.equal(d.querySelector("#room-key").value, "FRESH234");
+      run(
+        'room={uid:"' +
+          entry +
+          '",code:"FRESH234",now:()=>50};table={created:1,size:2,edition:7,stock:0,seats:{1:"host",2:"guest"},players:{host:"Sam",guest:"Jo"}};go("room")',
+      );
+    }
+    has("Lock favourite");
+    click("example-1");
+    has("Jo has your interest");
+    click("guide-next");
+    has("OTHER power");
+    click("example-0");
+    has("warehouse");
+    run("render(false)");
+    has("warehouse");
+    click("guide-next");
+    has("first use is free");
+    click("guide-next");
+    has("Jo +3 · Sam +0");
+    has("Lock purchase");
+    has("Lock prediction");
+    click("example-1");
+    has("No switch bonus");
+    click("example-0");
+    has("1 for selling");
+    click("guide-next");
+    has("40 seconds");
+    has("No final buyers means no points");
+    has("Ties share");
+    assert.equal(run("contractChoice"), null);
+    assert.equal(run("votes.size+deals.size"), 0);
+  }
+});
+test("Fine Print seller and buyer controls, hidden choices, forecast zero and reconnect", async (t) => {
+  const { run, click, has, d } = session(t, site);
+  run(
+    'var sent=[];room={uid:"a",code:"FRESH234",now:()=>100,verdict:async(...args)=>{sent.push(args)}};table={edition:7,stock:0,size:3,created:1,seats:{1:"a",2:"b",3:"c"},players:{a:"Sam",b:"Jo",c:"Ari"},turn:1,starts:{1:10,2:50},ends:{}};connected=true;deals.set("a",{1:1,2:9});go("room")',
+  );
+  has("Lock catch");
+  has("Secretly ruin B");
+  has("Your knees play a drum solo.");
+  assert.ok(d.querySelector("[data-do=sign]").disabled);
+  click("contract-9");
+  click("sign");
+  await Promise.resolve();
+  assert.equal(run("JSON.stringify(sent)"), "[[1,9]]");
+  run("table.locks={a:1};render()");
+  has("Sealed");
+  assert.ok(!d.querySelector(".fpPick"));
+  run('room.uid="c";contractChoice=null;render()');
+  has("Lock favourite");
+  assert.ok(!d.querySelector("#app").textContent.includes("drum solo"));
+  run("table.ends[1]=99;votes.set(1,{a:1,b:2,c:1});render()");
+  has("Your knees play a drum solo.");
+  has("Both sellers get this twist");
+  run("table.turn=2;render()");
+  has("Lock purchase");
+  has("You liked A");
+  run('room.uid="a";render()');
+  click("contract-0");
+  click("sign");
+  await Promise.resolve();
+  assert.equal(run("JSON.stringify(sent[1])"), "[2,0]");
+  run("table.ends[2]=100;votes.set(2,{a:0,b:1,c:2});render()");
+  has("Ari · A → B");
+  has("Predicted 0");
+  has("Switch +1");
+  assert.deepEqual(
+    [...d.querySelectorAll(".dcRow strong")].map((e) => e.textContent),
+    ["+1", "+3"],
+  );
+  run("votes.clear();render()");
+  has("Opening contracts");
+  run("votes.set(1,{b:2,c:1});votes.set(2,{a:1,c:1});render()");
+  has("No catch locked");
+  has("No forecast");
+});
+test("All group sizes rotate fairly across ten matches without reusing powers or private choices", async (t) => {
+  const { run } = session(t, site);
+  const { clauseHand } = await import("../multiplayer/protocol.ts");
+  for (const [deck, count] of [
+    ["powers", 240],
+    ["penalties", 480],
+    ["exceptions", 24],
+  ]) {
+    const cards = Array.from(run(deck), (s) =>
+      s.toLowerCase().replace(/[^a-z0-9]/g, ""),
+    );
+    assert.ok(cards.every(Boolean));
+    assert.equal(cards.length, count);
+    assert.equal(new Set(cards).size, count);
+  }
+  for (let size = 3; size <= 8; size++) {
+    const ids = Array.from({ length: size }, (_, i) => "p" + i);
+    const hands = ids.map((_, i) => clauseHand(i + 1));
+    const used = new Set(),
+      seen = new Set();
+    for (let m = 0; m < 10; m++) {
+      const positions = ids.map(() => []);
+      for (let i = 0; i < size; i++) {
+        const n = 2 * (m * size + i) + 1;
+        const roles = run("rosterFor(" + JSON.stringify(ids) + "," + n + ")");
+        assert.equal(roles.buyers.length, size - 2);
+        assert.equal(roles.series, m);
+        for (const p of run("powerPair({created:771,stock:119}," + n + ")")) {
+          assert.ok(p >= 0 && p < 240 && !seen.has(p));
+          seen.add(p);
+        }
+        roles.sellers.forEach((id, side) => {
+          const seat = ids.indexOf(id);
+          positions[seat].push(side);
+          for (const key of run("handKeys(" + m + "," + side + ")")) {
+            const id = hands[seat][key];
+            assert.ok(id >= 1 && id <= 480 && !used.has(id));
+            used.add(id);
+          }
+        });
+      }
+      for (const turns of positions) assert.deepEqual(turns.sort(), [0, 1]);
+    }
+  }
+});
+test("A seller gets at most one conversion bonus, no bonus on empty ballots, and nothing for a missed catch", (t) => {
+  const { run } = session(t, site);
+  const score = (a, b) =>
+    Array.from(
+      run(
+        'settle(rosterFor(["a","b","x","y","z"],1),' +
+          JSON.stringify(a) +
+          "," +
+          JSON.stringify(b) +
+          ")",
+      ),
+      (r) => r.points,
+    );
+  const first = { a: 1, b: 2, x: 1, y: 1 };
+  assert.deepEqual(score(first, { a: 0, b: 3, x: 2, y: 2, z: 2 }), [1, 5]);
+  assert.deepEqual(score(first, { a: 0, b: 0 }), [0, 0]);
+  assert.deepEqual(score({ a: 1, x: 1 }, { b: 1, x: 2 }), [0, 0]);
+  assert.deepEqual(score(first, { z: 2 }), [0, 1]);
+});
+// Required explanations must survive a reader skipping every optional example.
+// Keep these outcomes independent of the template that renders each lesson.
+const essentialLessons = new Map([
+  [
+    0,
+    [
+      "exactly three",
+      "five rounds",
+      "Lock Van within 60 seconds",
+      "No lock means zero",
+      "one short",
+      "secret agenda",
+      "+5 at the end",
+      "Dev’s bike",
+      "+1 next time",
+      "From round 2",
+      "Double Cross before locking",
+      "one use even if the ride fails",
+      "Both 0 · Bo +4",
+      "private police tip",
+      "3 − 2 = 1 each",
+      "can bluff",
+      "walking alone",
+      "Steal the diamond",
+      "only person to use Double Cross",
+      "free use just this round",
+      "Bo 0 → ◆ Sam +6",
+      "random scorer",
+      "Vehicles pay double",
+      "Agenda +5 · Diamond +5 · Total 29",
+      "Ties share",
+    ],
+  ],
+  [
+    1,
+    [
+      "Host goes first",
+      "Try the other scandal",
+      "Bring a lawyer before",
+      "Go live",
+      "make up an excuse",
+      "Drop evidence",
+      "five seconds",
+      "four between interruptions",
+      "once per match for +2",
+      "−1 if you get none",
+      "halfway twist",
+      "25 seconds",
+      "lock a star",
+      "can’t vote for yourself",
+      "Jo ★ +3",
+      "35 seconds",
+      "50–75 seconds",
+      "Unplayed evidence",
+      "missed vote",
+      "Ties share",
+    ],
+  ],
+  [
+    2,
+    [
+      "Two sellers",
+      "Lock favourite",
+      "OTHER power",
+      "Lock catch",
+      "same twist",
+      "Start final vote",
+      "Lock purchase",
+      "Lock prediction",
+      "1 per sale",
+      "Jo +3 · Sam +0",
+      "prediction of zero",
+      "sells twice",
+      "40 seconds",
+      "You score zero",
+      "A missed first vote",
+      "No final buyers",
+      "Ties share",
+    ],
+  ],
+  [
+    7,
+    [
+      "two teams",
+      "forehead",
+      "Start 45 seconds",
+      "Got it for 1 point",
+      "Tap Pass for zero",
+      "Take the dare once",
+      "4 or 5 right for +2",
+      "lose 1, minimum zero",
+      "Sounds allowed",
+      "One clue word per guess",
+      "unfinished card earns zero",
+      "correct the recap",
+      "Ties share",
+      "nicknames",
+    ],
+  ],
+  [
+    8,
+    [
+      "forehead",
+      "only the topic",
+      "swapped once before question one",
+      "two of eight questions",
+      "wrong guess uses a question",
+      "After four questions",
+      "Offer help",
+      "mime",
+      "1 instead of 2",
+      "final guess for 0",
+      "clockwise",
+      "Total 4",
+      "No timer",
+      "Give up scores 0",
+      "Undo",
+      "can’t be taken back",
+      "Missed it",
+    ],
+  ],
+]);
+test("Next alone teaches the rules on every shelf, host and guest path", (t) => {
+  const { d, run, click } = session(t, site);
+  assert.deepEqual(
+    Array.from(run("playable")),
+    [...essentialLessons.keys()],
+    "Add the new playable game's mechanic checklist",
+  );
+  for (const [id, lessons] of essentialLessons) {
+    for (const path of id <= 2 ? ["shelf", "host", "guest"] : ["shelf"]) {
+      if (path === "shelf") click("open-" + id);
+      else
+        run(
+          'room={uid:"' +
+            path +
+            '",code:"FRESH234",now:()=>50};table={created:1,size:2,edition:' +
+            (id + 5) +
+            ',seats:{1:"host",2:"guest"},players:{host:"Sam",guest:"Jo"}};go("room")',
+        );
+      const pages = [];
+      do {
+        const slide = d.querySelector(".guide .slide").cloneNode(true);
+        slide.querySelector(".worked")?.remove();
+        pages.push(slide.textContent);
+        click("guide-next");
+      } while (run("guidePage") !== 0 && pages.length < 20);
+      for (const rule of lessons)
+        assert.ok(
+          pages.some((page) => page.includes(rule)),
+          id + " " + path + " needs " + rule,
+        );
+      run('room=table=undefined;go("shelf")');
+    }
   }
 });

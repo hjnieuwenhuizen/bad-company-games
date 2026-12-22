@@ -14,7 +14,9 @@ export type Conference = {
   air?: Broadcast;
   leaks?: Record<string, Scoop>;
 };
+export type Catalogue = { stock: number };
 export type Table = {
+  stock?: number;
   issue?: number;
   press?: Record<number, Conference>;
   bets?: Record<string, number>;
@@ -31,26 +33,44 @@ export type Table = {
 };
 export type Command = Record<string, unknown>;
 const now = { ".sv": "timestamp" };
+// Deal each seat a distinct lane. Store the hand with the seat so reloads
+// cannot reroll it. Four options per match cover one A and one B pitch.
+export function clauseHand(seat: number): Draws {
+  const ids = Array.from({ length: 60 }, (_, i) => 8 * i + seat);
+  const entropy = crypto.getRandomValues(new Uint32Array(ids.length));
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = Math.floor((entropy[i] * (i + 1)) / 4294967296);
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+  }
+  return Object.fromEntries(ids.slice(0, 40).map((id, i) => [i + 1, id]));
+}
 export function admission(
   code: string,
   uid: string,
   name: string,
   seat: number,
-  issue?: number,
+  issue?: number | Catalogue,
 ): Command {
   const path = "rooms/" + code + "/table/";
   const numbers = crypto.getRandomValues(new Uint32Array(dealTurns.length));
   return {
     ["rooms/" + code + "/deals/" + uid]:
-      issue !== undefined
-        ? { 3: numbers[0] }
-        : Object.fromEntries(dealTurns.map((t, i) => [t, numbers[i]])),
+      typeof issue === "object"
+        ? clauseHand(seat)
+        : issue !== undefined
+          ? { 3: numbers[0] }
+          : Object.fromEntries(dealTurns.map((t, i) => [t, numbers[i]])),
     ["admissions/" + uid]: { at: now, code },
     ...(seat === 1
       ? {
           [path + "created"]: now,
-          [path + "edition"]: issue === undefined ? 5 : 6,
-          ...(issue === undefined ? {} : { [path + "issue"]: issue }),
+          [path + "edition"]:
+            typeof issue === "object" ? 7 : issue === undefined ? 5 : 6,
+          ...(typeof issue === "object"
+            ? { [path + "stock"]: issue.stock }
+            : issue === undefined
+              ? {}
+              : { [path + "issue"]: issue }),
         }
       : {}),
     [path + "ready/" + uid]: false,

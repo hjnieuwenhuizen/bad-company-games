@@ -1,10 +1,16 @@
 # Online rooms
 
-Firebase Hosting serves the game. The online module loads for Getaway and Damage Control rooms on the two production origins. The local preview links to [the hosted game](https://bad-company-games.web.app/) with `#host`, `#press` and `#join` for setup. The downloadable HTML runs a shared-phone version of Getaway offline and links to Damage Control online.
+Firebase Hosting serves the game. The online module loads for Getaway, Damage Control and The Fine Print rooms on the two production origins. The local preview links to [the hosted game](https://bad-company-games.web.app/) with `#host`, `#press`, `#fine` and `#join` for setup. The downloadable HTML runs a shared-phone version of Getaway offline and links to the two other multiplayer games online.
 
 ## Version compatibility
 
-Refresh phones before starting a new room with v0.8.0. Edition 6 selects Damage Control. Edition 5 remains Getaway. Both require readiness. Existing seats can finish older heists. Current clients check the lobby edition when joining by code. The illustrated examples do not submit moves.
+Refresh phones before starting a new room with v0.9.0. Edition 7 selects The Fine Print. Edition 6 selects Damage Control. Edition 5 remains Getaway. All three require readiness. Existing seats can finish older heists. Current clients check the lobby edition when joining by code. The illustrated examples do not submit moves.
+
+## The Fine Print
+
+[The Fine Print](../games/fine-print.md) uses 3–8 seats and two ballots per duel. Odd turns seal a private catch or a buyer’s first preference. Even turns seal a sales prediction or purchase. Rules validate seat rotation, eligible card slots, ranges, readiness, locks, deadlines and the end of each match. Only revealed picks can be read by other seats. The public stock index determines powers and twists. The host can influence that index and a modified client can influence its own initial hand within its lane. Deal diversity is a client guarantee. This game is for friends without stakes.
+
+Run the individual `multiplayer/fine.spec.ts` with the database emulator. For an authorised live check, `CHECK_NEW_FIREBASE_ROOM=yes node prototype/news.live.spec.mjs --fine` uses the packaged client, creates three temporary identities and an isolated room, plays a full match and closes the completed room.
 
 ## Damage Control
 

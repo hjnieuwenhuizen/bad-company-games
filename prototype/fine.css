@@ -1,0 +1,81 @@
+.fpPair,
+.fpCounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 8px;
+}
+.fpPair > div,
+.fpPaper {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 12px 10px;
+  border: 2px solid var(--bg);
+  border-radius: 12px;
+  background: var(--fg);
+  color: var(--bg);
+  font: bold 15px/1.24 DM;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px #100c1899;
+}
+.fpPair > div:nth-child(2) {
+  background: var(--tag);
+}
+.fpPair strong,
+.fpPaper strong {
+  font: clamp(20px, 5.8vw, 28px)/1.1 Bang;
+  letter-spacing: 0.025em;
+}
+.fpPair span {
+  border-top: 2px dashed #19162780;
+  padding-top: 6px;
+}
+.fpPair em {
+  font: bold 14px/1.2 DM;
+}
+.fp .fpRule,
+.fp .fpSecret {
+  color: var(--fg);
+  border-left: 4px solid var(--tag);
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--panel);
+}
+.fpRule b {
+  display: block;
+  color: var(--tag);
+}
+.fpPick {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--fg);
+  font: bold 17px/1.25 DM;
+  margin: 4px 0;
+}
+.fpPick[aria-pressed="true"] {
+  border-color: var(--tag);
+  background: #163e43;
+}
+.fpPick[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+.fpCounts {
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  gap: 5px;
+}
+.fpCounts .fpPick {
+  padding: 4px;
+}
+.fpList {
+  display: grid;
+  gap: 4px;
+  margin: 16px 0;
+}
+.fpList b {
+  color: var(--tag);
+}

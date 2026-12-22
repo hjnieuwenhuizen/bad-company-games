@@ -16,6 +16,8 @@ import { Session, qrCode } from "../multiplayer/client.ts";
 import { randomCode } from "../multiplayer/protocol.ts";
 
 assert.equal(process.env.CHECK_NEW_FIREBASE_ROOM, "yes");
+const fine = process.argv.includes("--fine");
+const game = fine ? "fine" : "press";
 const site = "https://bad-company-games.web.app/";
 const cfg = await (await fetch(site + "__/firebase/init.json")).json();
 assert.equal(cfg.projectId, "bad-company-games");
@@ -47,14 +49,14 @@ async function join(i) {
       databaseURL:
         "https://bad-company-games-default-rtdb.europe-west1.firebasedatabase.app",
     },
-    "press" + i,
+    game + i,
   );
   const auth = initializeAuth(app, { persistence: inMemoryPersistence });
   const user = (await signInAnonymously(auth)).user;
   const db = getDatabase(app),
     session = new Session(db, user.uid, code);
   const dom = new JSDOM('<div id="app"></div><script>' + entry + "</script>", {
-    url: site + (i ? "#room=" + code + "&press=1" : "#press"),
+    url: site + (i ? "#room=" + code + "&" + game + "=1" : "#" + game),
     runScripts: "dangerously",
     beforeParse(w) {
       w.scrollTo = () => {};
@@ -96,6 +98,87 @@ async function join(i) {
   if (!i) assert.ok(find(".invite svg"));
   await click("guide-next");
   await click("lobbyReady");
+}
+async function playFine() {
+  for (let i = 0; i < 3; i++) await join(i);
+  const [host, guest] = devices;
+  await host.click("launch");
+  for (let n = 1; n <= 6; n++) {
+    if (n > 1) await host.click("advance");
+    await until(
+      () =>
+        devices.every(
+          (d) =>
+            d.w.eval("table.turn") === n &&
+            d.btn("sign") &&
+            d.w.eval("connected&&!pending"),
+        ),
+      "private choices " + n,
+    );
+    const side = Math.floor((n - 1) / 2);
+    const a = devices[side],
+      b = devices[(side + 1) % 3],
+      buyer = devices[(side + 2) % 3];
+    if (n === 1) {
+      await assert.rejects(
+        get(
+          ref(guest.db, "rooms/" + code + "/deals/" + host.session.uid + "/1"),
+        ),
+        /permission.denied/i,
+      );
+      goOffline(buyer.db);
+      await sleep(700);
+      goOnline(buyer.db);
+      await buyer.session.enter("", false);
+      await until(() => buyer.w.eval("connected"), "resumed buyer");
+    }
+    const odd = !!(n % 2);
+    const catchButton = (d) => d.find(".fpPick").dataset.do;
+    const catches = [a, b].map((d) => d.find(".fpPick").textContent);
+    if (odd)
+      for (const text of catches)
+        assert.ok(!buyer.find("#app").textContent.includes(text));
+    await a.click(odd ? catchButton(a) : "contract-0");
+    await a.click("sign");
+    await b.click(odd ? catchButton(b) : "contract-1");
+    await b.click("sign");
+    await buyer.click(odd ? "contract-1" : "contract-2");
+    await buyer.click("sign");
+    await until(
+      () =>
+        devices.every(
+          (d) =>
+            d.btn("advance") &&
+            d.w.eval("!pending") &&
+            d.w.eval("table.turn") === n,
+        ),
+      "reveal " + n,
+    );
+    for (const d of devices) {
+      if (odd)
+        for (const text of catches)
+          assert.ok(d.find(".fpPair").textContent.includes(text));
+      else
+        assert.deepEqual(
+          Array.from(
+            d.w.document.querySelectorAll(".dcRow strong"),
+            (e) => e.textContent,
+          ),
+          ["+1", "+3"],
+        );
+    }
+    console.log(
+      "Verified ballot",
+      n,
+      odd
+        ? "private catches and shared reveal"
+        : "conversion and exact predictions",
+    );
+  }
+  for (const d of devices) {
+    assert.equal(d.find("h1").textContent, "Shared victory!");
+    assert.equal(d.find("#app").textContent.match(/4 pts/g)?.length, 3);
+  }
 }
 async function play() {
   if (process.argv.includes("--lobby-only")) {
@@ -188,13 +271,17 @@ async function play() {
   console.log("Verified a three-way tie at five points");
 }
 try {
-  await play();
+  if (fine) await playFine();
+  else await play();
 } finally {
   try {
     const host = devices[0];
     if (host) {
       const t = host.w.eval("table");
-      if (t && (!t.turn || (t.turn % 3 === 0 && t.ends?.[t.turn]))) {
+      if (
+        t &&
+        (!t.turn || (t.turn % (fine ? 6 : 3) === 0 && t.ends?.[t.turn]))
+      ) {
         let timer;
         try {
           await Promise.race([

@@ -14,19 +14,49 @@ function newsGuide(): GuideStep[] {
       title: "Sam defends the scandal",
       picture: `<div class="dcDemo"><div class="dcLine">${art(1)} ● Live · Sam</div><b>You sold tickets to your own funeral.</b><span>“I wanted to meet my fans.”</span></div>`,
       caption:
-        "Sam hosts. Friends scan the QR. Each person defends once. Sam taps Go live and reads the scandal aloud. Stuck? Bring a friend in as lawyer.",
+        "Host goes first. Keep the scandal or tap Try the other scandal. Need help? Bring a lawyer before you tap Go live. Read it aloud and make up an excuse. Defend once each. Most points wins.",
+      example: {
+        prompt: "How would you start?",
+        options: [
+          [
+            "Go live solo",
+            "You get five seconds to start talking before friends can interrupt. Keep explaining until voting starts.",
+          ],
+          [
+            "Bring a lawyer",
+            "The next player helps you improvise and can still drop evidence. Now tap Go live. It costs nothing.",
+          ],
+        ],
+      },
     },
     {
       title: "Jo interrupts. Sam keeps talking.",
       picture: `<div class="dcDemo"><div class="dcLine">Jo · Private evidence</div><b>A seating plan with a VIP section</b><span class="dcTap">Drop evidence</span></div>`,
       caption:
-        "Everyone else is a reporter. Jo taps Drop evidence and asks, “Why VIP seats?” Sam says “Better view of the coffin.” Wait too long and you miss your chance.",
+        "You’re a reporter. Wait for a gap, then tap Drop evidence and read your card. Jo asks “Why VIP seats?” Sam says “Better view of the coffin.” One card each. Wait five seconds at the start and four between interruptions. Before dropping, risk Front page once per match for +2 if you get any stars, or −1 if you get none.",
+      example: {
+        prompt: "Jo earns one star. What if she chose…",
+        options: [
+          [
+            "Drop evidence",
+            "One star earns " +
+              pressScore(1, false) +
+              " point. You can save Front page for another turn.",
+          ],
+          [
+            "Risk front page",
+            "Before dropping, Jo risks her one Front page. One star earns " +
+              pressScore(1, true) +
+              " points. No stars would lose 1.",
+          ],
+        ],
+      },
     },
     {
       title: "Explain the twist. Vote in secret.",
       picture: `<div class="dcDemo"><div class="dcLine">Breaking · You arrived late.</div><b>“I got stuck in my own traffic.”</b><span>Sam ★★ +2　 Jo ★ +${pressScore(1, true)}</span></div>`,
       caption:
-        "Halfway through, Sam must explain the twist too. Vote for someone else’s funniest moment. Each star earns 1. Jo risked Front page for 2 extra. No stars would cost her 1. Highest total wins.",
+        "Sam has to explain the halfway twist too. At the buzzer everyone has 25 seconds to tap a name and lock a star. Vote for the speaker or a reporter who dropped evidence. Each star is 1 point. You can’t vote for yourself. Jo’s Front page beats Sam by 1.",
     },
   ];
 }

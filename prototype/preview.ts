@@ -192,9 +192,9 @@ function riot(ids: number[], live: boolean): string {
   return `<section class="shelf">${ids.map((i) => button("open-" + i, `<span class="cover">${coverArt(i)}<span class="sticker">${games[i].mood}</span><strong>${games[i].name}</strong></span><span class="foot"><span>${meta(i)}${live ? `<span class="devices">${isNetworkGame(i) ? "Multiplayer · 1 phone each" : "1 shared phone"}</span>` : ""}</span><span class="go">${icon("right")}</span></span>`, "box g" + i)).join("")}${live && ids.length > 1 ? button("random", icon("dice") + "Surprise me", "random") : ""}</section>`;
 }
 function isNetworkGame(i: number): boolean {
-  return i === 1 || (i === 0 && !portableGame);
+  return i === 2 || i === 1 || (i === 0 && !portableGame);
 }
-const playable = [0, 1, 7, 8];
+const playable = [0, 1, 2, 7, 8];
 function inPlay(): number[] {
   const ids = visible();
   return playable.filter((id) => ids.includes(id));
@@ -221,9 +221,11 @@ function details(): string {
         "primary startGame",
       );
   const intro = online
-    ? featured === 1
-      ? "Defend an absurd scandal. Friends interrupt with evidence. Vote for the funniest moment."
-      : "Host a room. Friends scan your QR code to join."
+    ? featured === 2
+      ? "Pitch a superpower. Secretly give your rival’s power a ridiculous catch. Can you win over their buyers?"
+      : featured === 1
+        ? "Defend an absurd scandal. Friends interrupt with evidence. Vote for the funniest moment."
+        : "Host a room. Friends scan your QR code to join."
     : featured === 0
       ? "Everyone shows their choice with fingers. One phone keeps score."
       : featured === 7
@@ -231,7 +233,7 @@ function details(): string {
         : "Ask yes or no questions to guess the card on your forehead.";
   return `<section class="details playable">
     <div class="gameIntro">${coverArt(featured)}<div><small>${online ? "Multiplayer · 1 phone each" : "1 shared phone"}</small><h1>${g.name}</h1>${meta(featured)}</div></div>
-    <div class="gameBody"><p class="introLine">${intro}</p>${featured <= 1 ? "" : categoryPicker(chosenTheme)}${play}${tutorial(featured)}</div>
+    <div class="gameBody"><p class="introLine">${intro}</p>${featured <= 2 ? "" : categoryPicker(chosenTheme)}${play}${tutorial(featured)}</div>
   </section>`;
 }
 const roundTag = (): string =>
@@ -315,6 +317,7 @@ function render(focus = true): void {
 function go(page: Stage): void {
   stage = page;
   guidePage = 0;
+  lessonPick = -1;
   render();
 }
 function clearRound(): void {
@@ -404,6 +407,15 @@ document.addEventListener("click", (event) => {
         .querySelector<HTMLButtonElement>('[data-do="betray"]')
         ?.focus({ preventScroll: true });
       return;
+    case "contract":
+      if (table?.edition !== 7 || pending || !connected) return;
+      contractChoice = Number(n);
+      render(false);
+      document
+        .querySelector<HTMLButtonElement>('[data-do="contract-' + n + '"]')
+        ?.focus({ preventScroll: true });
+      return;
+    case "sign":
     case "advance":
     case "commit":
     case "lobbyReady":
@@ -411,6 +423,8 @@ document.addEventListener("click", (event) => {
     case "copy":
     case "close":
       return onlineAction(action);
+    case "example":
+      return pickExample(+n);
     case "guide":
       return changeGuide(n);
     case "ready":

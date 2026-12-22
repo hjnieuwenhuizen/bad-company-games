@@ -247,6 +247,73 @@ const newsFields = {
     },
   },
 };
+// Each Fine Print duel spans two ballots. On the first, advertisers
+// choose one of two private clauses. The second is their forecast.
+const fine = table + ".child('edition').val() === 7";
+const comedy = "(" + news + " || " + fine + ")";
+const start = table + ".child('starts').child($round).val()";
+const phaseIndex = "((" + cursor + " - 1) % (" + size + " * 2))";
+const duel = "((" + phaseIndex + " - " + phaseIndex + " % 2) / 2)";
+const series =
+  "((" + cursor + " - 1 - " + phaseIndex + ") / (" + size + " * 2))";
+const pitchSide = [
+  table + ".child('seats').child((" + duel + "+1)+'').val() === auth.uid",
+  table +
+    ".child('seats').child(((" +
+    duel +
+    "+1+" +
+    series +
+    "%(" +
+    size +
+    "-1))%" +
+    size +
+    "+1)+'').val() === auth.uid",
+];
+const seller = "(" + pitchSide.join(" || ") + ")";
+const clauses = pitchSide
+  .map((side, idx) => {
+    const cards = [1, 2].map(
+      (k) =>
+        "newData.val() === " +
+        room +
+        ".child('deals').child(auth.uid).child((" +
+        series +
+        "*4+" +
+        (2 * idx + k) +
+        ")+'').val()",
+    );
+    return "(" + side + " && (" + cards.join(" || ") + "))";
+  })
+  .join(" || ");
+const fineVote =
+  "(" +
+  fine +
+  " && " +
+  current +
+  " && auth.uid === $uid && now < " +
+  start +
+  "+40000 && newData.isNumber() && newData.val()%1 === 0 && ((!" +
+  seller +
+  " && (newData.val()===1 || newData.val()===2)) || (" +
+  cursor +
+  "%2===1 && (" +
+  clauses +
+  ")) || (" +
+  cursor +
+  "%2===0 && " +
+  seller +
+  " && newData.val()>=0 && newData.val()<=" +
+  size +
+  "-2)))";
+const fineKeys = JSON.stringify(
+  Array.from({ length: 40 }, (_, i) => String(i + 1)),
+).replaceAll('"', "'");
+const fineHand =
+  "newData.parent().parent().parent().child('table/edition').val() === 7";
+const fineCard =
+  "(" +
+  fineHand +
+  " && $round.matches(/^([1-9]|[1-3][0-9]|40)$/) && newData.val()>=1 && newData.val()<=480 && newData.parent().parent().parent().child('table/seats').child(((newData.val()-1)%8+1)+'').val() === auth.uid)";
 const roomComplete =
   "((" +
   news +
@@ -254,14 +321,24 @@ const roomComplete =
   cursor +
   " % " +
   size +
-  " === 0) || (!(" +
-  news +
-  ") && " +
+  " === 0) || (" +
+  fine +
+  " && " +
   cursor +
-  " % 5 === 0))";
+  " % (2*" +
+  size +
+  ") === 0) || (!" +
+  comedy +
+  " && " +
+  cursor +
+  "%5===0))";
 const admissionDeal = "newData.parent().child('deals').child(auth.uid)";
 const allowDeal =
-  "((newData.child('edition').val() === 5 && " +
+  "((newData.child('edition').val() === 7 && newData.child('stock').exists() && " +
+  admissionDeal +
+  ".hasChildren(" +
+  fineKeys +
+  ")) || (newData.child('edition').val() === 5 && " +
   admissionDeal +
   ".hasChildren(" +
   drawKeys +
@@ -306,6 +383,15 @@ const rules = {
         "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/) && newData.child('table/created').val() > now - 7200000",
       table: {
         ...newsFields,
+        stock: {
+          ".write":
+            canJoin +
+            " && !" +
+            table +
+            ".exists() && " +
+            fresh +
+            " && newData.parent().child('edition').val()===7 && newData.isNumber() && newData.val()>=0 && newData.val()<120 && newData.val()%1===0",
+        },
         ".read": member,
         // Seat, nickname and size must be claimed in a single atomic update.
         ".validate":
@@ -327,7 +413,7 @@ const rules = {
             table +
             ".exists() && " +
             fresh +
-            " && (newData.val() === 5 || newData.val() === 6)",
+            " && (newData.val() === 5 || newData.val() === 6 || newData.val()===7)",
         },
         ready: {
           $uid: {
@@ -376,14 +462,20 @@ const rules = {
             safe +
             " && " +
             "((" +
+            fine +
+            " && " +
+            size +
+            " >= 3 && newData.val() <= 20*" +
+            size +
+            ") || (" +
             news +
             " && " +
             size +
             " >= 3 && newData.val() <= 10*" +
             size +
-            ") || (!(" +
-            news +
-            ") && " +
+            ") || (!" +
+            comedy +
+            " && " +
             size +
             " >= 4 && newData.val() <= 50)) && newData.parent().child('starts').child(newData.val()+'').val() === now && ((!data.exists() && newData.val() === 1 && (" +
             table +
@@ -417,6 +509,12 @@ const rules = {
               " && " +
               nowStamp +
               " && ((" +
+              fine +
+              " && (now >= " +
+              start +
+              "+40000 || (" +
+              allLocked +
+              "))) || (" +
               news +
               " && " +
               voting +
@@ -424,9 +522,9 @@ const rules = {
               cutoff +
               " || (" +
               allLocked +
-              "))) || (!(" +
-              news +
-              ") && (now >= " +
+              "))) || (!" +
+              comedy +
+              " && (now >= " +
               deadline +
               " || (" +
               allLocked +
@@ -454,21 +552,25 @@ const rules = {
             fresh +
             " && newData.parent().parent().child('table/players').child(auth.uid).exists()",
           ".validate":
-            "newData.parent().parent().child('table/edition').val() === 6 || newData.hasChildren(" +
+            "newData.parent().parent().child('table/edition').val() >= 6 || newData.hasChildren(" +
             drawKeys +
             ")",
           $round: {
             ".read":
               member +
-              " && !(" +
-              news +
-              ") && " +
+              " && !" +
+              comedy +
+              " && " +
               table +
               ".child('ends').child($round).exists()",
             ".validate":
-              "$round.matches(/^(" +
+              "newData.isNumber() && newData.val()%1===0 && newData.getPriority()===null && (" +
+              fineCard +
+              " || (!(" +
+              fineHand +
+              ") && $round.matches(/^(" +
               dealTurns.join("|") +
-              ")$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 4294967295 && newData.val() % 1 === 0 && newData.getPriority() === null",
+              ")$/) && newData.val() >= 0 && newData.val() <= 4294967295))",
           },
         },
       },
@@ -479,7 +581,9 @@ const rules = {
           $uid: {
             ".write":
               fresh +
-              " && ((" +
+              " && (" +
+              fineVote +
+              " || (" +
               news +
               " && " +
               current +
@@ -489,9 +593,9 @@ const rules = {
               cutoff +
               " && " +
               legalStar +
-              ") || (!(" +
-              news +
-              ") && " +
+              ") || (!" +
+              comedy +
+              " && " +
               canLock +
               " && " +
               legalMove +

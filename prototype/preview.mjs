@@ -22,7 +22,12 @@ function newsText(file) {
   return JSON.stringify(data);
 }
 const script = stripTypeScriptTypes(
-  "const scandalSource = " +
+  "const powerSource = " +
+    newsText("powers.txt") +
+    ";\nconst clauseSource = " +
+    newsText("clauses.txt") +
+    ";\n" +
+    "const scandalSource = " +
     newsText("scandals.txt") +
     ";\nconst evidenceSource = " +
     newsText("evidence.txt") +
@@ -45,6 +50,10 @@ const script = stripTypeScriptTypes(
     "\n" +
     read("press.ts") +
     "\n" +
+    read("contracts.ts") +
+    "\n" +
+    read("fine.ts") +
+    "\n" +
     read("news.ts") +
     "\n" +
     read("online.ts") +
@@ -63,7 +72,9 @@ const css =
   "\n" +
   read("online.css") +
   "\n" +
-  read("news.css");
+  read("news.css") +
+  "\n" +
+  read("fine.css");
 const page = `<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">

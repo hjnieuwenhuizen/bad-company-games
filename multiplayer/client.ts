@@ -27,6 +27,7 @@ import {
   ballot,
   reveal,
   randomCode,
+  type Catalogue,
   type Route,
   type Votes,
   type Draws,
@@ -77,20 +78,30 @@ export class Session {
   private path(suffix = "") {
     return ref(this.db, "rooms/" + this.code + suffix);
   }
-  async enter(name: string, create: boolean, issue?: number): Promise<void> {
+  async enter(
+    name: string,
+    create: boolean,
+    issue?: number | Catalogue,
+  ): Promise<void> {
     const { db, code, uid } = this;
     if (create) return update(ref(db), admission(code, uid, name, 1, issue));
     // Restore a locked seat before checking whether new admissions are allowed.
     if ((await get(this.path("/table/players/" + uid))).exists()) return;
     if (!name) throw Error("No saved seat");
-    const news = (await get(this.path("/table/edition"))).val() === 6;
+    const edition = (await get(this.path("/table/edition"))).val();
     for (let attempt = 0; attempt < 8; attempt++) {
       const size: number = (await get(this.path("/table/size"))).val();
       if (!size || size >= 8) throw Error("Unavailable");
       try {
         return await update(
           ref(db),
-          admission(code, uid, name, size + 1, news ? 0 : undefined),
+          admission(
+            code,
+            uid,
+            name,
+            size + 1,
+            edition === 7 ? { stock: 0 } : edition === 6 ? 0 : undefined,
+          ),
         );
       } catch (error) {
         // Concurrent requests may have both targeted the last empty seat.
@@ -163,7 +174,7 @@ export async function connect(
   name: string,
   joinCode: string,
   create: boolean,
-  issue?: number,
+  issue?: number | Catalogue,
 ): Promise<Session> {
   const { db, uid } = await (identity ??= signIn().catch((error) => {
     identity = undefined;

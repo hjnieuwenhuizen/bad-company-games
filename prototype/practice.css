@@ -908,3 +908,33 @@ a.join {
     width: 9px;
   }
 }
+.worked {
+  margin: 0 12px 12px;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 12px;
+  font-size: 15px;
+  text-align: left;
+}
+.worked > div {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+.worked .tryPick {
+  min-height: 44px;
+  flex: 1 1 0;
+  border-radius: 10px;
+  border: 1px solid var(--tag);
+  font: 700 15px/1.2 DM;
+  color: var(--tag);
+  padding: 7px 5px;
+}
+.tryPick[aria-pressed="true"] {
+  background: var(--tag);
+  color: var(--bg);
+}
+.guide .worked p {
+  font-size: 15px;
+  margin: 10px 0 0;
+}

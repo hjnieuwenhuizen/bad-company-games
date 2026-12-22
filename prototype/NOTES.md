@@ -4,9 +4,13 @@
 
 Run `npm ci` and then `node prototype/preview.mjs` with Node 24, then open [the local shelf](http://127.0.0.1:4377/). The server listens on this computer only. For a single portable file, run `node prototype/preview.mjs --files-only` and copy `prototype/dist/Riot-Club.html` to a device that opens local HTML in a JavaScript-enabled browser. File preview apps may only display a static page. Playing requires no app install, camera, microphone or motion permission.
 
-## Tonight’s four games
+## Tonight’s five games
 
 Tap **Start game** to open setup. Use **Next** and **Back** in the illustrated guide below it to learn a turn. Surprise me chooses only from playable games matching the filters.
+
+### The Fine Print · 3–8 players · one phone each
+
+[Read the worked example](../games/fine-print.md). Two sellers pitch a power each and secretly give each other a catch. Buyers lock a favourite before the reveal. Use the shared twist to rescue your deal, then predict your sales as buyers decide again. Test whether the extra point for winning someone over changes the pitch.
 
 ### Damage Control · 3–8 players · one phone each
 

@@ -13,7 +13,7 @@ and the phones deal the secrets. The arguments happen in person.
 
 ## How to start
 
-Choose a game and tap **Start game**. For Getaway or Damage Control, enter a nickname and tap **Create room & show QR**. Each friend scans with their phone or enters the code under **Join room**. Everyone taps **I’m ready** in the lobby. The host then starts the match.
+Choose a game and tap **Start game**. For Getaway, Damage Control or The Fine Print, enter a nickname and tap **Create room & show QR**. Each friend scans with their phone or enters the code under **Join room**. Everyone taps **I’m ready** in the lobby. The host then starts the match.
 
 Each game has a visual **How to play** guide below the start button. Getaway covers all five rounds in eight illustrated steps. Jump straight to agendas, flagged bikes, Double Cross, police, stealing the diamond or the final score. QR guests see the same guide. The game teaches Double Cross, police and the diamond as they appear.
 
@@ -25,6 +25,7 @@ Read the [Getaway balance results](games/getaway-balance.md). Use the [group pla
 | --- | --- | --- | --- |
 | **Getaway · Multiplayer** | 4–8 | One per player | Host a room, scan the QR code or enter the eight-character code. Make deals, betray partners and steal the diamond. |
 | **[Damage Control](games/damage-control.md) · Multiplayer** | 3–8 | One per player | Defend a scandal while friends interrupt with private evidence. Explain a twist, then vote for the funniest moment. |
+| **[The Fine Print](games/fine-print.md) · Multiplayer** | 3–8 | One per player | Pitch a power. Write your rival’s catch. Buyers can switch after the reveal. Each vote lasts up to 40 seconds. |
 | **Getaway · Offline download** | 4–8 | One shared | Reveal your escape route with fingers. One phone keeps score. |
 | **Loud & Wrong** | 4–10 | One shared | Two teams take turns helping a teammate guess the card on their forehead. |
 | **Am I a Bin?** | 2–10 | One shared | Ask up to eight yes/no questions to identify the card on your forehead. |
@@ -54,7 +55,6 @@ If the wrong number of people show up for a vehicle, everyone on it gets caught.
 
 | Game | Players | What happens around the table |
 | --- | --- | --- |
-| **The Fine Print** | 3–8 | Sell the group a ridiculous superpower. Your neighbour holds the secret side effect and has ten seconds to ruin your pitch. Vote on which deal you'd still take. |
 | **Mouth Trap** | 4–10 | Secretly get another player to say a particular phrase in normal conversation. Play in the background all evening. Accuse someone too early and you give them a point. |
 | **Cut the Wrong Wire** | 2–5 | One player sees a bizarre control panel. Everyone else holds different parts of the manual. Explain how to disarm it without showing anyone your screen. |
 | **Last Biscuit** | 3–6 | Take another biscuit or bank your haul. The tin rattles before disaster strikes. Spend a limited trick card to swap tins, peek or palm a biscuit before a rival opens the lid. |
