@@ -1,0 +1,115 @@
+// Package the one-phone playtest. Run "node prototype/preview.mjs" with Node 24.
+import { stripTypeScriptTypes } from "node:module";
+import {
+  readFileSync,
+  mkdirSync,
+  writeFileSync,
+  cpSync,
+  readdirSync,
+} from "node:fs";
+import { createServer } from "node:http";
+import { fileURLToPath } from "node:url";
+
+process.chdir(fileURLToPath(new URL(".", import.meta.url)));
+const read = (file) => readFileSync(file, "utf8");
+
+mkdirSync("dist", { recursive: true });
+cpSync("assets", "dist/assets", { recursive: true });
+const script = stripTypeScriptTypes(
+  read("forehead.ts") + "\n" + read("round.ts") + "\n" + read("preview.ts"),
+);
+
+const css = read("style.css") + "\n" + read("practice.css");
+const page = `<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bad Company Games · Riot Club</title>
+<style>${css}</style>
+<body class="A">
+<div id="app"></div>
+
+<script>${script}</script>
+</body></html>`;
+writeFileSync("dist/A.html", page);
+const types = { woff2: "font/woff2", svg: "image/svg+xml", webp: "image/webp" };
+const portable = page.replace(
+  /assets\/[\w-]+\.(webp|woff2|svg)/g,
+  (path, extension) =>
+    "data:" +
+    types[extension] +
+    ";base64," +
+    readFileSync(path).toString("base64"),
+);
+const licenses = ["dm-sans", "bangers"]
+  .map((font) => read("assets/" + font + "-LICENSE"))
+  .join("\n");
+writeFileSync(
+  "dist/Riot-Club.html",
+  portable.replace(
+    "</body>",
+    "<template id='font-licenses'>" +
+      licenses.replaceAll("&", "&amp;").replaceAll("<", "&lt;") +
+      "</template></body>",
+  ),
+);
+// Hosting gets a strict allowlist, separate from the local study and standalone file.
+const output = "dist/hosting";
+const assets = [
+  "bangers.woff2",
+  "dm-sans.woff2",
+  "bold.woff2",
+  "room.svg",
+  "riot.webp",
+  "forehead.webp",
+];
+const allowed = [
+  "index.html",
+  "app.css",
+  "app.js",
+  "licenses.txt",
+  ...assets.map((name) => "assets/" + name),
+];
+mkdirSync(output + "/assets", { recursive: true });
+for (const file of readdirSync(output, { recursive: true })) {
+  if (file !== "assets" && !allowed.includes(file))
+    throw Error("Unexpected hosting file: " + file);
+}
+for (const name of assets) cpSync("assets/" + name, output + "/assets/" + name);
+writeFileSync(output + "/licenses.txt", licenses);
+writeFileSync(output + "/app.css", css);
+writeFileSync(output + "/app.js", script);
+writeFileSync(
+  output + "/index.html",
+  page
+    .replace(
+      "<style>" + css + "</style>",
+      '<link rel="stylesheet" href="app.css">',
+    )
+    .replace(
+      "<script>" + script + "</script>",
+      '<script src="app.js"></script>',
+    ),
+);
+if (!process.argv.includes("--files-only")) {
+  createServer((req, res) => {
+    const url = new URL(req.url, "http://127.0.0.1");
+    const path = url.pathname;
+    if (path === "/" || path === "/A.html") {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end(page);
+    } else if (/^\/assets\/[\w-]+\.(webp|woff2|svg)$/.test(path)) {
+      try {
+        const asset = readFileSync("." + path);
+        res.writeHead(200, {
+          "Content-Type": types[path.split(".").pop()],
+        });
+        res.end(asset);
+      } catch {
+        res.writeHead(404).end();
+      }
+    } else res.writeHead(404).end();
+  }).listen(4377, "127.0.0.1", () =>
+    console.log("Local prototype at http://127.0.0.1:4377/"),
+  );
+}

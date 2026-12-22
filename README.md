@@ -9,7 +9,15 @@ Bad Company Games is a collection of party games designed for people sitting tog
 The idea is simple. One person picks a game, everyone joins with a QR code or room code,
 and the phones deal the secrets. The arguments happen in person.
 
-**Concept stage** · [Play the first game tonight](games/getaway.md) · No app required for the playtest
+[**Play Riot Club**](https://bad-company-games.web.app/) · [Riot Club instructions](prototype/NOTES.md) · [Play Getaway without the app](games/getaway.md)
+
+For local development, run `node prototype/preview.mjs` with Node 24 and open [Riot Club](http://127.0.0.1:4377/). Three games have interactive practice turns and one-phone play. The connected room is a simulation.
+
+| One-phone games | Players | How to play |
+| --- | --- | --- |
+| **Getaway** | 4–8 | Make a deal and reveal your escape route with fingers. |
+| **Loud & Wrong** | 4–10 | Two teams take turns helping a teammate guess the card on their forehead. Describe it, act it out, then give one word at a time. |
+| **Am I a Bin?** | 2–10 | Ask eight yes/no questions to identify the card on your forehead. Pass the phone clockwise and aim for a perfect group score. |
 
 ## The first game
 
@@ -47,4 +55,16 @@ If the wrong number of people show up for a vehicle, everyone on it gets caught.
 - Keep choices private until the reveal. Make it easy to rejoin after a dropped connection.
 - Offer a one-phone fallback for a patchy signal. Keep the camera optional.
 
-The catalog and connected rooms are planned. The first test is whether people ask for another round.
+Connected rooms are planned. The first test is whether people ask for another round.
+
+## Release the static playtest
+
+Use Node 24 and the Firebase CLI from a clean checkout. Only the dedicated Hosting directory is public. The standalone HTML file in `prototype/dist/Riot-Club.html` can be attached to the matching GitHub release.
+
+```sh
+node prototype/preview.mjs --files-only
+node prototype/release-check.mjs
+firebase deploy --only hosting --project bad-company-games
+```
+
+The current games run in memory. Production Hosting blocks outbound data connections and serves scripts, fonts and artwork from its own origin. No Firebase data services are needed. Firestore, Realtime Database and Storage rules deny all client access, including authenticated users. They are defensive configuration for future provisioning. [Hosting and data rules deploy separately](https://firebase.google.com/docs/rules/manage-deploy). Before enabling a data service, configure its locked mode, apply the corresponding rules explicitly and verify access against that specific resource. Never use the simulated room code to authorize data access.
