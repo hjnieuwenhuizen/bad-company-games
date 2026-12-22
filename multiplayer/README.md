@@ -1,18 +1,28 @@
-# Getaway rooms
+# Online rooms
 
-Firebase Hosting serves the game. The online module loads only for Getaway room requests on the two production origins. The local preview links to [the hosted game](https://bad-company-games.web.app/) with `#host` and `#join` for setup. The downloadable HTML runs a shared-phone version offline. The other two games use one shared phone.
+Firebase Hosting serves the game. The online module loads for Getaway and Damage Control rooms on the two production origins. The local preview links to [the hosted game](https://bad-company-games.web.app/) with `#host`, `#press` and `#join` for setup. The downloadable HTML runs a shared-phone version of Getaway offline and links to Damage Control online.
 
 ## Version compatibility
 
-Refresh all phones and create a new room for v0.6.0. Edition 5 adds readiness to the edition 4 heist. Existing seats can reconnect and finish older games. Only edition 5 accepts new seats. The visual guide uses fixed examples and never submits a move.
+Refresh phones before starting a new room with v0.8.0. Edition 6 selects Damage Control. Edition 5 remains Getaway. Both require readiness. Existing seats can finish older heists. Current clients check the lobby edition when joining by code. The illustrated examples do not submit moves.
 
-## Private deals
+## Damage Control
+
+The shared seat, nickname, anonymous admission, ready gate and two-hour expiry apply to [Damage Control](../games/damage-control.md). This edition accepts 3–8 players. The first seat opens, then the role moves in seat order. The host can delete the lobby or a completed match. Ten matches maximum.
+
+- A public issue number determines the two scandal options and matching twist. A modified app could see possible twists early. The private immutable deal at key 3 seeds a shuffle of 70 evidence cards per seat. Unlike a Getaway deal it remains owner-only even after a reveal.
+- The speaker commits the broadcast time, choice and lawyer flag. After 35 seconds any seat may help start it. The server accepts one immutable evidence drop per reporter from that seat’s lane. The public card, timestamp, microphone time and optional once-per-match wager update together. The opening gets five seconds, then the microphone has a four-second cooldown.
+- After 35 seconds plus five per seat, a 25-second vote opens. Zero skips. Other values must identify another seat that spoke or published. Individual ballots stay sealed until all seats lock or the window ends. Members can inspect ballots after reveal. The interface shows totals. The client reconstructs scores from the immutable events.
+- A modified client could choose a different card within its lane, infer a future card or coordinate votes. This free-tier design assumes friends playing for fun. No free-text evidence or recording is transmitted.
+- Run the targeted emulator spec with `firebase emulators:exec --only database --project demo-bad-company-games "node multiplayer/press.spec.ts"`. The optional `CHECK_NEW_FIREBASE_ROOM=yes node prototype/news.live.spec.mjs` test uses three disposable anonymous accounts and one fresh production room. It runs the packaged interface with in-memory identities, waits through three real clocks and consumes quota. Append `--lobby-only` to check two-seat admission and deletion acknowledgements without playing a match.
+
+## Getaway private deals
 
 Each joining client commits 30 random 32-bit values in the same atomic update as its seat. This covers turns 3, 4 and 5 of each of ten matches. Rules enforce exact keys, range, owner and immutability. A player can read their own deal. Other members can only read a specific turn's value after the corresponding reveal. The fifth value combines with the first server start time to assign the agenda. It remains private until the finale. The designated informant's turn value and current start time determine the raid. Reconnects fetch the player's deal and the necessary revealed records.
 
 The action codes 6 and 7 mean sidecar and van betrayals. The database checks the event, the prior ballots in this match, and the free use in round four. Actions stay sealed until reveal. Apps compute scores and diamond transfers from the same history. The free-tier design assumes a friendly table. A modified client can influence its random inputs, and timing can influence draws. There is no independent dealer or protection against collusion. No stakes or prizes.
 
-## Privacy and trust
+## Getaway privacy and trust
 
 - [Anonymous Auth](https://firebase.google.com/docs/auth/web/anonymous-auth) provides a browser identity. Clearing browser data, switching browsers or using the other domain can lose the seat. Two tabs in one browser are the same player.
 - A locally generated QR code contains an HTTPS link with an eight-character, 40-bit random room code in the fragment. There is no credential in the invite. Anyone with the code can take an open seat before the game begins. Use a nickname. Peers see nicknames, seat numbers, UIDs, readiness and lock status. The host can close an unwanted lobby.

@@ -73,7 +73,8 @@ test("the main action always starts setup, with an optional illustrated guide be
     assert.equal(run("seenWords.size"), count);
     assert.equal(run("match.endAt"), 0);
     start.click();
-    if (id === 0) {
+    if (id === 0 || id === 1) {
+      if (id === 1) has("Host Damage Control");
       has("Create room & show QR");
       assert.equal(d.querySelector("#room-key"), null);
     } else assert.ok(d.querySelector('[data-do="begin"]'));
@@ -608,5 +609,148 @@ for (const count of [2, 10])
       click("begin");
       assert.equal(run("seenWords.size"), count * 2 + 1);
       has("Got it! +2");
+    },
+  );
+test("the press invitation, lobby and worked verdict teach the same actions as play", (t) => {
+  const { d, click, has, run } = session(t, site + "#room=FRESH234&press=1");
+  has("Damage Control");
+  assert.equal(d.getElementById("room-key").value, "FRESH234");
+  run(`var testNow=100, sent=[];
+ room={uid:"b",code:"FRESH234",now:()=>testNow, broadcast:async(...args)=>{sent.push(args)},publish:async(...args)=>{sent.push(args)},verdict:async(...args)=>{sent.push(args)}};
+ table={edition:6, issue:0,created:1, size:3, seats:{1:"a",2:"b",3:"c"},players:{a:"Sam",b:"Jo",c:"Chris"},ready:{a:true,b:false,c:true}};
+ connected=true;deals.set("a",{3:125});deals.set("b",{3:137});render();`);
+  has("Sam defends");
+  click("guide-next");
+  run("render(false)");
+  has("Why VIP seats?");
+  click("guide-next");
+  has("Jo ★ +3");
+  assert.equal(run("sent.length"), 0);
+  run("room.uid='a';render()");
+  has("Waiting for 1");
+  assert.ok(d.querySelector("[data-do=launch]").disabled);
+  run("table.ready.b=true;render(false)");
+  has("Start Damage Control");
+  run("table.turn=1;table.starts={1:testNow}; render()");
+  has("You’re up!");
+  has("You charged friends");
+  click("dc-swap");
+  assert.doesNotMatch(
+    d.querySelector("#app").textContent,
+    /You charged friends/,
+  );
+  click("dc-swap");
+  click("dc-lawyer");
+  has("Lawyer on");
+  click("dc-air");
+  assert.deepEqual([...run("sent[0]")], [1, false, true]);
+});
+test("private evidence becomes public only on drop and selection stays private until vote lock", async (t) => {
+  const { d, click, has, run } = session(t, site);
+  run(`var testNow=100, sent=[];
+ room={uid:"b",code:"FRESH234",now:()=>testNow, publish:async(...args)=>{sent.push(args)},verdict:async(...args)=>{sent.push(args)}};
+ table={edition:6,issue:0,created:1, size:3, seats:{1:"a",2:"b",3:"c"},players:{a:"Sam",b:"Jo",c:"Chris"},turn:1,starts:{1:100},press:{1:{}}};
+ connected=true;deals.set("a",{3:125});deals.set("b",{3:17});deals.set("c",{3:29});go("room");`);
+  has("Only you can see this");
+  const card = d.querySelector(".dcPrivate strong").textContent;
+  run("room.uid='c';render()");
+  assert.ok(!d.querySelector("#app").textContent.includes(card));
+  run("testNow=35100;render()");
+  has("Go live");
+  run(
+    "room.uid='b';table.press[1].air={at:testNow,alternate:false,lawyer:true};render()",
+  );
+  has("Make it sound innocent");
+  has(card);
+  assert.ok(d.querySelector("[data-do=dc-drop]").disabled);
+  run("testNow+=5000;syncRoom()");
+  click("dc-bet");
+  click("dc-drop");
+  await new Promise((r) => setImmediate(r));
+  const [turn, id, bet] = run("sent[0]");
+  assert.equal(run("exhibits[" + id + "]"), card);
+  assert.equal(turn, 1);
+  assert.equal(bet, true);
+  run(
+    "table.press[1].leaks={b:{at:testNow,bet:true,card:sent[0][1]}};room.uid='a';render()",
+  );
+  has(card);
+  assert.equal(d.querySelector(".dcBreak"), null);
+  run("testNow+=20000;syncRoom()");
+  has("VIP package");
+  run("testNow+=25000;syncRoom()");
+  has("Who stole the show?");
+  assert.equal(d.querySelector("[data-do=dc-pick1]"), null);
+  assert.equal(d.querySelector("[data-do=dc-pick3]"), null);
+  click("dc-pick2");
+  has("Lock star · Jo");
+  assert.equal(run("sent.length"), 1);
+  click("dc-seal");
+  assert.deepEqual([...run("sent[1]")], [1, 2]);
+  run("table.locks={a:1};render()");
+  has("Vote sealed");
+  run("votes.set(1,{a:2,b:1,c:1});table.ends={1:testNow};render()");
+  has("Front page +2");
+  has("3 pts");
+  has("2 pts");
+});
+test("ten full seasons keep both scandal choices, twists and private cards distinct at every table size", (t) => {
+  const { run } = session(t, site);
+  for (const [name, len] of [
+    ["stories.map(x=>x[0])", 160],
+    ["stories.map(x=>x[1])", 160],
+    ["exhibits", 560],
+  ]) {
+    const arr = run(name);
+    assert.equal(arr.length, len);
+    assert.ok(arr.every((x) => x && x.trim() === x));
+    assert.equal(
+      new Set(arr.map((x) => x.toLowerCase().replace(/[^a-z0-9]/g, ""))).size,
+      len,
+    );
+  }
+  for (let size = 3; size <= 8; size++) {
+    const dealt = run(`(()=>{
+ const t={size:${size},issue:159},files=[],hands=[];
+ for(let n=1;n<=10*t.size;n++){
+ files.push(issueNumber(t,n),issueNumber(t,n,true));
+ for(let i=0;i<t.size;i++)if(i!==speakerIndex(n,t.size)){
+ const id=scoopIndex(t.size,n,i,4294967295-i);
+ if(id%8!==i||!exhibits[id]) throw Error("Invalid scoop");
+ hands.push(id);
+ }}
+ return [new Set(files).size,new Set(hands).size];
+ })()`);
+    assert.deepEqual([...dealt], [20 * size, 10 * size * (size - 1)]);
+  }
+});
+for (const size of [3, 8])
+  test(
+    size + " seats can reconstruct the press finale and start a fresh match",
+    (t) => {
+      const { d, has, run } = session(t, site);
+      run(`var testNow=1000000;
+ room={uid:"u1",code:"FRESH234",now:()=>testNow};
+ table={edition:6,issue:159,created:1,size:${size},turn:${size},players:{},seats:{},starts:{},ends:{},press:{},bets:{u1:2}};
+ for(let i=1;i<=table.size;i++){
+ table.seats[i]="u"+i;table.players["u"+i]="VeryLongPlayer0"+i;
+ table.starts[i]=10;table.press[i]={air:{at:100,alternate:true,lawyer:true}};
+ table.ends[i]=100000;votes.set(i,{});
+ }
+ table.press[2].leaks={u1:{at:400,card:0,bet:true}};
+ connected=true;go("room");`);
+      has("Shared victory");
+      has("-1 pts");
+      has("Rematch");
+      has(size + " timed out");
+      assert.ok(d.querySelector("[data-do=close]"));
+      run("table.turn++;table.starts[table.turn]=testNow;resetNews();render()");
+      has("You’re up!");
+      run(
+        "table.press[table.turn]={air:{at:testNow,alternate:false,lawyer:false}};room.uid='u2';render()",
+      );
+      has("Risk front page");
+      run("table.ends[table.turn]=testNow;votes.set(table.turn,{});render()");
+      assert.ok(!d.querySelector("#app").textContent.includes("-1 pts"));
     },
   );

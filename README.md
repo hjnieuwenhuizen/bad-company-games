@@ -13,7 +13,7 @@ and the phones deal the secrets. The arguments happen in person.
 
 ## How to start
 
-Choose a game and tap **Start game**. For Getaway, enter a nickname and tap **Create room & show QR**. Each friend scans with their phone or enters the code under **Join room**. Everyone taps **I’m ready** in the lobby. The host then taps **Start Getaway**.
+Choose a game and tap **Start game**. For Getaway or Damage Control, enter a nickname and tap **Create room & show QR**. Each friend scans with their phone or enters the code under **Join room**. Everyone taps **I’m ready** in the lobby. The host then starts the match.
 
 Each game has a visual **How to play** guide below the start button. Getaway shows a four-person deal and two possible endings in three panels. QR guests see the same guide. The game teaches Double Cross, police and the diamond as they appear.
 
@@ -24,13 +24,14 @@ Read the [Getaway balance results](games/getaway-balance.md). Use the [group pla
 | Game | Players | Phones | How to play |
 | --- | --- | --- | --- |
 | **Getaway · Multiplayer** | 4–8 | One per player | Host a room, scan the QR code or enter the eight-character code. Make deals, betray partners and steal the diamond. |
+| **[Damage Control](games/damage-control.md) · Multiplayer** | 3–8 | One per player | Defend a scandal while friends interrupt with private evidence. Explain a twist, then vote for the funniest moment. |
 | **Getaway · Offline download** | 4–8 | One shared | Reveal your escape route with fingers. One phone keeps score. |
 | **Loud & Wrong** | 4–10 | One shared | Two teams take turns helping a teammate guess the card on their forehead. |
 | **Am I a Bin?** | 2–10 | One shared | Ask up to eight yes/no questions to identify the card on your forehead. |
 
 For either forehead game, choose **Objects** for 400 everyday items suitable for teens, **Party mix** for 1,700 cards without celebrity trivia, or **Everything** for all 2,000. Both games share [six themed packs and a local draw history](prototype/NOTES.md#shared-phone-categories). One person holds the phone facing out while a friend taps.
 
-For multiplayer, use a different phone for each person. Open the invitation in your normal browser and keep using that browser to resume. Enter a nickname only. A room code is an invitation. Share it privately. The roster freezes at the start. A missing pick scores zero after 60 seconds. Any player can advance after the reveal. Use a new room to change the crew.
+For multiplayer, use a different phone for each person. Open the invitation in your normal browser and keep using that browser to resume. Enter a nickname only. A room code is an invitation. Share it privately. The roster freezes at the start. Getaway gives you 60 seconds to pick a ride. Damage Control gives you 25 seconds to vote. Any player can advance after the reveal. Use a new room to change the crew.
 
 ## The first game
 
@@ -53,7 +54,6 @@ If the wrong number of people show up for a vehicle, everyone on it gets caught.
 
 | Game | Players | What happens around the table |
 | --- | --- | --- |
-| **Damage Control** | 3–8 | You're the spokesperson for a hotel with a horse in the lift. Halfway through your apology, someone leaks a receipt for **six more horses**. Keep talking. |
 | **The Fine Print** | 3–8 | Sell the group a ridiculous superpower. Your neighbour holds the secret side effect and has ten seconds to ruin your pitch. Vote on which deal you'd still take. |
 | **Mouth Trap** | 4–10 | Secretly get another player to say a particular phrase in normal conversation. Play in the background all evening. Accuse someone too early and you give them a point. |
 | **Cut the Wrong Wire** | 2–5 | One player sees a bizarre control panel. Everyone else holds different parts of the manual. Explain how to disarm it without showing anyone your screen. |
@@ -70,7 +70,7 @@ If the wrong number of people show up for a vehicle, everyone on it gets caught.
 
 ## Development and release
 
-Use Node 24, npm and the Firebase CLI. The [multiplayer notes](multiplayer/README.md) explain access, expiry, limitations and the single rules test. The local preview opens the live site for Getaway room setup. The [standalone HTML download](https://github.com/hjnieuwenhuizen/bad-company-games/releases/latest/download/Riot-Club.html) has a shared-phone edition of Getaway. Only the deployed origins connect to real rooms.
+Use Node 24, npm and the Firebase CLI. The [multiplayer notes](multiplayer/README.md) explain access, expiry, limitations and the room tests. The local preview opens the live site for room setup. The [standalone HTML download](https://github.com/hjnieuwenhuizen/bad-company-games/releases/latest/download/Riot-Club.html) has a shared-phone edition of Getaway. Only the deployed origins connect to real rooms.
 
 ```sh
 npm ci

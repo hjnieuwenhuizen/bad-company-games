@@ -116,6 +116,160 @@ const legalMove =
   spend +
   "))";
 const drawKeys = JSON.stringify(dealTurns.map(String)).replaceAll('"', "'");
+const news = table + ".child('edition').val() === 6";
+const size = table + ".child('size').val()";
+const podium = "((" + cursor + " - 1) % " + size + " + 1)";
+const speaker = table + ".child('seats').child(" + podium + "+'').val()";
+const press = table + ".child('press').child(" + cursor + "+'')";
+const air = press + ".child('air/at')";
+const onAir =
+  air + ".exists() && now < " + air + ".val() + 35000 + 5000 * " + size;
+const voting =
+  air + ".exists() && now >= " + air + ".val() + 35000 + 5000 * " + size;
+const cutoff = air + ".val() + 60000 + 5000 * " + size;
+const target = table + ".child('seats').child(newData.val()+'')";
+const legalStar =
+  "newData.isNumber() && (newData.val() === 0 || (" +
+  target +
+  ".exists() && " +
+  target +
+  ".val() !== auth.uid && (newData.val() === " +
+  podium +
+  " || " +
+  press +
+  ".child('leaks').child(" +
+  target +
+  ".val()).exists())))";
+const receipt = press + ".child('leaks').child(auth.uid)";
+const validFlag = {
+  ".validate": "newData.isBoolean() && newData.getPriority() === null",
+};
+const stamp = {
+  ".validate": "newData.val() === now && newData.getPriority() === null",
+};
+const newsFields = {
+  issue: {
+    ".write":
+      canJoin +
+      " && !" +
+      table +
+      ".exists() && " +
+      fresh +
+      " && newData.parent().child('edition').val() === 6 && newData.isNumber() && newData.val() >= 0 && newData.val() < 160 && newData.val()%1 === 0",
+  },
+  bets: {
+    $uid: {
+      ".write":
+        member +
+        " && " +
+        news +
+        " && auth.uid === $uid && " +
+        safe +
+        " && newData.val() === " +
+        cursor +
+        " && (!data.exists() || data.val() <= " +
+        cursor +
+        " - " +
+        podium +
+        ") && !" +
+        receipt +
+        ".exists() && newData.parent().parent().child('press').child(" +
+        cursor +
+        "+'').child('leaks').child(auth.uid).child('bet').val() === true",
+    },
+  },
+  press: {
+    $round: {
+      air: {
+        ".write":
+          current +
+          " && " +
+          news +
+          " && " +
+          fresh +
+          " && (auth.uid === " +
+          speaker +
+          " || now >= " +
+          table +
+          ".child('starts').child($round).val()+35000)",
+        ".validate": "newData.hasChildren(['at','alternate','lawyer'])",
+        at: stamp,
+        alternate: validFlag,
+        lawyer: validFlag,
+        $other: { ".validate": false },
+      },
+      // Reserve time for the opening line and a response to the last card.
+      mic: {
+        ".write":
+          current +
+          " && " +
+          news +
+          " && " +
+          safe +
+          " && newData.val() === now && now >= " +
+          air +
+          ".val() + 5000 && (!data.exists() || now >= data.val()+4000) && !" +
+          receipt +
+          ".exists() && newData.parent().child('leaks').child(auth.uid).child('at').val() === now",
+      },
+      leaks: {
+        $uid: {
+          ".write":
+            current +
+            " && " +
+            news +
+            " && " +
+            fresh +
+            " && auth.uid === $uid && auth.uid !== " +
+            speaker +
+            " && " +
+            onAir +
+            " && (!" +
+            press +
+            ".child('mic').exists() || " +
+            press +
+            ".child('mic').val() <= now-4000)",
+          ".validate":
+            "newData.parent().parent().child('mic').val() === now && newData.hasChildren(['at','card','bet']) && (newData.child('bet').val() === false || newData.parent().parent().parent().parent().child('bets').child(auth.uid).val() === " +
+            cursor +
+            ")",
+          at: stamp,
+          bet: validFlag,
+          card: {
+            ".validate":
+              "newData.getPriority() === null && newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() < 560 && " +
+              table +
+              ".child('seats').child((newData.val()%8+1)+'').val() === auth.uid",
+          },
+          $other: { ".validate": false },
+        },
+      },
+    },
+  },
+};
+const roomComplete =
+  "((" +
+  news +
+  " && " +
+  cursor +
+  " % " +
+  size +
+  " === 0) || (!(" +
+  news +
+  ") && " +
+  cursor +
+  " % 5 === 0))";
+const admissionDeal = "newData.parent().child('deals').child(auth.uid)";
+const allowDeal =
+  "((newData.child('edition').val() === 5 && " +
+  admissionDeal +
+  ".hasChildren(" +
+  drawKeys +
+  ")) || (newData.child('edition').val() === 6 && newData.child('issue').exists() && " +
+  admissionDeal +
+  ".child('3').exists() && !" +
+  admissionDeal +
+  ".child('5').exists()))";
 const rules = {
   ".read": false,
   ".write": false,
@@ -143,34 +297,37 @@ const rules = {
         auth +
         " && !newData.exists() && data.exists() && (data.child('table/created').val() <= now - 7200000 || (" +
         first +
-        " && (!data.child('table/turn').exists() || (data.child('table/turn').val() % 5 === 0 && data.child('table/ends').child(" +
+        " && (!data.child('table/turn').exists() || (" +
+        roomComplete +
+        " && data.child('table/ends').child(" +
         cursor +
         "+'').exists()))))",
       ".validate":
         "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/) && newData.child('table/created').val() > now - 7200000",
       table: {
+        ...newsFields,
         ".read": member,
         // Seat, nickname and size must be claimed in a single atomic update.
         ".validate":
           joined +
           " && (data.child('size').val() === newData.child('size').val() || (" +
           claim +
-          " && newData.child('edition').val() === 5 && newData.child('ready').child(auth.uid).val() === false && newData.parent().child('deals').child(auth.uid).hasChildren(" +
-          drawKeys +
-          ")" +
+          " && newData.child('ready').child(auth.uid).val() === false && " +
+          allowDeal +
           " && " +
           admission +
           ".child('code').val() === $code && " +
           admission +
           ".child('at').val() === now))",
         edition: {
+          ".read": active + " && !" + table + ".child('turn').exists()",
           ".write":
             canJoin +
             " && !" +
             table +
             ".exists() && " +
             fresh +
-            " && newData.val() === 5",
+            " && (newData.val() === 5 || newData.val() === 6)",
         },
         ready: {
           $uid: {
@@ -181,7 +338,7 @@ const rules = {
               " && newData.isBoolean() && !" +
               table +
               ".child('turn').exists() && !newData.parent().parent().child('turn').exists()" +
-              " && newData.parent().parent().child('edition').val() === 5 && newData.parent().parent().child('players').child(auth.uid).exists()",
+              " && newData.parent().parent().child('edition').val() >= 5 && newData.parent().parent().child('players').child(auth.uid).exists()",
           },
         },
         created: { ".write": auth + " && " + nowStamp },
@@ -218,10 +375,21 @@ const rules = {
             " && " +
             safe +
             " && " +
+            "((" +
+            news +
+            " && " +
+            size +
+            " >= 3 && newData.val() <= 10*" +
+            size +
+            ") || (!(" +
+            news +
+            ") && " +
+            size +
+            " >= 4 && newData.val() <= 50)) && newData.parent().child('starts').child(newData.val()+'').val() === now && ((!data.exists() && newData.val() === 1 && (" +
             table +
-            ".child('size').val() >= 4 && newData.val() <= 50 && newData.parent().child('starts').child(newData.val()+'').val() === now && ((!data.exists() && newData.val() === 1 && (" +
+            ".child('edition').val() < 5 || !" +
             table +
-            ".child('edition').val() !== 5 || (" +
+            ".child('edition').exists() || (" +
             allReady +
             ")) && (" +
             first +
@@ -248,11 +416,21 @@ const rules = {
               current +
               " && " +
               nowStamp +
+              " && ((" +
+              news +
+              " && " +
+              voting +
               " && (now >= " +
+              cutoff +
+              " || (" +
+              allLocked +
+              "))) || (!(" +
+              news +
+              ") && (now >= " +
               deadline +
               " || (" +
               allLocked +
-              "))",
+              "))))",
           },
         },
         locks: {
@@ -275,10 +453,18 @@ const rules = {
             " && auth.uid === $uid && " +
             fresh +
             " && newData.parent().parent().child('table/players').child(auth.uid).exists()",
-          ".validate": "newData.hasChildren(" + drawKeys + ")",
+          ".validate":
+            "newData.parent().parent().child('table/edition').val() === 6 || newData.hasChildren(" +
+            drawKeys +
+            ")",
           $round: {
             ".read":
-              member + " && " + table + ".child('ends').child($round).exists()",
+              member +
+              " && !(" +
+              news +
+              ") && " +
+              table +
+              ".child('ends').child($round).exists()",
             ".validate":
               "$round.matches(/^(" +
               dealTurns.join("|") +
@@ -292,11 +478,24 @@ const rules = {
             member + " && " + table + ".child('ends').child($round).exists()",
           $uid: {
             ".write":
+              fresh +
+              " && ((" +
+              news +
+              " && " +
+              current +
+              " && auth.uid === $uid && " +
+              voting +
+              " && now < " +
+              cutoff +
+              " && " +
+              legalStar +
+              ") || (!(" +
+              news +
+              ") && " +
               canLock +
               " && " +
-              fresh +
-              " && " +
               legalMove +
+              "))" +
               " && newData.parent().parent().parent().child('table/locks').child(auth.uid).val() === " +
               cursor,
           },

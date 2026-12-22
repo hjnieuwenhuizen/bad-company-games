@@ -1,0 +1,240 @@
+.dcDemo,
+.dcStory {
+  border-radius: 13px;
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: 0 4px #100c1899;
+  padding: 13px;
+  overflow-wrap: anywhere;
+}
+.dcDemo {
+  max-width: 365px;
+  width: 100%;
+  text-align: center;
+  display: grid;
+  gap: 7px;
+  transform: rotate(-1deg);
+  border: 3px solid var(--bg);
+  font-weight: bold;
+  line-height: 1.24;
+}
+.dcLine,
+.dcStory small {
+  font: 19px/1.1 Bang;
+  letter-spacing: 0.05em;
+  color: #612e97;
+}
+.dcLine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+#app .dcLine .art {
+  margin: 0;
+  box-shadow: none;
+  display: block;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  flex: none;
+}
+.dcDemo b,
+.dcStory strong {
+  display: block;
+  font: clamp(22px, 6vw, 29px)/1.14 Bang;
+  letter-spacing: 0.025em;
+  text-wrap: balance;
+}
+.dcDemo span:not(.art) {
+  font-size: 15px;
+}
+.dcDemo .dcTap {
+  background: var(--accent);
+  border: 2px solid;
+  border-radius: 9px;
+  padding: 6px 22px;
+  justify-self: center;
+}
+.dcBar,
+.dcRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dcBar {
+  margin: 9px 0;
+  padding: 7px 12px;
+  border-block: 2px solid var(--line);
+  font-weight: 700;
+  color: var(--tag);
+  text-align: left;
+}
+.dcBar b {
+  color: var(--accent);
+  font: 28px/1 Bang;
+}
+.dc {
+  overflow-wrap: anywhere;
+}
+.dcStory {
+  margin: 12px 0;
+  text-align: left;
+  padding: 13px 16px;
+}
+.dcStory small {
+  display: block;
+  margin-bottom: 6px;
+  text-transform: none;
+}
+.dcStory strong {
+  font-size: clamp(23px, 5vw, 30px);
+}
+.dcBreak {
+  background: #ff94b3;
+  transform: rotate(-1deg);
+}
+.dcBreak small,
+.dcPrivate small {
+  color: #341941;
+}
+.dcPrivate {
+  background: var(--tag);
+}
+.dc .dcTip,
+.dcLeak {
+  border-left: 4px solid var(--tag);
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--panel);
+  color: var(--fg);
+  border-radius: 6px;
+}
+.dcLeak small {
+  color: var(--tag);
+  font: 700 15px DM;
+  letter-spacing: normal;
+}
+.dcLeak strong {
+  font: 700 17px/1.3 DM;
+  letter-spacing: normal;
+}
+.dc .dcOption {
+  padding: 12px;
+  color: var(--fg);
+  font: 700 17px/1.25 DM;
+  min-height: 48px;
+  width: 100%;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  margin: 4px 0;
+}
+.dcOption[aria-pressed="true"] {
+  background: #402e60;
+  border-color: var(--tag);
+}
+.dcOption[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+.dcOption:has(span) {
+  text-align: left;
+}
+.dcOption span,
+.dcRow span {
+  display: block;
+  font: 15px/1.3 DM;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.dc .hint {
+  margin: 9px 0;
+}
+.dcRow {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.dcRow div {
+  flex: 1;
+  min-width: 0;
+}
+.dcRow strong {
+  color: var(--accent);
+  font: 26px/1 Bang;
+}
+.dcRow > b {
+  min-width: 53px;
+  text-align: right;
+}
+.dc .help {
+  text-align: left;
+}
+#app .play:has(.dc) {
+  margin-top: 10px;
+}
+#app:has(.dc) header {
+  padding: 6px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dcBreak,
+  .dcTable {
+    animation: newsflash 0.32s ease-out both;
+  }
+  @keyframes newsflash {
+    from {
+      transform: scale(0.89) rotate(-4deg);
+      opacity: 0.4;
+    }
+  }
+}
+.dcLock {
+  position: sticky;
+  bottom: 0;
+  padding: 8px 0 max(12px, env(safe-area-inset-bottom));
+  background: var(--bg);
+  z-index: 1;
+}
+.dcLock .primary,
+.dc [data-do="dc-air"],
+.dc [data-do="dc-drop"] {
+  margin-top: 6px;
+}
+.dcOption b {
+  overflow-wrap: anywhere;
+  min-width: 30%;
+}
+.dc [data-do="dc-swap"] {
+  margin-top: 0;
+}
+.dc .dcTip + .dcOption {
+  margin-top: 10px;
+}
+.dc[data-phase="vote"] .dcBar {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 1;
+}
+@media (max-height: 760px) {
+  .dc[data-phase="prep"] h1,
+  .dc[data-phase="handover"] h1 {
+    font-size: 32px;
+    margin: 8px 0;
+  }
+  .dc .dcTip,
+  .dcStory {
+    padding: 10px 12px;
+  }
+  .dc p {
+    margin: 9px 0;
+  }
+  .dc .dcOption {
+    padding: 9px 10px;
+  }
+  .dc .dcBar {
+    margin: 5px 0;
+  }
+}

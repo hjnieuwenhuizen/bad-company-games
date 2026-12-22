@@ -189,9 +189,12 @@ function visible(): number[] {
   );
 }
 function riot(ids: number[], live: boolean): string {
-  return `<section class="shelf">${ids.map((i) => button("open-" + i, `<span class="cover">${coverArt(i)}<span class="sticker">${games[i].mood}</span><strong>${games[i].name}</strong></span><span class="foot"><span>${meta(i)}${live ? `<span class="devices">${i === 0 && !portableGame ? "Multiplayer · 1 phone each" : "1 shared phone"}</span>` : ""}</span><span class="go">${icon("right")}</span></span>`, "box g" + i)).join("")}${live && ids.length > 1 ? button("random", icon("dice") + "Surprise me", "random") : ""}</section>`;
+  return `<section class="shelf">${ids.map((i) => button("open-" + i, `<span class="cover">${coverArt(i)}<span class="sticker">${games[i].mood}</span><strong>${games[i].name}</strong></span><span class="foot"><span>${meta(i)}${live ? `<span class="devices">${isNetworkGame(i) ? "Multiplayer · 1 phone each" : "1 shared phone"}</span>` : ""}</span><span class="go">${icon("right")}</span></span>`, "box g" + i)).join("")}${live && ids.length > 1 ? button("random", icon("dice") + "Surprise me", "random") : ""}</section>`;
 }
-const playable = [0, 7, 8];
+function isNetworkGame(i: number): boolean {
+  return i === 1 || (i === 0 && !portableGame);
+}
+const playable = [0, 1, 7, 8];
 function inPlay(): number[] {
   const ids = visible();
   return playable.filter((id) => ids.includes(id));
@@ -199,7 +202,7 @@ function inPlay(): number[] {
 function shelf(): string {
   const live = inPlay(),
     later = visible().filter((id) => !playable.includes(id));
-  return `${onlineAvailable && rememberedCode() ? button("resume", "Resume Getaway · " + rememberedCode(), "link") : ""}<section class="intro"><div><h1>Pick your <em>poison.</em></h1><p>Good friends. Terrible decisions. Pick a game.</p></div>${filterBar()}</section>
+  return `${onlineAvailable && rememberedCode() ? button("resume", "Resume room · " + rememberedCode(), "link") : ""}<section class="intro"><div><h1>Pick your <em>poison.</em></h1><p>Good friends. Terrible decisions. Pick a game.</p></div>${filterBar()}</section>
  ${live.length ? `<h2 class="divider">Play now</h2>${riot(live, true)}` : `<div class="empty"><h2>No playable match.</h2>${button("clear", "Clear filters")}</div>`}
  ${later.length ? `<h2 class="divider later">On the drawing board · Previews only</h2>${riot(later, false)}` : ""}`;
 }
@@ -207,7 +210,7 @@ function details(): string {
   const g = games[featured];
   if (!playable.includes(featured))
     return `<section class="details">${coverArt(featured)}<div><small>${g.mood} · Concept only</small><h1>${g.name}</h1>${meta(featured)}<p>${g.pitch}</p>${button("shelf", "Back to the shelf")}</div></section>`;
-  const online = featured === 0 && !portableGame;
+  const online = isNetworkGame(featured);
   const startLabel = "Start game " + icon("right");
   const play = online
     ? roomLink(true, startLabel, "primary startGame") +
@@ -218,7 +221,9 @@ function details(): string {
         "primary startGame",
       );
   const intro = online
-    ? "Host a room. Friends scan your QR code to join."
+    ? featured === 1
+      ? "Defend an absurd scandal. Friends interrupt with evidence. Vote for the funniest moment."
+      : "Host a room. Friends scan your QR code to join."
     : featured === 0
       ? "Everyone shows their choice with fingers. One phone keeps score."
       : featured === 7
@@ -226,7 +231,7 @@ function details(): string {
         : "Ask yes or no questions to guess the card on your forehead.";
   return `<section class="details playable">
     <div class="gameIntro">${coverArt(featured)}<div><small>${online ? "Multiplayer · 1 phone each" : "1 shared phone"}</small><h1>${g.name}</h1>${meta(featured)}</div></div>
-    <div class="gameBody"><p class="introLine">${intro}</p>${featured === 0 ? "" : categoryPicker(chosenTheme)}${play}${tutorial(featured)}</div>
+    <div class="gameBody"><p class="introLine">${intro}</p>${featured <= 1 ? "" : categoryPicker(chosenTheme)}${play}${tutorial(featured)}</div>
   </section>`;
 }
 const roundTag = (): string =>
@@ -374,6 +379,8 @@ document.addEventListener("click", (event) => {
   )
     return;
   switch (action) {
+    case "dc":
+      return newsAction(n);
     case "onlineHost":
       return showForm(true);
     case "onlineJoin":

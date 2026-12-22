@@ -116,7 +116,11 @@ function foreheadGuide(loud: boolean): GuideStep[] {
 }
 
 function guideSteps(game: number): GuideStep[] {
-  return game === 0 ? getawayGuide() : foreheadGuide(game === 7);
+  return game === 1
+    ? newsGuide()
+    : game === 0
+      ? getawayGuide()
+      : foreheadGuide(game === 7);
 }
 function tutorial(game: number, steps: GuideStep[] = guideSteps(game)): string {
   const step = steps[guidePage];
@@ -134,7 +138,7 @@ function tutorial(game: number, steps: GuideStep[] = guideSteps(game)): string {
 function changeGuide(direction: string): void {
   const guide = app.querySelector<HTMLElement>(".guide");
   if (!guide) return;
-  const game = stage === "room" ? 0 : featured;
+  const game = stage === "room" ? (table?.edition === 6 ? 1 : 0) : featured;
   const steps = guideSteps(game);
   guidePage =
     direction === "next"

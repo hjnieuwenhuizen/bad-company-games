@@ -4,9 +4,13 @@
 
 Run `npm ci` and then `node prototype/preview.mjs` with Node 24, then open [the local shelf](http://127.0.0.1:4377/). The server listens on this computer only. For a single portable file, run `node prototype/preview.mjs --files-only` and copy `prototype/dist/Riot-Club.html` to a device that opens local HTML in a JavaScript-enabled browser. File preview apps may only display a static page. Playing requires no app install, camera, microphone or motion permission.
 
-## Tonight’s three games
+## Tonight’s four games
 
 Tap **Start game** to open setup. Use **Next** and **Back** in the illustrated guide below it to learn a turn. Surprise me chooses only from playable games matching the filters.
+
+### Damage Control · 3–8 players · one phone each
+
+Host a QR room online. Take turns defending a scandal while everyone else waits for a chance to drop evidence. Halfway through the defence a twist appears. The group votes in secret for the funniest moment. The [rules and worked example](../games/damage-control.md) cover lawyers, Front page, scoring and the ten-match deck budget. The downloadable file links to the hosted game for this one.
 
 ### Shared-phone categories
 
@@ -56,7 +60,7 @@ A correct guess earns two points. After four questions the guesser can ask for h
 | Candidate | What happens face to face | Failure mode and cheap experiment |
 | --- | --- | --- |
 | **Getaway** | Make a promise to somebody you can see. Reveal the lie at the same instant. Everyone acts every round. | A stable split can become routine. Test whether people actually break deals for personal gain. |
-| **Damage Control** | The spokesperson explains a horse in the lift. Another player asks why the other six were invoiced as staff. | A confident speaker can monopolize the table. Give everyone a headline or receipt, limit the apology to two sentences and let the next person inherit the final sentence. Count how many different people talk. |
+| **Damage Control** | A zoo has one goat. The speaker must explain why it was spotted posing as a penguin. | A confident speaker can monopolize the table. Give everyone a headline or receipt, limit the apology to two sentences and let the next person inherit the final sentence. Count how many different people talk. |
 | **Cut the Wrong Wire** | One person describes a panel and the others negotiate contradictory instructions. | The expert can take over, repeated puzzles become memorized and the panel pulls eyes down. Try one 60-second puzzle with each clue owner allowed one correction. See if the panel holder looks up. |
 
 **Release candidate — Getaway, conditional on a rematch test.** It has the lowest content burden and no acting requirement or single busy operator. If deals are mechanical, test Damage Control alongside a revised version of Getaway. Cut the Wrong Wire is the strongest small-group follow-up once there is a reliable way to test puzzle solvability.

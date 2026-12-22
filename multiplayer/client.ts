@@ -20,6 +20,9 @@ import {
 import qr from "qrcode-generator";
 import {
   admission,
+  broadcast,
+  publish,
+  verdict,
   begin,
   ballot,
   reveal,
@@ -74,17 +77,21 @@ export class Session {
   private path(suffix = "") {
     return ref(this.db, "rooms/" + this.code + suffix);
   }
-  async enter(name: string, create: boolean): Promise<void> {
+  async enter(name: string, create: boolean, issue?: number): Promise<void> {
     const { db, code, uid } = this;
-    if (create) return update(ref(db), admission(code, uid, name, 1));
+    if (create) return update(ref(db), admission(code, uid, name, 1, issue));
     // Restore a locked seat before checking whether new admissions are allowed.
     if ((await get(this.path("/table/players/" + uid))).exists()) return;
     if (!name) throw Error("No saved seat");
+    const news = (await get(this.path("/table/edition"))).val() === 6;
     for (let attempt = 0; attempt < 8; attempt++) {
       const size: number = (await get(this.path("/table/size"))).val();
       if (!size || size >= 8) throw Error("Unavailable");
       try {
-        return await update(ref(db), admission(code, uid, name, size + 1));
+        return await update(
+          ref(db),
+          admission(code, uid, name, size + 1, news ? 0 : undefined),
+        );
       } catch (error) {
         // Concurrent requests may have both targeted the last empty seat.
         if ((await get(this.path("/table/size"))).val() === size) throw error;
@@ -119,6 +126,15 @@ export class Session {
   lock(turn: number, route: Route): Promise<void> {
     return update(this.path(), ballot(turn, this.uid, route));
   }
+  broadcast(turn: number, alternate: boolean, lawyer: boolean): Promise<void> {
+    return update(this.path(), broadcast(turn, alternate, lawyer));
+  }
+  publish(turn: number, card: number, bet: boolean): Promise<void> {
+    return update(this.path(), publish(turn, this.uid, card, bet));
+  }
+  verdict(turn: number, seat: number): Promise<void> {
+    return update(this.path(), verdict(turn, this.uid, seat));
+  }
   finish(turn: number): Promise<void> {
     return update(this.path(), reveal(turn));
   }
@@ -147,6 +163,7 @@ export async function connect(
   name: string,
   joinCode: string,
   create: boolean,
+  issue?: number,
 ): Promise<Session> {
   const { db, uid } = await (identity ??= signIn().catch((error) => {
     identity = undefined;
@@ -155,7 +172,7 @@ export async function connect(
   goOnline(db);
   const session = new Session(db, uid, create ? randomCode() : joinCode);
   try {
-    await session.enter(name, create);
+    await session.enter(name, create, issue);
     return session;
   } catch (error) {
     session.disconnect();
@@ -174,7 +191,7 @@ export function qrCode(url: string): string {
     for (let x = 0; x < size; x++)
       if (code.isDark(y, x)) dots.push("M" + x + " " + y + "h1v1h-1z");
   return (
-    '<svg role="img" aria-label="Scan to join Getaway" viewBox="-4 -4 ' +
+    '<svg role="img" aria-label="Scan to join the room" viewBox="-4 -4 ' +
     (size + 8) +
     " " +
     (size + 8) +

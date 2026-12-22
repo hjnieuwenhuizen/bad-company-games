@@ -7,7 +7,17 @@ export const dealTurns = Array.from({ length: 50 }, (_, i) => i + 1).filter(
 );
 export type Seats = Record<string, string>;
 export type Votes = Record<string, Route>;
+export type Broadcast = { at: number; alternate: boolean; lawyer: boolean };
+export type Scoop = { at: number; card: number; bet: boolean };
+export type Conference = {
+  mic?: number;
+  air?: Broadcast;
+  leaks?: Record<string, Scoop>;
+};
 export type Table = {
+  issue?: number;
+  press?: Record<number, Conference>;
+  bets?: Record<string, number>;
   created: number;
   edition?: number;
   size: number;
@@ -26,15 +36,23 @@ export function admission(
   uid: string,
   name: string,
   seat: number,
+  issue?: number,
 ): Command {
   const path = "rooms/" + code + "/table/";
   const numbers = crypto.getRandomValues(new Uint32Array(dealTurns.length));
   return {
-    ["rooms/" + code + "/deals/" + uid]: Object.fromEntries(
-      dealTurns.map((t, i) => [t, numbers[i]]),
-    ),
+    ["rooms/" + code + "/deals/" + uid]:
+      issue !== undefined
+        ? { 3: numbers[0] }
+        : Object.fromEntries(dealTurns.map((t, i) => [t, numbers[i]])),
     ["admissions/" + uid]: { at: now, code },
-    ...(seat === 1 ? { [path + "created"]: now, [path + "edition"]: 5 } : {}),
+    ...(seat === 1
+      ? {
+          [path + "created"]: now,
+          [path + "edition"]: issue === undefined ? 5 : 6,
+          ...(issue === undefined ? {} : { [path + "issue"]: issue }),
+        }
+      : {}),
     [path + "ready/" + uid]: false,
     [path + "size"]: seat,
     [path + "seats/" + seat]: uid,
@@ -46,6 +64,28 @@ export function begin(turn: number): Command {
 }
 export function ballot(turn: number, uid: string, route: Route): Command {
   return { ["picks/" + turn + "/" + uid]: route, ["table/locks/" + uid]: turn };
+}
+export function broadcast(
+  turn: number,
+  alternate: boolean,
+  lawyer: boolean,
+): Command {
+  return { ["table/press/" + turn + "/air"]: { at: now, alternate, lawyer } };
+}
+export function publish(
+  turn: number,
+  uid: string,
+  card: number,
+  bet: boolean,
+): Command {
+  return {
+    ["table/press/" + turn + "/mic"]: now,
+    ["table/press/" + turn + "/leaks/" + uid]: { at: now, card, bet },
+    ...(bet ? { ["table/bets/" + uid]: turn } : {}),
+  };
+}
+export function verdict(turn: number, uid: string, seat: number): Command {
+  return { ["picks/" + turn + "/" + uid]: seat, ["table/locks/" + uid]: turn };
 }
 export function reveal(turn: number): Command {
   return { ["table/ends/" + turn]: now };

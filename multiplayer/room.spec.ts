@@ -11,7 +11,15 @@ import {
   remove,
 } from "firebase/database";
 import rules from "./rules.ts";
-import { admission, begin, ballot, reveal, randomCode } from "./protocol.ts";
+import {
+  admission,
+  begin,
+  ballot,
+  broadcast,
+  publish,
+  reveal,
+  randomCode,
+} from "./protocol.ts";
 
 assert.equal(readFileSync("database.rules.json", "utf8"), rules);
 const endpoint = process.env.FIREBASE_DATABASE_EMULATOR_HOST;
@@ -60,6 +68,10 @@ try {
   skip[path + "/table/ready/user1"] = true;
   await deny(update(ref(clients[1]), skip));
   await join(1);
+  await deny(set(at(1, "/table/issue"), 5));
+  await deny(
+    update(ref(clients[2]), admission(code, "user2", "Wrong Game", 2, 17)),
+  );
   await deny(get(ref(clients[1], "rooms")));
   await deny(get(at(2, "/table")));
   await deny(join(2, 2, "<script>"));
@@ -124,6 +136,8 @@ try {
   await deny(update(at(1), { ...begin(1), "table/ready/user1": false }));
   await deny(update(at(2), begin(1)));
   await update(at(1), begin(1));
+  await deny(update(at(1), broadcast(1, false, false)));
+  await deny(update(at(2), publish(1, "user2", 1, true)));
   await deny(set(ready(8), false));
   await deny(remove(at(1)));
   await deny(update(at(2), reveal(2)));

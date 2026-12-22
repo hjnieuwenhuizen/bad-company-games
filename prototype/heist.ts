@@ -43,6 +43,7 @@ function fetchDeals(s: RoomSession, t: RoomTable, n: number): void {
       });
   }
   if (!deals.has(s.uid)) request(0, [s.uid]);
+  if (t.edition === 6) return;
   for (let k = n - roundNumber(n) + 3; k <= n; k++) {
     if (!t.ends?.[k]) continue;
     const informant = escapePlan(t.created, k, t.size).informant;

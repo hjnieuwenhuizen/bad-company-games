@@ -16,8 +16,18 @@ const read = (file) => readFileSync(file, "utf8");
 
 mkdirSync("dist", { recursive: true });
 cpSync("assets", "dist/assets", { recursive: true });
+function newsText(file) {
+  const data = read(file);
+  if (/[<>&]/.test(data)) throw Error("Unexpected markup in " + file);
+  return JSON.stringify(data);
+}
 const script = stripTypeScriptTypes(
-  "const wordSource = " +
+  "const scandalSource = " +
+    newsText("scandals.txt") +
+    ";\nconst evidenceSource = " +
+    newsText("evidence.txt") +
+    ";\n" +
+    "const wordSource = " +
     JSON.stringify(read("words.txt")).replaceAll("<", "\\u003c") +
     ";\n" +
     read("deck.ts") +
@@ -33,6 +43,10 @@ const script = stripTypeScriptTypes(
     "\n" +
     read("heist.ts") +
     "\n" +
+    read("press.ts") +
+    "\n" +
+    read("news.ts") +
+    "\n" +
     read("online.ts") +
     "\n" +
     read("headbands.ts") +
@@ -43,7 +57,13 @@ const script = stripTypeScriptTypes(
 );
 
 const css =
-  read("style.css") + "\n" + read("practice.css") + "\n" + read("online.css");
+  read("style.css") +
+  "\n" +
+  read("practice.css") +
+  "\n" +
+  read("online.css") +
+  "\n" +
+  read("news.css");
 const page = `<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
