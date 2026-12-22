@@ -87,27 +87,30 @@ function getawayGuide(): GuideStep[] {
 
 function foreheadGuide(loud: boolean): GuideStep[] {
   const card = loud ? "Lawn mower" : "Sock";
+  const choice = loud ? ["Pass", "Got it! +1"] : ["Yes", "No"];
   return [
     {
-      title: "Screen facing your friends",
+      title: "Sam guesses. Jo taps.",
       picture: `<svg role="img" aria-label="Guesser holding the phone above their eyes, with the word facing the group" class="vanArt" viewBox="0 0 300 126"><g stroke="#100e18" stroke-width="5" stroke-linejoin="round"><path fill="#fcad75" d="M96 20H204V78Q150 160 96 78Z"/><path d="M114 73l16 3M186 73l-16 3M133 93Q150 110 167 93" fill="none"/><rect x="64" y="6" width="172" height="54" rx="9" fill="var(--tag)"/><path d="M27 135L47 57Q50 24 64 34L78 51L69 77L57 135M273 135L253 57Q250 24 236 34L222 51L231 77L243 135" fill="#fcad75"/></g><text x="150" y="44" font-family="Bang" font-size="30" fill="#100e18" text-anchor="middle">${card}</text></svg>`,
-      caption:
-        (loud ? "Split into two teams. " : "") +
-        "One person holds the phone against their forehead. A friend starts the turn so the guesser can’t see the word.",
+      caption: loud
+        ? "Split into two teams. Sam holds the screen facing teammates. Jo taps Start and gives clues. Most points after three rounds wins."
+        : "Sam holds the screen facing friends. Jo taps Show and reads the topic aloud. For Sock, say “Things you wear”. Aim for a group total of one point per player.",
     },
     {
-      title: loud ? "Give clues out loud" : "Ask yes or no questions",
-      picture: `<div class="dialogue"><b>${loud ? "“It gives the garden a haircut.”" : "“Do I go on a foot?”"}</b><b>${loud ? "“A lawn mower!”" : "“Yes!”"}</b></div>`,
+      title: loud ? "Describe it without naming it" : "Narrow it down",
+      picture: `<div class="exampleTurn"><div class="dialogue"><b>${loud ? "Jo · “It cuts the grass.”" : "Sam · “Do I go on a foot?”"}</b><b>${loud ? "Sam · “Lawn mower!”" : "Jo · “Yes!”"}</b></div><div class="sampleTaps"><span>${choice[0]}</span><span>${choice[1]}</span></div></div>`,
       caption: loud
-        ? "Your team describes the card without saying the answer. A friend taps Got it for a point or Pass for zero. Guess up to five cards in 45 seconds."
-        : "A friend says and taps Yes or No. A wrong guess uses one question. After four questions a friend can mime a clue.",
+        ? "Jo taps Got it for 1 point. Saying “lawn” breaks the rule. Tap Pass for zero. Try five cards in 45 seconds."
+        : "Jo says and taps Yes. Sam guesses “Shoe?” Jo taps No. That uses two of eight questions. Sam still gets a final guess.",
     },
     {
-      title: loud ? "Swap teams" : "Take a final guess",
-      picture: `<div class="lockSample">${loud ? "The Rats +1" : "Sock · Got it! +1"}</div>`,
+      title: loud
+        ? "Take turns and change the rules"
+        : "Choose help or go for two",
+      picture: `<div class="exampleScores"><span>${loud ? "4 right" : "Sock · No help"}<b>+${loud ? 4 : 2}</b></span><span>${loud ? "4 right with dare" : "Sock · With help"}<b>+${loud ? turnPoints(4, true) : 1}</b></span><span>${loud ? "3 right with dare" : "Missed it"}<b>${loud ? "+" + turnPoints(3, true) : "0"}</b></span></div>`,
       caption: loud
-        ? "Both teams get a turn with the same clue rule. Then switch guessers and follow the next rule. Highest score after three rounds wins."
-        : "After eight questions make one last guess. Each correct answer earns the group a point. Pass clockwise until everyone has played.",
+        ? "Both teams play the same rule. Swap guessers next round. Each team can take one dare before a turn. Four or five right earns 2 extra. Otherwise lose 1, minimum zero."
+        : "After four questions, Sam can trade a point for the first letter and a mime. Jo taps Got it for a correct guess. Pass clockwise until everyone has played.",
     },
   ];
 }

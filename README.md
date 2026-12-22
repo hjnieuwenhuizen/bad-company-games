@@ -28,6 +28,8 @@ Read the [Getaway balance results](games/getaway-balance.md). Use the [group pla
 | **Loud & Wrong** | 4–10 | One shared | Two teams take turns helping a teammate guess the card on their forehead. |
 | **Am I a Bin?** | 2–10 | One shared | Ask up to eight yes/no questions to identify the card on your forehead. |
 
+For either forehead game, choose **Objects** for 400 everyday items suitable for teens, **Party mix** for 1,700 cards without celebrity trivia, or **Everything** for all 2,000. Both games share [six themed packs and a local draw history](prototype/NOTES.md#shared-phone-categories). One person holds the phone facing out while a friend taps.
+
 For multiplayer, use a different phone for each person. Open the invitation in your normal browser and keep using that browser to resume. Enter a nickname only. A room code is an invitation. Share it privately. The roster freezes at the start. A missing pick scores zero after 60 seconds. Any player can advance after the reveal. Use a new room to change the crew.
 
 ## The first game

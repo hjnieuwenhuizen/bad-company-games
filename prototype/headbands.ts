@@ -1,0 +1,156 @@
+function packHint(theme: string): string {
+  return theme === defaultPack
+    ? "All topics except celebrities."
+    : theme === allPacks
+      ? "All six packs, including celebrities."
+      : theme === celebrityPack
+        ? "Famous names. Nicknames count."
+        : theme === "Objects"
+          ? "School, home, gadgets, toys and more."
+          : "Fresh cards across both games.";
+}
+// Views for the two shared-phone games. Only the friend facing the screen taps.
+function categoryPicker(theme: string): string {
+  const options = themes
+    .map((name) => {
+      const size = deck.filter((c) => inTheme(c, name)).length;
+      return `<option ${theme === name ? "selected" : ""} value="${name}">${name} · ${size.toLocaleString("en-US")}</option>`;
+    })
+    .join("");
+  return `<div class="packPicker"><label>Category<select id="theme">${options}</select></label><span id="packHint">${packHint(theme)}</span></div>`;
+}
+function ready(): string {
+  const loud = match.mode === "loud";
+  const team = turnTeam(match);
+  const clue = loud ? clueFor(match) : null;
+  const count =
+    match.turn === 0 && !loud
+      ? `<label class="people">Players <select id="guessers">${Array.from({ length: 9 }, (_, i) => `<option ${guessers === i + 2 ? "selected" : ""}>${i + 2}</option>`).join("")}</select></label>`
+      : "";
+  const risk = loud
+    ? match.usedRisk[team]
+      ? '<p class="hint">Dare already used this match.</p>'
+      : `<div class="darePick">${button("risk", match.risk ? "Dare on · Undo" : "Take the dare", "tile", `aria-pressed="${match.risk}"`)}<span>Optional · Once per team. Get 4 or 5 right for +2 bonus. Fewer? Lose 1 from this turn, minimum 0.</span></div>`
+    : "";
+  const lesson = clue
+    ? `<strong>${clue.title}</strong>${clue.rule}<p>${clue.example}</p>Five cards in 45 seconds. Got it earns 1. Pass earns 0.`
+    : `<strong>Eight yes/no questions</strong>A friend reads out the topic. Ask “Can I hold it?” or “Am I alive?” A wrong guess costs one question. After eight, make one last guess.<p>Solve for 2 points. After four questions, ask for a letter and a mime to play for 1 instead.</p>`;
+  return `<section class="setup g${featured}">
+ <small>${games[featured].name} · ${loud ? "Round " + (1 + Math.floor(match.turn / 2)) + " of 3" : "One turn each"}</small>
+ <h1>${loud ? teamNames[team] : "Player " + (match.turn + 1)}, you’re up!</h1>
+ ${match.turn === 0 ? categoryPicker(match.theme) : `<b class="packName">${match.theme}</b>`}${count}
+ <div class="lesson">${lesson}</div>${risk}
+ <div class="handoff">${coverArt(featured)}<div><b>${loud ? (match.turn < 2 ? "Pick your team’s guesser." : "Switch guessers.") : "Guesser, no peeking."}</b> Phone on forehead, screen facing out. A friend taps below.</div></div>
+ ${button("begin", loud ? "Start 45 seconds" : "Show the secret card")}
+ <p class="hint">${loud ? "Two teams alternate. Rivals check the clue rule. Most points after three rounds wins." : "Pass clockwise. Aim for " + match.turns + " points together."}</p>
+ </section>`;
+}
+
+function secondsLeft(): number {
+  return Math.max(0, Math.ceil((match.endAt - Date.now()) / 1000));
+}
+function wordSize(word: string): string {
+  const length = Math.max(...word.split(" ").map((w) => w.length));
+  return length > 12
+    ? "extraLong"
+    : length > 9
+      ? "long"
+      : length > 7
+        ? "medium"
+        : "";
+}
+function wordFace(word: string): string {
+  return `<div class="word"><h1 class="${wordSize(word)}${word.length > 14 ? " phrase" : ""}">${word}</h1></div>`;
+}
+function binClues(current: WordCard, used: number): string {
+  const last = used === 8;
+  const undo =
+    used && (!match.rescued || used > 4) ? button("undo", "Undo", "undo") : "";
+  const trail = match.answers.map((y) => (y ? "Yes" : "No")).join(" · ");
+  const reminder = last
+    ? "One final guess."
+    : used
+      ? "Say and tap Yes or No. Wrong guess? Tap No."
+      : "Read the topic aloud. Say and tap Yes or No.";
+  const help = match.rescued
+    ? `<b>Say “Starts with ${current.word[0]}” and mime one clue. Worth 1.</b>`
+    : used >= 4
+      ? button("rescue", "Offer help · Letter + mime for 1 pt", "aid")
+      : !used && !match.swapped
+        ? button("swap", "Unknown card? Swap once", "aid")
+        : "";
+  return `<div class="instructions binHints">${used ? `<span>${trail}</span>` : ""}${reminder}${undo}${help}</div>`;
+}
+function card(): string {
+  const loud = match.mode === "loud";
+  const used = match.answers.length;
+  const current = match.current!;
+  const last = used === 8;
+  const count = loud
+    ? `<span>${teamNames[turnTeam(match)]} · ${match.cards.length + 1}/5 ${match.risk ? "· Dare" : ""}</span><strong id="clock">${secondsLeft()}s</strong>`
+    : `<span>Say “${current.topic}”</span><strong>${last ? "Final guess" : used === 7 ? "1 question left" : 8 - used + " questions left"}</strong>`;
+  const rule = loud
+    ? `<div class="instructions">${clueFor(match).rule}${current.pack === celebrityPack ? `<span class="betMeter">Free clue · Say “${current.topic}”. Nicknames count.</span>` : ""}${match.risk ? `<span class="betMeter">Dare · ${match.cards.filter((c) => c.correct).length} right · 4 earns +2</span>` : ""}</div>`
+    : binClues(current, used);
+  const controls =
+    loud || last
+      ? ""
+      : `<div class="choices">${button("answer-yes", "Yes", "tile")}${button("answer-no", "No", "tile")}</div>`;
+  return `<div class="face ${loud ? "pink" : "aqua"}">
+ <div class="status">${count}</div>
+ ${wordFace(current.word)}
+ ${rule}
+ <div>${controls}<div class="choices">${button("miss", loud ? "Pass" : last ? "Missed it" : "Give up", "tile")}${button("got", "Got it! +" + (loud || match.rescued ? 1 : 2), "tile hit")}</div></div>
+ </div>`;
+}
+
+function recap(): string {
+  const loud = match.mode === "loud";
+  const [a, b] = match.scores;
+  const final = match.turn === match.turns - 1;
+  const hits = match.cards.filter((c) => c.correct).length;
+  const earned = resultPoints(match);
+  const headline = final
+    ? loud
+      ? a === b
+        ? "A glorious tie!"
+        : teamNames[a > b ? 0 : 1] + " win!"
+      : a >= match.turns
+        ? "Target smashed!"
+        : "So close!"
+    : loud
+      ? hits === 5
+        ? "Five for five!"
+        : hits + " out of 5"
+      : hits
+        ? "Mystery solved!"
+        : "Identity crisis.";
+  const review = match.cards
+    .map(({ word, correct, miss }, i) =>
+      button(
+        "correct-" + i,
+        `<span>${word}</span><b>${correct ? "✓ +" + (loud ? 1 : earned) : miss + " · 0"}</b>`,
+        "adjust",
+        `aria-label="Change score for ${word}" aria-pressed="${correct}"`,
+      ),
+    )
+    .join("");
+  const dare = !match.risk
+    ? ""
+    : hits >= 4
+      ? " · Dare won +2"
+      : hits
+        ? " · Dare missed −1"
+        : " · Dare missed · minimum 0";
+  const outcome = loud
+    ? `${teamNames[turnTeam(match)]} · ${hits} right${dare}`
+    : `Player ${match.turn + 1} · ${match.rescued ? "Used help" : "No help"} · ${match.answers.length}/8 questions`;
+  const scores = loud
+    ? `<span>The Rats <b>${a}</b></span><span>The Pigeons <b>${b}</b></span>`
+    : `<span>Group <b>${a} ${a === 1 ? "pt" : "pts"}</b></span><span>Target <b>${match.turns}</b></span>`;
+  return `<small>${games[featured].name} · ${final ? "Final score" : "Turn " + (match.turn + 1) + " of " + match.turns}</small>
+ <h1>${headline}</h1><div class="standings">${scores}</div>
+ <p class="recapLine">${outcome} <b>+${earned} this turn</b></p>
+ <div class="review">${review}</div><p class="hint">Tap a card to correct its score.</p>
+ ${final ? button("ready", loud ? "Rematch · New clue rules" : "Rematch · Fresh cards") + button("shelf", "Back to shelf", "link") : button("handoff", "Pass to " + (loud ? teamNames[1 - turnTeam(match)] : "Player " + (match.turn + 2)) + " " + icon("right"))}`;
+}

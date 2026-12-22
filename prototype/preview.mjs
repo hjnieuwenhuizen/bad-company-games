@@ -17,7 +17,12 @@ const read = (file) => readFileSync(file, "utf8");
 mkdirSync("dist", { recursive: true });
 cpSync("assets", "dist/assets", { recursive: true });
 const script = stripTypeScriptTypes(
-  read("forehead.ts") +
+  "const wordSource = " +
+    JSON.stringify(read("words.txt")).replaceAll("<", "\\u003c") +
+    ";\n" +
+    read("deck.ts") +
+    "\n" +
+    read("forehead.ts") +
     "\n" +
     read("round.ts") +
     "\n" +
@@ -29,6 +34,8 @@ const script = stripTypeScriptTypes(
     read("heist.ts") +
     "\n" +
     read("online.ts") +
+    "\n" +
+    read("headbands.ts") +
     "\n" +
     read("tutorial.ts") +
     "\n" +

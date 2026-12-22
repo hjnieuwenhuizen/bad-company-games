@@ -8,21 +8,42 @@ Run `npm ci` and then `node prototype/preview.mjs` with Node 24, then open [the 
 
 Tap **Start game** to open setup. Use **Next** and **Back** in the illustrated guide below it to learn a turn. Surprise me chooses only from playable games matching the filters.
 
+### Shared-phone categories
+
+Choose a category before starting either forehead game. **Objects** is a good starting point for teens. Everyone can describe a pencil case, a controller or a rubber duck. **Party mix** is the default and skips celebrity trivia. Choose **Celebrities** for names or **Everything** for the full library. Nicknames count.
+
+| Category | Cards | Full Loud & Wrong matches | Full Am I a Bin? matches |
+| --- | ---: | ---: | ---: |
+| Objects | 400 | 13 | 20 |
+| Celebrities | 300 | 10 | 15 |
+| Animals & nature | 320 | 10 | 16 |
+| Food & drink | 320 | 10 | 16 |
+| People & roles | 320 | 10 | 16 |
+| Out & about | 340 | 11 | 17 |
+| Party mix | 1,700 | 56 | 85 |
+| Everything | 2,000 | 66 | 100 |
+
+Each row assumes an unused pack. Loud & Wrong deals at most 30 cards, including passes. Am I a Bin? deals up to 20 with ten players and a swap each. Mixes reuse the same cards. The games share draw history on this browser, including passes and swaps. On exhaustion, the selected pool reshuffles and avoids the last 30 draws. If storage is blocked, history lasts until reload. Reloading ends the match.
+
 ### Loud & Wrong · 4–10 players · two teams
 
-Split into the Rats and the Pigeons. Your guesser holds the phone against their forehead with the screen facing teammates. A teammate taps Start, then Got it for a point or Pass for zero. Each team gets five fresh cards or 45 seconds per round, whichever comes first. The other team stays quiet. Check the recap and tap any mistakes to correct the score before passing the phone.
+Split into the Rats and the Pigeons. Pick a guesser and a teammate to tap. The guesser holds the phone against their forehead with the screen facing teammates. The teammate starts the clock. Tap **Got it** for one point or **Pass** for zero. The turn ends after five cards or 45 seconds. The other team checks the clue rule. Breaking it costs the card. For a celebrity, you may always read the topic aloud, even in silent rounds.
 
 1. Describe the card without using any part of its name. “It gives the garden a haircut” works for lawn mower.
 2. Switch guessers. Act it out. Sound effects are legal. Words cost you the card.
-3. Switch again. Give one clue word, wait for a guess, then offer another clue. The answer itself is always off limits.
+3. Switch again. Give one clue word, wait for a guess, then offer another clue.
 
-After both teams play all three rounds, highest total wins. Share ties. Rematches alternate the original three rules with one-star reviews, silent disasters and questions only. Both teams see the same rule and example each round.
+Once per team, **Take the dare** before the timer starts. Get four or five right for two bonus points. Otherwise lose one point from the turn, down to zero. Save it for your best guesser or risk it early. Tap a mistake in the recap to recalculate the score, including the dare.
+
+Both teams play each rule. Highest total wins after three rounds. Share ties. Rematches cycle through four sets of three clue rules in the same session, including one-star reviews, silent disasters and sales pitches.
 
 ### Am I a Bin? · 2–10 players · one group
 
-Pick the player count. Hold the screen facing out and have a friend reveal the card. Ask up to eight yes/no questions out loud. A friend taps the answer. Undo a mistaken tap. A wrong guess uses a question. After question four a friend can mime one free clue. After eight questions, make one final guess. Score one for a correct answer, otherwise zero. Pass clockwise until everyone has tried once. Aim for a perfect group score.
+Pick the player count. The guesser holds the screen facing out. A friend taps **Show the secret card**, reads the topic aloud and keeps the answer secret. If nobody recognises it, swap once before the first question.
 
-Both forehead games share 160 cards mixed from animals, objects, characters and food. Every block of four includes one from each category. Passed cards stay out. After 160 draws the pack reshuffles. Switching games and rematching preserve the deck. Reloading starts a new session.
+Ask up to eight yes/no questions. A friend says and taps the answer. A wrong guess uses one question, so tap **No**. Undo a mistaken answer. After eight questions, make one last guess.
+
+A correct guess earns two points. After four questions the guesser can ask for help. Tap **Offer help**, say the first letter and mime one clue. A solve now earns one point. Misses earn zero. Pass clockwise until everyone has had a turn. Aim for a group total equal to the player count or higher.
 
 ### Getaway · 4–8 players
 

@@ -10,7 +10,7 @@ Use this check for every game, starting with a single playable round. Try the sm
 | Game | Try to break it | Watch for |
 | --- | --- | --- |
 | Getaway | Ask one crew to agree on fixed seats for a whole match. | Does anyone have a reason to lie? Can players explain their zeroes, the cost of a failed Double Cross and the diamond transfer? In the offline edition, check the last ferry. |
-| Loud & Wrong | Rotate guessers and play both sets of clue rules. | Are both teams contributing? Does a clue rule lead to long silences or instant passes? |
-| Am I a Bin? | Let a new player start and reach question four. | Does the mime help them ask a better question, or give away the answer? |
+| Loud & Wrong | Start with Objects. Rotate guessers. Try a dare, correct a fourth hit and compare the four rule sets across rematches. | Can both teams explain the swing from 6 to 2? Does everyone take the dare in round one? Count silent turns and instant passes. |
+| Am I a Bin? | Let a newcomer start with Objects. Try an unknown celebrity on a rematch. Reach question four, then eight. | Can friends read the topic without revealing the answer? Do players know when to swap, take help or save the final guess? |
 
 Record group size, seconds to first action, people participating, repeated questions, next choice and one memorable moment. If people need coaching, revise the example. If they understand the game but stop engaging, change the decision or shorten the wait before adding more content. A voluntary rematch is encouraging evidence. Try another group before drawing conclusions.

@@ -22,6 +22,8 @@ let order = heistOrder(0, 0);
 const twistId = (): number => order[round - 1];
 let match = newMatch("loud", 4);
 let guessers = 4;
+let chosenTheme = defaultPack;
+let nextRules = 0;
 const filters = ["", "", ""];
 const games = [
   [
@@ -224,7 +226,7 @@ function details(): string {
         : "Ask yes or no questions to guess the card on your forehead.";
   return `<section class="details playable">
     <div class="gameIntro">${coverArt(featured)}<div><small>${online ? "Multiplayer · 1 phone each" : "1 shared phone"}</small><h1>${g.name}</h1>${meta(featured)}</div></div>
-    <div class="gameBody"><p class="introLine">${intro}</p>${play}${tutorial(featured)}</div>
+    <div class="gameBody"><p class="introLine">${intro}</p>${featured === 0 ? "" : categoryPicker(chosenTheme)}${play}${tutorial(featured)}</div>
   </section>`;
 }
 const roundTag = (): string =>
@@ -322,9 +324,15 @@ function resetClassic(): void {
 }
 document.addEventListener("change", (e) => {
   const target = e.target as HTMLSelectElement;
-  if (target.id === "guessers") {
+  if (target.id === "theme" && themes.includes(target.value)) {
+    chosenTheme = target.value;
+    if (stage === "ready") match.theme = chosenTheme;
+    document.getElementById("packHint")!.textContent = packHint(chosenTheme);
+  } else if (target.id === "guessers") {
     guessers = +target.value;
     match.turns = guessers;
+    render(false);
+    document.getElementById("guessers")?.focus({ preventScroll: true });
   } else if (target.dataset.filter) {
     filters[+target.dataset.filter] = target.value;
     render(false);
@@ -341,83 +349,6 @@ document.addEventListener("change", (e) => {
       hands.filter(Boolean).length !== handCount;
   }
 });
-function ready(): string {
-  const loud = match.mode === "loud";
-  const clue = loud ? clueFor(match) : null;
-  const setup =
-    match.turn === 0 && !loud
-      ? `<label class="people">Players <select id="guessers">${Array.from({ length: 9 }, (_, i) => `<option ${guessers === i + 2 ? "selected" : ""}>${i + 2}</option>`).join("")}</select></label>`
-      : "";
-  return `<small>${games[featured].name} · ${loud ? "Round " + (1 + Math.floor(match.turn / 2)) + " of 3" : "One turn each"}</small>
- <h1>${loud ? teamNames[match.turn % 2] : "Player " + (match.turn + 1)}, you’re up!</h1>
- ${setup}
- <div class="lesson"><strong>${clue ? clue.title : "Eight yes/no questions"}</strong>
- ${clue ? clue.rule + `<p>${clue.example}</p>Five cards in 45 seconds. One point per correct guess.` : "Start broad. “Am I alive?” works. After four questions a friend can mime one clue. After eight, make your final guess."}</div>
- <div class="handoff">${coverArt(featured)}<div><b>${loud ? (match.turn < 2 ? "Pick your team’s guesser." : "Switch guessers.") : "Guesser, no peeking."}</b> Hold the phone to your forehead, screen facing out. A friend taps below.</div></div>
- ${button("begin", loud ? "Start 45 seconds" : "Show the secret card")}
- <p class="hint">${loud ? "Two teams take turns. Highest total after three rounds wins." : "Pass the phone clockwise after each guess."}</p>`;
-}
-function secondsLeft(): number {
-  return Math.max(0, Math.ceil((match.endAt - Date.now()) / 1000));
-}
-function card(): string {
-  const loud = match.mode === "loud",
-    used = match.answers.length;
-  const last = used === 8;
-  const rule = loud
-    ? clueFor(match).rule
-    : last
-      ? "Tell them to make one final guess."
-      : used === 4
-        ? "Stuck? One friend can mime a clue. Then keep asking."
-        : "Say yes or no and tap it. A wrong guess counts as a no.";
-  const count = loud
-    ? `<span>${teamNames[match.turn % 2]} · ${match.cards.length + 1}/5</span><strong id="clock">${secondsLeft()}s</strong>`
-    : `<span>Player ${match.turn + 1}</span><strong>${last ? "Final guess" : used === 7 ? "1 question left" : 8 - used + " questions left"}</strong>`;
-  return `<div class="face ${loud ? "pink" : "aqua"}">
- <div class="status">${count}</div>
- <div class="word"><h1 class="${match.word.split(" ").some((part) => part.length > 9) ? "long" : ""}">${match.word}</h1></div>
- <div class="instructions">${rule}${!loud && used ? button("undo", "Undo", "undo") : ""}</div>
- <div>${loud || last ? "" : `<div class="choices">${button("answer-yes", "Yes", "tile")}${button("answer-no", "No", "tile")}</div>`}
- <div class="choices">${button("miss", loud ? "Pass" : last ? "Missed it" : "Give up", "tile")}${button("got", "Got it! +1", "tile hit")}</div></div>
- </div>`;
-}
-function recap(): string {
-  const loud = match.mode === "loud";
-  const [a, b] = match.scores;
-  const replay = loud ? "Rematch · New clue rules" : "Rematch · Fresh cards";
-  const final = match.turn === match.turns - 1;
-  const earned = match.cards.filter((v) => v.correct).length;
-  const headline = final
-    ? loud
-      ? a === b
-        ? "A glorious tie!"
-        : teamNames[a > b ? 0 : 1] + " win!"
-      : a === match.turns
-        ? "A clean sweep!"
-        : a + " out of " + match.turns + "!"
-    : loud
-      ? earned === 5
-        ? "Five for five!"
-        : earned + " out of 5"
-      : earned
-        ? "Mystery solved!"
-        : "Identity crisis.";
-  const review = match.cards
-    .map(({ word, correct }, i) =>
-      button(
-        "correct-" + i,
-        `<span>${word}</span><b>${correct ? "✓ +1" : "0 pts"}</b>`,
-        "adjust",
-        `aria-label="Change score for ${word}" aria-pressed="${correct}"`,
-      ),
-    )
-    .join("");
-  return `<small>${games[featured].name} · ${final ? "Final score" : "Turn " + (match.turn + 1) + " of " + match.turns}</small>
- <h1>${headline}</h1><div class="standings">${loud ? `<span>The Rats <b>${a}</b></span><span>The Pigeons <b>${b}</b></span>` : `<span>Group score <b>${a} / ${match.turns}</b></span>`}</div>
- <div class="review">${review}</div><p class="hint">Tap a card to correct its score.</p>
- ${final ? button("ready", replay) + button("shelf", "Back to shelf", "link") : button("handoff", "Pass to " + (loud ? teamNames[(match.turn + 1) % 2] : "Player " + (match.turn + 2)) + " " + icon("right"))}`;
-}
 function submitCard(correct: boolean): void {
   if (stage !== "card") return;
   go(finishCard(match, correct, Date.now()) ? "recap" : "card");
@@ -436,6 +367,12 @@ document.addEventListener("click", (event) => {
   const el = (event.target as Element).closest<HTMLButtonElement>("[data-do]");
   if (!el) return;
   const [action, n] = el.dataset.do!.split("-");
+  if (
+    stage === "card" &&
+    event.detail > 1 &&
+    (action === "miss" || action === "got")
+  )
+    return;
   switch (action) {
     case "onlineHost":
       return showForm(true);
@@ -473,14 +410,30 @@ document.addEventListener("click", (event) => {
       match = newMatch(
         featured === 7 ? "loud" : "bin",
         guessers,
-        stage === "recap" && featured === 7 && match.clueOffset === 0,
+        chosenTheme,
+        nextRules,
       );
       return go("ready");
+    case "risk":
+      if (stage !== "ready") return;
+      toggleRisk(match);
+      return render(false);
+    case "swap":
+      if (stage !== "card") return;
+      replaceUnknown(match);
+      return render(false);
+    case "rescue":
+      if (stage !== "card") return;
+      takeRescue(match);
+      return render(false);
     case "begin":
+      if (stage !== "ready") return;
+      if (match.mode === "loud" && match.turn === 0)
+        nextRules = (match.clueOffset + 3) % clueRounds.length;
       beginTurn(match, Date.now());
       return go("card");
     case "undo":
-      match.answers.pop();
+      undoAnswer(match);
       return render(false);
     case "answer":
       if (match.answers.length < 8) match.answers.push(n === "yes");
@@ -489,14 +442,10 @@ document.addEventListener("click", (event) => {
     case "got":
       return submitCard(action === "got");
     case "handoff":
-      match.turn++;
+      passPhone(match);
       return go("ready");
     case "correct": {
-      const item = match.cards[+n];
-      item.correct = !item.correct;
-      match.scores[match.mode === "loud" ? match.turn % 2 : 0] += item.correct
-        ? 1
-        : -1;
+      adjustCard(match, +n);
       return render(false);
     }
     case "clear":

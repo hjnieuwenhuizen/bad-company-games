@@ -43,7 +43,7 @@ function session(t, url = "file:///Riot-Club.html") {
 
 test("the main action always starts setup, with an optional illustrated guide below", (t) => {
   const { d, click, has, run } = session(t, site);
-  const count = run("deck.length");
+  const count = run("seenWords.size");
   for (const id of run("Array.from(playable)")) {
     click("open-" + id);
     assert.doesNotMatch(
@@ -70,7 +70,7 @@ test("the main action always starts setup, with an optional illustrated guide be
     click("guide-next");
     click("guide-prev");
     has("Step 1 of");
-    assert.equal(run("deck.length"), count);
+    assert.equal(run("seenWords.size"), count);
     assert.equal(run("match.endAt"), 0);
     start.click();
     if (id === 0) {
@@ -187,7 +187,7 @@ test("both teams get matching rules, different on replay, and no duplicate cards
   click("open-7");
   const cards = new Set(),
     modes = new Set();
-  for (let game = 0; game < 2; game++) {
+  for (let game = 0; game < 4; game++) {
     click("ready");
     let first;
     for (let turn = 0; turn < 6; turn++) {
@@ -207,8 +207,8 @@ test("both teams get matching rules, different on replay, and no duplicate cards
     has("The Rats win!");
     has("The Rats 15");
   }
-  assert.equal(cards.size, 60);
-  assert.equal(modes.size, 6);
+  assert.equal(cards.size, 120);
+  assert.equal(modes.size, 12);
 });
 
 test("a halfway mime leaves four questions and the final guess intact", (t) => {
@@ -217,7 +217,9 @@ test("a halfway mime leaves four questions and the final guess intact", (t) => {
   click("ready");
   click("begin");
   for (let i = 0; i < 4; i++) click("answer-no");
-  has("mime a clue");
+  has("Letter + mime");
+  click("rescue");
+  has("mime one clue");
   has("4 questions left");
   for (let i = 0; i < 4; i++) click("answer-yes");
   has("Final guess");
@@ -439,3 +441,172 @@ test("each of eight people gets a different opening line, including on rematch",
     assert.notEqual(lines[2][i], lines[3][i]);
   }
 });
+function selectChoice(d, id, value) {
+  const select = d.getElementById(id);
+  select.value = String(value);
+  assert.equal(select.value, String(value));
+  select.dispatchEvent(new d.defaultView.Event("change", { bubbles: true }));
+}
+test("all packs support ten full matches and cycle without immediate repeats", (t) => {
+  const { run } = session(t, site);
+  const result = run(`(()=>{
+ let state=24;
+ const random=()=>((state=(Math.imul(1664525,state)+1013904223)>>>0)/4294967296);
+ return themes.map(theme=>{
+  const pool=deck.filter(c=>inTheme(c,theme));
+  const seen=new Set(),history=[];
+  const next=()=>chooseWord(pool,seen,history,random).id;
+  const draws=Array.from({length:pool.length},next);
+  const again=next();
+  return [theme,pool.length,new Set(draws).size,draws.slice(-30).includes(again),pool.filter(c=>c.pack==="Celebrities").length];
+ });
+ })()`);
+  const counts = Object.fromEntries(result.map(([name, n]) => [name, n]));
+  assert.deepEqual(counts, {
+    "Party mix": 1700,
+    Celebrities: 300,
+    Objects: 400,
+    "Animals & nature": 320,
+    "People & roles": 320,
+    "Food & drink": 320,
+    "Out & about": 340,
+    Everything: 2000,
+  });
+  for (const [name, size, unique, recent, celebs] of result) {
+    assert.equal(size, unique, name);
+    assert.ok(size >= 10 * 30);
+    assert.equal(recent, false, name);
+    assert.equal(
+      celebs,
+      ["Celebrities", "Everything"].includes(name) ? 300 : 0,
+    );
+  }
+  assert.throws(() => run("chooseWord([],new Set(),[])"), /Empty category/);
+  assert.equal(
+    run(
+      `(()=>{const pool=deck.slice(0,2),seen=new Set(),tail=[];return Array.from({length:6},()=>chooseWord(pool,seen,tail,()=>0).id).join(",")})()`,
+    ),
+    "taylorswift,beyonce,taylorswift,beyonce,taylorswift,beyonce",
+  );
+  assert.throws(
+    () => run('parseWords("# Test\\n## Test\\nYo yo|Yo-yo")'),
+    /Invalid card/,
+  );
+});
+
+test("changing games or reloading keeps passes and swaps out of overlapping packs", (t) => {
+  const { d, click, has, run } = session(t, site);
+  click("open-7");
+  selectChoice(d, "theme", "Objects");
+  has("School, home");
+  click("ready");
+  assert.equal(d.getElementById("theme").value, "Objects");
+  assert.equal(run("seenWords.size"), 0);
+  click("begin");
+  assert.equal(run("match.current.pack"), "Objects");
+  for (let i = 0; i < 5; i++) click("miss");
+  const first = [...run("[...seenWords]")];
+  assert.equal(first.length, 5);
+  click("shelf");
+  click("open-8");
+  click("ready");
+  assert.equal(d.getElementById("theme").value, "Objects");
+  click("begin");
+  click("swap");
+  assert.equal(d.querySelector("[data-do=swap]"), null);
+  assert.equal(run("seenWords.size"), 7);
+  assert.deepEqual(
+    [...run("[...readDraws().seen]")],
+    [...run("[...seenWords]")],
+  );
+  assert.deepEqual([...run("[...seenWords].slice(0,5)")], first);
+  assert.equal(run("match.answers.length"), 0);
+  click("got");
+  has("+2 this turn");
+  click("correct-0");
+  has("+0 this turn");
+  click("correct-0");
+  has("+2 this turn");
+});
+
+test("a reload after reshuffling retains the previous cycle’s recent cards", (t) => {
+  const { run } = session(t, site);
+  run(`deck.filter(c => c.pack === "Objects").forEach(c => seenWords.add(c.id));
+       recentWords.push(...[...seenWords].slice(-30));
+       drawWord("Objects");`);
+  assert.equal(run("readDraws().seen.size"), 1);
+  assert.equal(run("readDraws().recent.length"), 30);
+  assert.deepEqual([...run("readDraws().recent")], [...run("recentWords")]);
+  run('localStorage.setItem(wordKey, "not json")');
+  assert.equal(run("readDraws().seen.size"), 0);
+});
+
+test("each team controls one dare and a correction recalculates the entire turn", (t) => {
+  const { click, run, has, d } = session(t, site);
+  click("open-7");
+  click("ready");
+  selectChoice(d, "theme", "Celebrities");
+  has("Nicknames count");
+  click("risk");
+  click("risk");
+  assert.equal(run("match.risk"), false);
+  click("risk");
+  click("begin");
+  has("Free clue");
+  for (let i = 0; i < 5; i++) click(i === 4 ? "miss" : "got");
+  has("Dare won +2");
+  has("+6 this turn");
+  click("correct-0");
+  has("Dare missed −1");
+  has("+2 this turn");
+  assert.equal(run("match.scores[0]"), 2);
+  click("handoff");
+  click("risk");
+  click("begin");
+  run("match.endAt=Date.now()-5;tick()");
+  has("Time up");
+  has("minimum 0");
+  assert.equal(run("match.scores[1]"), 0);
+  click("handoff");
+  assert.equal(d.querySelector("[data-do=risk]"), null);
+  has("Dare already used");
+  assert.deepEqual(
+    [...run("[0,1,2,3,4,5].map(h=>turnPoints(h,true))")],
+    [0, 0, 1, 2, 6, 7],
+  );
+});
+for (const count of [2, 10])
+  test(
+    "one private turn each for " + count + " players, with and without rescue",
+    (t) => {
+      const { click, run, has, d } = session(t, site);
+      click("open-8");
+      click("ready");
+      selectChoice(d, "guessers", count);
+      has("Aim for " + count);
+      for (let i = 0; i < count; i++) {
+        assert.equal(d.querySelector(".word"), null);
+        click("begin");
+        assert.equal(d.querySelector("[data-do=rescue]"), null);
+        click("swap");
+        if (i % 2 === 0) {
+          for (let q = 0; q < 4; q++) click("answer-yes");
+          click("rescue");
+          assert.equal(d.querySelector("[data-do=undo]"), null);
+          has("Got it! +1");
+          for (let q = 0; q < 4; q++) click("answer-no");
+          has("Final guess");
+          assert.equal(d.querySelector("[data-do=answer-yes]"), null);
+        } else has("Got it! +2");
+        click("got");
+        if (i < count - 1) click("handoff");
+      }
+      has("Target smashed!");
+      assert.equal(run("match.scores[0]"), count * 1.5);
+      assert.equal(run("seenWords.size"), count * 2);
+      click("ready");
+      click("begin");
+      assert.equal(run("seenWords.size"), count * 2 + 1);
+      has("Got it! +2");
+    },
+  );

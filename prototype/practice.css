@@ -174,12 +174,12 @@ body.playing {
   box-shadow: inset 0 -6px #14121d30;
 }
 .face .word h1 {
-  font: clamp(40px, min(var(--fit), 20svh), 132px)/1 Bang;
+  font: clamp(22px, min(var(--fit), 20svh), 132px)/1 Bang;
   letter-spacing: 0.02em;
   margin: 0;
   padding: 8px;
   transform: rotate(-3deg);
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
   text-shadow: 2px 3px #ffffff69;
   max-width: 92vw;
 }
@@ -218,9 +218,6 @@ body.playing {
   .status strong {
     font-size: 24px;
   }
-  .face .word h1 {
-    font-size: clamp(40px, min(11vw, 21svh), 96px);
-  }
   .face .tile {
     font-size: 24px;
     min-height: 48px;
@@ -250,18 +247,12 @@ body.playing {
   }
 }
 @media (orientation: landscape) and (max-height: 530px) {
-  .face .word h1 {
-    font-size: min(8.5vw, 18svh);
-  }
   .face .instructions {
     font-size: 15px;
   }
 }
 .word h1 {
   --fit: 17vw;
-}
-.word h1.long {
-  --fit: 12vw;
 }
 
 .gameIntro .art {
@@ -615,5 +606,247 @@ a.join {
   }
   .guide h2 {
     font-size: 25px;
+  }
+}
+
+.packPicker {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 5px 12px 9px;
+  margin: 12px 0 15px;
+  text-align: left;
+}
+.packPicker label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 700;
+}
+.packPicker span,
+.darePick span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.A .packPicker select {
+  min-width: 0;
+  max-width: 72%;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 0 3px;
+  border: 0;
+  background: var(--panel);
+  color: var(--accent);
+  min-height: 44px;
+  text-align: right;
+}
+.exampleTurn,
+.exampleScores {
+  width: min(100%, 315px);
+}
+.sampleTaps,
+.exampleScores span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: bold;
+}
+.sampleTaps {
+  margin-top: 12px;
+}
+.sampleTaps span {
+  background: var(--panel);
+  flex: 1;
+  text-align: center;
+  padding: 6px 0;
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+  font: 22px Bang;
+}
+.g7 .sampleTaps span:last-child,
+.g8 .sampleTaps span:first-child {
+  color: var(--bg);
+  background: var(--tag);
+}
+.exampleScores {
+  padding: 5px 15px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+.exampleScores span {
+  padding: 5px 0;
+}
+.exampleScores span + span {
+  border-top: 1px solid var(--line);
+}
+.exampleScores b {
+  font: 25px Bang;
+  color: var(--tag);
+}
+.setup .lesson {
+  margin: 14px 0;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-left-color: var(--tag);
+  line-height: 1.35;
+}
+.setup .lesson strong {
+  color: var(--tag);
+  font-size: 27px;
+}
+.setup .lesson p {
+  color: var(--fg);
+  font-size: 15px;
+  margin: 8px 0;
+}
+.setup .handoff {
+  gap: 14px;
+  line-height: 1.35;
+  padding: 0;
+}
+.setup .handoff .art {
+  max-width: 62px;
+}
+.setup .people {
+  font-size: 16px;
+}
+.packName {
+  color: var(--tag);
+}
+.darePick {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+  text-align: left;
+}
+.darePick .tile {
+  flex: 0 0 auto;
+  min-height: 50px;
+  font-size: 15px;
+  color: var(--tag);
+  border-color: var(--tag);
+}
+.darePick .tile[aria-pressed="true"] {
+  background: var(--tag);
+  color: var(--bg);
+}
+.recapLine b {
+  display: block;
+  color: var(--accent);
+}
+.adjust {
+  text-align: left;
+}
+.adjust b {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+.status strong {
+  white-space: nowrap;
+}
+.face .word h1.medium {
+  --fit: 13vw;
+}
+.face .word h1.long {
+  --fit: 10vw;
+}
+.face .word h1.extraLong {
+  --fit: 8vw;
+}
+.face .word {
+  min-width: 0;
+}
+.binHints,
+.betMeter {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.binHints span,
+.binHints b,
+.betMeter {
+  display: block;
+  font-size: 14px;
+  color: var(--card);
+}
+.aid {
+  display: flex;
+  margin: 4px auto 0;
+  border: 1px solid var(--card);
+  border-radius: 10px;
+  color: var(--card);
+  padding: 4px 12px;
+  font-size: 15px;
+}
+.aqua .choices {
+  margin-top: 6px;
+}
+.aqua .choices:first-child {
+  margin-top: 0;
+}
+.aqua .tile.hit {
+  background: var(--card);
+}
+.face .tile {
+  min-width: 0;
+  line-height: 1.02;
+}
+@media (orientation: landscape) and (max-height: 530px) {
+  .face .word h1 {
+    font-size: clamp(24px, min(var(--fit), 16svh), 80px);
+  }
+  .face .word h1.phrase {
+    font-size: clamp(24px, min(6vw, 11svh), 58px);
+  }
+  .face .word {
+    min-height: 68px;
+  }
+  .aqua .choices {
+    margin-top: 0;
+    gap: 6px;
+  }
+  .binHints .aid {
+    display: inline-flex;
+    margin: 0 6px;
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+  .aqua .tile {
+    font-size: 21px;
+  }
+  .aqua .status {
+    font-size: 15px;
+  }
+  .binHints {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .darePick {
+    display: block;
+  }
+  .darePick span {
+    margin-top: 9px;
+  }
+  .packPicker label {
+    display: block;
+  }
+  .A .packPicker select {
+    display: block;
+    width: 100%;
+    max-width: none;
+    text-align: left;
+  }
+  .aqua .status {
+    font-size: 14px;
+  }
+  .aqua .status strong {
+    font-size: 22px;
   }
 }
