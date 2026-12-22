@@ -185,19 +185,7 @@ function heistChoice(v: HeistView): string {
   const { plan, history, names, me, holder } = v;
   const prev = history.at(-1);
   const hasCross = canCross(plan, !!prev?.spent[me]);
-  const shared = onlineChoice === 2 || onlineChoice === 3;
   const [done, need] = jobProgress(v.task, me, history);
-  const options = plan.offers
-    .map((offer, i) => {
-      const closed = offer.seats < 0;
-      return button(
-        "ride-" + (i + 1),
-        rideFace(plan, i, !!prev?.hot[me]),
-        "route",
-        `aria-pressed="${onlineChoice === i + 1}" ${closed ? "disabled" : ""}`,
-      );
-    })
-    .join("");
   const tip =
     plan.round < 3
       ? ""
@@ -210,36 +198,20 @@ function heistChoice(v: HeistView): string {
       : holder < 0
         ? "Diamond lost."
         : `<b class="gem">◆ ${names[holder]} holds the diamond. ${plan.round === 4 ? "Worth +5 at the finish. Be the only traitor in their full ride to steal it." : "Keep it or steal it with a successful Double Cross for +5."}</b>`;
-  const action =
-    plan.round === 1
-      ? ""
-      : !hasCross
-        ? '<span class="used">Double Cross spent</span>'
-        : button(
-            "betray",
-            betray
-              ? "Double Cross armed · Undo"
-              : shared
-                ? "Double Cross · Risk it for +3"
-                : "Double Cross · Pick van or sidecar",
-            "betray",
-            `aria-pressed="${betray}" ${shared ? "" : "disabled"}`,
-          );
-  const name = onlineChoice ? plan.offers[onlineChoice - 1].name : "choice";
   return `<section class="heist">
     <h1>${plan.event}</h1>
     <div class="brief">${briefing(v)}${tip}${gem}</div>
     <div class="say"><b>${plan.event === "Loose Lips" ? "Whisper" : "Try saying"}</b> ${tableTalk(v)}</div>
     <div class="mission"><small>${icon("lock")} ${names[me]} · Secret agenda +5 · ${Math.min(done, need)}/${need}</small>${jobLabel(v.task, names)}</div>
-    <div class="routes">${options}</div>
-    ${action}
-    ${betray ? `<div class="risk">${plan.event === "No Honour Among Thieves" ? "Free this round." : "This spends your only Double Cross, even on a miss."} Two traitors get zero.</div>` : ""}
-    ${button("commit", icon("lock") + " Lock " + name + (betray ? " + Double Cross" : ""), "primary", !onlineChoice || !connected ? "disabled" : "")}
+    ${rideControls(plan, !!prev?.hot[me], hasCross, onlineChoice, betray, connected)}
     ${betray ? "" : `<p class="hint">${lockHint(plan, !hasCross)}</p>`}
   </section>`;
 }
 
-function scoreReason(v: HeistView, i: number): string {
+function scoreReason(
+  v: Pick<HeistView, "history" | "names" | "plan" | "me">,
+  i: number,
+): string {
   const { history, names, plan } = v;
   const o = history.at(-1)!;
   const item = o.receipts[i];
@@ -391,7 +363,49 @@ function escapeReveal(v: HeistView, n: number, wait: number): string {
   ${n < 50 ? button("advance", wait ? "Results · " + wait + "s" : next, "primary", wait || pending || !connected ? "disabled" : "") : "<p>Room limit reached. Create a new room.</p>"}
   </section>`;
 }
-function lockedMove(route: Route): Move {
-  if (!betray) return route;
+function lockedMove(route: Route, armed = betray): Move {
+  if (!armed) return route;
   return route === 2 ? 6 : route === 3 ? 7 : route;
+}
+
+function rideControls(
+  plan: Escape,
+  hot: boolean,
+  hasCross: boolean,
+  choice: Route | null,
+  armed: boolean,
+  enabled: boolean,
+): string {
+  const shared = choice === 2 || choice === 3;
+  const options = plan.offers
+    .map((offer, i) => {
+      const closed = offer.seats < 0;
+      return button(
+        "ride-" + (i + 1),
+        rideFace(plan, i, hot),
+        "route",
+        `aria-pressed="${choice === i + 1}" ${closed ? "disabled" : ""}`,
+      );
+    })
+    .join("");
+  const action =
+    plan.round === 1
+      ? ""
+      : !hasCross
+        ? '<span class="used">Double Cross spent</span>'
+        : button(
+            "betray",
+            armed
+              ? "Double Cross armed · Undo"
+              : shared
+                ? "Double Cross · Risk it for +3"
+                : "Double Cross · Pick van or sidecar",
+            "betray",
+            `aria-pressed="${armed}" ${shared ? "" : "disabled"}`,
+          );
+  const name = choice ? plan.offers[choice - 1].name : "choice";
+  return `<div class="routes">${options}</div>
+    ${action}
+    ${armed ? `<div class="risk">${plan.event === "No Honour Among Thieves" ? "Free this round." : "This spends your only Double Cross, even on a miss."} Two traitors get zero.</div>` : ""}
+    ${button("commit", icon("lock") + " Lock " + name + (armed ? " + Double Cross" : ""), "primary", !choice || !enabled ? "disabled" : "")}`;
 }

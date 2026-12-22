@@ -61,6 +61,8 @@ const script = stripTypeScriptTypes(
     "\n" +
     read("headbands.ts") +
     "\n" +
+    read("walkthrough.ts") +
+    "\n" +
     read("tutorial.ts") +
     "\n" +
     read("preview.ts"),
@@ -75,7 +77,9 @@ const css =
   "\n" +
   read("news.css") +
   "\n" +
-  read("fine.css");
+  read("fine.css") +
+  "\n" +
+  read("walkthrough.css");
 const page = `<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">

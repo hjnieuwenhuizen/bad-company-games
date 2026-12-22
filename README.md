@@ -58,7 +58,7 @@ That’s round one. Four escapes left. A diamond to steal. Who’s getting back 
 
 ## Pick a game
 
-Filter the shelf by group size, mood or time. Each game has an illustrated **How to play** guide below **Start game**. QR guests can read it in the lobby too.
+Filter the shelf by group size, mood or time. Tap **How to play** below **Start game** for a full-screen walkthrough. Try the controls, tap **Read on** to see the rest of a step, or pick a topic from **All steps**. The examples use fictional players and paused clocks. Hosts and QR guests can open them in the lobby before marking themselves ready.
 
 ### One phone each
 
@@ -83,7 +83,7 @@ Filter the shelf by group size, mood or time. Each game has an illustrated **How
 | **[Am I a Bin?](prototype/NOTES.md#am-i-a-bin--210-players--one-group)**<br>2–10 players · 10 min | Hold the answer against your forehead. Ask up to eight yes/no questions. After four questions a friend can reveal two hints to read aloud. A correct guess then earns one point instead of two. |
 | **[Getaway Classic](games/getaway.md#classic--one-shared-phone-or-paper)**<br>4–8 players · 10 min | Open the [offline download](https://github.com/hjnieuwenhuizen/bad-company-games/releases/latest/download/Riot-Club.html). Count down together, show one to four fingers for your route and let one phone keep score. |
 
-For either forehead game, pick a pack and tap **Start game**. Face the screen towards your friends and let one of them tap. Start with **Objects** (400 cards), skip celebrity trivia with **Party mix** (1,700) or play **Everything** (2,000). Both games share [six packs and a local draw history](prototype/NOTES.md#shared-phone-categories).
+For either forehead game, pick a pack and tap **Start game**. Face the screen towards your friends and let one of them tap. Start with **Objects** (400 cards), skip celebrity trivia with **Party mix** (1,700) or play **Everything** (2,000). Both games share [six packs and a local draw history](prototype/NOTES.md#shared-phone-categories). See the [card review](games/word-review.md) for topic and hint changes.
 
 ## On the drawing board
 

@@ -288,8 +288,11 @@ function scores(): string {
   const leaders = ranking.filter((r) => r.total === ranking[0].total);
   return `${roundTag()}<h1>${round === 5 ? (leaders.length > 1 ? "Shared glory!" : leaders[0].name + " wins!") : "The loot"}</h1><div class="ranking">${ranking.map((r) => `<div><b>${r.name}</b><span>+${r.n}</span><strong>${r.total} pts</strong></div>`).join("")}</div>${round < 5 ? button("next", "Round " + (round + 1) + " " + icon("right")) : ""}${button("rematch", "Rematch · Shuffle twists", round === 5 ? "primary" : "link")}`;
 }
+function handControls(count: number, choices: Route[]): string {
+  return `<div class="signals">${Array.from({ length: count }, (_, i) => `<label>P${i + 1} <select data-hand="${i}"><option value="">–</option>${[1, 2, 3, 4].map((n) => `<option ${choices[i] === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>`).join("")}</div>${button("count", "Score round", "primary", choices.filter(Boolean).length === count ? "" : "disabled")}`;
+}
 function onePhone(): string {
-  return `${roundTag()}<h1>${twists[twistId() - 1][0]}</h1>${round === 1 ? `<label>Players <select id="count">${[4, 5, 6, 7, 8].map((n) => `<option ${handCount === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<p>${twists[twistId() - 1][1]} Make deals for 45 seconds. On three, all show 1–4 fingers together.</p><p class="dare">${icebreaker(twistId(), "P" + (((handMatch * 5 + round - 1) % handCount) + 1))}</p>${routes()}<p>One person enters each player’s number below. Go clockwise, starting with the same person every round.</p><div class="signals">${Array.from({ length: handCount }, (_, i) => `<label>P${i + 1} <select data-hand="${i}"><option value="">–</option>${[1, 2, 3, 4].map((n) => `<option ${hands[i] === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>`).join("")}</div>${button("count", "Score round", "primary", hands.filter(Boolean).length === handCount ? "" : "disabled")}${rulesHelp()}`;
+  return `${roundTag()}<h1>${twists[twistId() - 1][0]}</h1>${round === 1 ? `<label>Players <select id="count">${[4, 5, 6, 7, 8].map((n) => `<option ${handCount === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<p>${twists[twistId() - 1][1]} Make deals for 45 seconds. On three, all show 1–4 fingers together.</p><p class="dare">${icebreaker(twistId(), "P" + (((handMatch * 5 + round - 1) % handCount) + 1))}</p>${routes()}<p>One person enters each player’s number below. Go clockwise, starting with the same person every round.</p>${handControls(handCount, hands)}${rulesHelp()}`;
 }
 function render(focus = true): void {
   const keepHelp = !focus && app.querySelector(".help[open]");
@@ -308,6 +311,7 @@ function render(focus = true): void {
   app.innerHTML =
     (stage === "card" ? "" : header()) +
     `<main tabindex="-1" class="${stage === "shelf" ? "catalog" : stage === "details" ? "feature" : "play"}">${pages[stage]()}</main>`;
+  if (tour && !app.querySelector(".guideLaunch")) closeGuide(false);
   if (keepHelp) app.querySelector(".help")?.setAttribute("open", "");
   if (focus) {
     app.querySelector("main")!.focus({ preventScroll: true });
@@ -315,6 +319,7 @@ function render(focus = true): void {
   }
 }
 function go(page: Stage): void {
+  closeGuide(false);
   stage = page;
   guidePage = 0;
   lessonPick = -1;

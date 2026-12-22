@@ -6,7 +6,7 @@ Run `npm ci` and then `node prototype/preview.mjs` with Node 24, then open [the 
 
 ## Tonight’s five games
 
-Tap **Start game** to open setup. Use **Next** and **Back** in the illustrated guide below it to learn a turn. Surprise me chooses only from playable games matching the filters.
+Tap **Start game** to open setup. Tap **How to play** for a full-screen example. Try the buttons and check the outcome. **Reset** restores the example on this step. Use **Read on** to scroll, **Next** to advance and **All steps** to jump. **Finish** returns to the game page or the lobby without starting play. Surprise me chooses only from playable games matching the filters.
 
 ### The Fine Print · 3–8 players · one phone each
 

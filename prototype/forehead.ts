@@ -159,6 +159,7 @@ function finishCard(
   game: ForeheadMatch,
   correct: boolean,
   now: number,
+  draw: (theme: string) => WordCard = drawWord,
 ): boolean {
   if (!game.current) return false;
   const expired = game.mode === "loud" && now >= game.endAt;
@@ -169,7 +170,7 @@ function finishCard(
   });
   const done = game.mode === "bin" || game.cards.length === 5 || expired;
   if (done) game.scores[turnTeam(game)] += resultPoints(game);
-  game.current = done ? null : drawWord(game.theme);
+  game.current = done ? null : draw(game.theme);
   return done;
 }
 function adjustCard(game: ForeheadMatch, index: number): void {

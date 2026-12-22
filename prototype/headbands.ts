@@ -27,11 +27,7 @@ function ready(): string {
     match.turn === 0 && !loud
       ? `<label class="people">Players <select id="guessers">${Array.from({ length: 9 }, (_, i) => `<option ${guessers === i + 2 ? "selected" : ""}>${i + 2}</option>`).join("")}</select></label>`
       : "";
-  const risk = loud
-    ? match.usedRisk[team]
-      ? '<p class="hint">Dare already used this match.</p>'
-      : `<div class="darePick">${button("risk", match.risk ? "Dare on · Undo" : "Take the dare", "tile", `aria-pressed="${match.risk}"`)}<span>Optional · Once per team. Get 4 or 5 right for +2 bonus. Fewer? Lose 1 from this turn, minimum 0.</span></div>`
-    : "";
+  const risk = dareOption(match);
   const lesson = clue
     ? `<strong>${clue.title}</strong>${clue.rule}<p>${clue.example}</p>Five cards in 45 seconds. Got it earns 1. Pass earns 0.`
     : `<strong>Eight yes/no questions</strong>One friend answers and taps. They read the topic aloud and keep the answer secret. A wrong guess uses a question. After eight questions you get one last guess.<p>Solve it for 2 points. Stuck after four questions? Ask your friend to tap Show hints. They can read you two clues. Solving the card now earns 1 point.</p>`;
@@ -65,36 +61,40 @@ function wordFace(word: string): string {
 function hintList(card: WordCard): string {
   return `<div class="spokenHints"><b>Read one aloud. Still stuck? Try the other.</b><ol>${card.hints.map((hint) => `<li>${hint}</li>`).join("")}</ol></div>`;
 }
-function binClues(current: WordCard, used: number): string {
+function binClues(
+  current: WordCard,
+  used: number,
+  game: ForeheadMatch,
+): string {
   const last = used === 8;
   const undo =
-    used && (!match.rescued || used > 4) ? button("undo", "Undo", "undo") : "";
-  const trail = match.answers.map((y) => (y ? "Yes" : "No")).join(" · ");
+    used && (!game.rescued || used > 4) ? button("undo", "Undo", "undo") : "";
+  const trail = game.answers.map((y) => (y ? "Yes" : "No")).join(" · ");
   const reminder = last
     ? "One final guess."
     : used
       ? "Wrong guess? Tap No. Right? Tap Got it!"
       : "Read only the topic aloud. Say and tap Yes or No.";
-  const help = match.rescued
+  const help = game.rescued
     ? hintList(current)
     : used >= 4
       ? button("rescue", "Show hints · Solve for 1 instead of 2", "aid")
-      : !used && !match.swapped
+      : !used && !game.swapped
         ? button("swap", "Unknown card? Swap once", "aid")
         : "";
   return `<div class="instructions binHints">${used ? `<span>${trail}</span>` : ""}${reminder}${undo}${help}</div>`;
 }
-function card(): string {
-  const loud = match.mode === "loud";
-  const used = match.answers.length;
-  const current = match.current!;
+function card(game: ForeheadMatch = match, seconds = secondsLeft()): string {
+  const loud = game.mode === "loud";
+  const used = game.answers.length;
+  const current = game.current!;
   const last = used === 8;
   const count = loud
-    ? `<span>${teamNames[turnTeam(match)]} · ${match.cards.length + 1}/5 ${match.risk ? "· Dare" : ""}</span><strong id="clock">${secondsLeft()}s</strong>`
+    ? `<span>${teamNames[turnTeam(game)]} · ${game.cards.length + 1}/5 ${game.risk ? "· Dare" : ""}</span><strong id="clock">${seconds}s</strong>`
     : `<span>Say “${current.topic}”</span><strong>${last ? "Final guess" : used === 7 ? "1 question left" : 8 - used + " questions left"}</strong>`;
   const rule = loud
-    ? `<div class="instructions">${clueFor(match).rule}${current.pack === celebrityPack ? `<span class="betMeter">Free clue · Say “${current.topic}”. Nicknames count.</span>` : ""}${match.risk ? `<span class="betMeter">Dare · ${match.cards.filter((c) => c.correct).length} right · 4 earns +2</span>` : ""}</div>`
-    : binClues(current, used);
+    ? `<div class="instructions">${clueFor(game).rule}${current.pack === celebrityPack ? `<span class="betMeter">Free clue · Say “${current.topic}”. Nicknames count.</span>` : ""}${game.risk ? `<span class="betMeter">Dare · ${game.cards.filter((c) => c.correct).length} right · 4 earns +2</span>` : ""}</div>`
+    : binClues(current, used, game);
   const controls =
     loud || last
       ? ""
@@ -103,7 +103,7 @@ function card(): string {
  <div class="status">${count}</div>
  ${wordFace(current.word)}
  ${rule}
- <div>${controls}<div class="choices">${button("miss", loud ? "Pass" : last ? "Missed it" : "Give up", "tile")}${button("got", "Got it! +" + (loud || match.rescued ? 1 : 2), "tile hit")}</div></div>
+ <div>${controls}<div class="choices">${button("miss", loud ? "Pass" : last ? "Missed it" : "Give up", "tile")}${button("got", "Got it! +" + (loud || game.rescued ? 1 : 2), "tile hit")}</div></div>
  </div>`;
 }
 
@@ -128,16 +128,7 @@ function recap(): string {
       : hits
         ? "Mystery solved!"
         : "Identity crisis.";
-  const review = match.cards
-    .map(({ word, correct, miss }, i) =>
-      button(
-        "correct-" + i,
-        `<span>${word}</span><b>${correct ? "✓ +" + (loud ? 1 : earned) : miss + " · 0"}</b>`,
-        "adjust",
-        `aria-label="Change score for ${word}" aria-pressed="${correct}"`,
-      ),
-    )
-    .join("");
+  const review = reviewCards(match);
   const dare = !match.risk
     ? ""
     : hits >= 4
@@ -156,4 +147,27 @@ function recap(): string {
  <p class="recapLine">${outcome} <b>+${earned} this turn</b></p>
  <div class="review">${review}</div><p class="hint">Tap a card to correct its score.</p>
  ${final ? button("ready", loud ? "Rematch · New clue rules" : "Rematch · Fresh cards") + button("shelf", "Back to shelf", "link") : button("handoff", "Pass to " + (loud ? teamNames[1 - turnTeam(match)] : "Player " + (match.turn + 2)) + " " + icon("right"))}`;
+}
+
+function dareOption(game: ForeheadMatch): string {
+  return game.mode === "loud"
+    ? game.usedRisk[turnTeam(game)]
+      ? '<p class="hint">Dare already used this game.</p>'
+      : `<div class="darePick">${button("risk", game.risk ? "Dare on · Undo" : "Take the dare", "tile", `aria-pressed="${game.risk}"`)}<span>Optional · Once per team. Get 4 or 5 right for +2 bonus. Fewer? Lose 1 from this turn, minimum 0.</span></div>`
+    : "";
+}
+
+function reviewCards(game: ForeheadMatch): string {
+  const loud = game.mode === "loud";
+  const earned = resultPoints(game);
+  return game.cards
+    .map(({ word, correct, miss }, i) =>
+      button(
+        "correct-" + i,
+        `<span>${word}</span><b>${correct ? "✓ +" + (loud ? 1 : earned) : miss + " · 0"}</b>`,
+        "adjust",
+        `aria-label="Change score for ${word}" aria-pressed="${correct}"`,
+      ),
+    )
+    .join("");
 }

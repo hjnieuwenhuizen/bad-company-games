@@ -16,10 +16,10 @@ Selena Gomez|Disney beginnings|Only Murders in the Building
 Miley Cyrus|Disney beginnings|Wrecking Ball
 Shakira|Colombian singer|Hips Don’t Lie
 Katy Perry|Colourful costumes|Firework
-Britney Spears|Pop princess|Toxic
-Madonna|Eighties pop icon|Material Girl
-Jennifer Lopez|Singer and actress|J.Lo
-Justin Timberlake|Former boy band member|Cry Me a River
+Britney Spears|Pop star who wore a python on stage|Sang Toxic
+Madonna|Eighties pop icon|Like a Prayer
+Jennifer Lopez|Bronx-born singer and actor|Let’s Get Loud
+Justin Timberlake|Former NSYNC member|Cry Me a River
 Michael Jackson|Moonwalk|Thriller
 Elvis Presley|King of rock and roll|Blue Suede Shoes
 Freddie Mercury|Queen frontman|Bohemian Rhapsody
@@ -35,7 +35,7 @@ Olivia Rodrigo|Breakup songs|Drivers License
 Doja Cat|Rapper and singer|Say So
 Demi Lovato|Disney beginnings|Camp Rock
 Pink|Acrobatic concerts|Get the Party Started
-Sia|Face covering wig|Chandelier
+Sia|Wig that hides her face|Chandelier
 Lizzo|Plays the flute|Truth Hurts
 Sam Smith|British singer|Stay with Me
 Lana Del Rey|Dreamy pop|Video Games
@@ -51,9 +51,9 @@ Stevie Wonder|Piano and harmonica|Superstition
 Lionel Richie|The Commodores|All Night Long
 George Michael|Wham!|Careless Whisper
 Bad Bunny|Puerto Rican star|Reggaeton and a rabbit logo
-Pitbull|Miami rapper|Mr Worldwide
-Usher|R and B dancer|Yeah!
-50 Cent|Rapper with a numerical name|In Da Club
+Pitbull|Miami rapper in sunglasses|Give Me Everything
+Usher|R&B singer with slick dance moves|Yeah!
+50 Cent|Rapper named after pocket change|In Da Club
 Sean Paul|Jamaican dancehall|Temperature
 Tupac Shakur|West Coast rap|California Love
 Pharrell Williams|Producer with a big hat|Happy
@@ -69,7 +69,7 @@ Kylie Minogue|Australian singer|Can’t Get You Out of My Head
 Kurt Cobain|Seattle grunge|Nirvana frontman
 Jimi Hendrix|Electric guitar legend|Purple Haze
 Bob Dylan|Folk singer|Blowin’ in the Wind
-Bruce Springsteen|The Boss|Born in the USA
+Bruce Springsteen|E Street Band|Born in the USA
 Johnny Cash|Man in Black|Ring of Fire
 Frank Sinatra|Classic crooner|My Way
 Aretha Franklin|Queen of soul|Respect
@@ -80,8 +80,8 @@ Kelly Clarkson|American Idol winner|Since U Been Gone
 Camila Cabello|Fifth Harmony|Havana
 Jason Derulo|Dance pop|Sings his name at the start
 ## Rappers and singers
-Snoop Dogg|Laid back rapper|Drop It Like It’s Hot
-Eminem|Detroit rapper|Slim Shady
+Snoop Dogg|Laid-back rapper with braids|Drop It Like It’s Hot
+Eminem|Detroit rapper|Star of 8 Mile
 Drake|Toronto rapper|Hotline Bling
 Kanye West|Chicago producer|Gold Digger
 Jay-Z|Brooklyn rapper|Empire State of Mind
@@ -91,7 +91,7 @@ Kendrick Lamar|Compton rapper|HUMBLE
 Post Malone|Face tattoos|Circles
 The Weeknd|Canadian singer|Blinding Lights
 ## Film and TV stars
-Tom Cruise|Fighter pilot|Impossible missions
+Tom Cruise|Played a fighter pilot|Does his own stunts as Ethan Hunt
 Tom Hanks|Forrest Gump|Cast Away
 Will Smith|Fresh Prince|Men in Black
 Leonardo DiCaprio|Titanic|Inception
@@ -99,12 +99,12 @@ Brad Pitt|Fight Club|Ocean’s Eleven
 Angelina Jolie|Action star|Lara Croft
 Johnny Depp|Pirate captain|Edward Scissorhands
 Keanu Reeves|The Matrix|John Wick
-Dwayne Johnson|Former wrestler|The Rock
+Dwayne Johnson|Wrestler turned film star|Voiced Maui in Moana
 Jackie Chan|Martial arts comedy|Rush Hour
 Ryan Reynolds|Canadian star|Deadpool
 Hugh Jackman|Australian actor|Wolverine
-Robert Downey Jr|Marvel inventor|Iron Man
-Chris Hemsworth|Australian actor|Thor
+Robert Downey Jr|Plays a billionaire inventor|Iron Man
+Chris Hemsworth|Australian film star|Played a superhero with a hammer
 Chris Evans|Marvel shield|Captain America
 Tom Holland|British Spider-Man|Uncharted
 Zendaya|Euphoria|Dune’s Chani
@@ -125,12 +125,12 @@ Sandra Bullock|Speed|Miss Congeniality
 Reese Witherspoon|Legally Blonde|Elle Woods
 Jennifer Aniston|Friends|Rachel Green
 Cameron Diaz|Charlie’s Angels|Voice of Fiona in Shrek
-Drew Barrymore|E.T.|50 First Dates
+Drew Barrymore|Child star in E.T.|Starred in 50 First Dates with Adam Sandler
 Kate Winslet|Titanic|Rose on the ship
 Nicole Kidman|Australian star|Moulin Rouge!
 Charlize Theron|South African actor|Furiosa
 Halle Berry|Bond girl|Storm in X-Men
-Salma Hayek|Mexican actor|Frida
+Salma Hayek|Mexican actor|Played the painter Frida Kahlo
 Morgan Freeman|Famous narrator|Played God in Bruce Almighty
 Samuel L Jackson|Pulp Fiction|Nick Fury
 Denzel Washington|American actor|Training Day
@@ -138,19 +138,19 @@ Eddie Murphy|Beverly Hills Cop|Donkey in Shrek
 Jim Carrey|Rubbery face|The Mask
 Adam Sandler|Happy Gilmore|Grown Ups
 Robin Williams|Mrs Doubtfire|Genie in Aladdin
-Kevin Hart|Stand-up comic|Short Jumanji zoologist
+Kevin Hart|Stand-up comic|In Jumanji with Dwayne Johnson
 Jack Black|School of Rock|Kung Fu Panda voice
 Ben Stiller|Zoolander|Night at the Museum
 Ben Affleck|Argo|Batman opposite Superman
 Christian Bale|The Dark Knight|Batman in Nolan’s trilogy
 Chris Pratt|Jurassic World|Star-Lord
-Mark Wahlberg|Ted|The Departed
+Mark Wahlberg|Boston actor and former rapper|Talks to a teddy bear in Ted
 Channing Tatum|Dance films|Magic Mike
 Henry Cavill|The Witcher|Superman in Man of Steel
 Jason Momoa|Long hair|Aquaman
 Idris Elba|British actor|Luther detective
-Jamie Foxx|Ray|Django Unchained
-Michael B Jordan|Boxing sequel|Creed lead
+Jamie Foxx|Played a blind pianist in Ray|Star of Django Unchained
+Michael B Jordan|Plays a boxer trained by Rocky|Creed lead
 Robert Pattinson|Twilight vampire|The Batman
 Kristen Stewart|Twilight|Bella Swan
 Timothée Chalamet|Dune|Young Wonka
@@ -169,6 +169,7 @@ Courteney Cox|Friends|Monica Geller
 Matthew Perry|Friends|Chandler Bing
 Hugh Grant|British romantic comedy|Bookshop owner in Notting Hill
 Orlando Bloom|Pirates of the Caribbean|Legolas
+George Clooney|Doctor on ER|Danny Ocean in Ocean’s Eleven
 ## Action film stars
 Arnold Schwarzenegger|Austrian bodybuilder|The Terminator
 Sylvester Stallone|Boxing film hero|Rocky and Rambo
@@ -178,7 +179,6 @@ Bruce Willis|Christmas action film|Die Hard
 Chuck Norris|Martial arts memes|Walker Texas Ranger
 Bruce Lee|Martial arts legend|Enter the Dragon
 Harrison Ford|Indiana Jones|Han Solo
-George Clooney|Ocean’s Eleven|Danny Ocean
 Matt Damon|Good Will Hunting|Jason Bourne
 ## Comedy stars
 Steve Carell|The Office|Michael Scott
@@ -202,21 +202,21 @@ Marilyn Monroe|Blonde Hollywood icon|White dress over a grate
 Audrey Hepburn|Classic Hollywood|Breakfast at Tiffany’s
 Heath Ledger|Australian actor|Joker in The Dark Knight
 Whoopi Goldberg|Comedy in a convent|Sister Act
-Danny DeVito|Short comic actor|Matilda’s father
-Shah Rukh Khan|Bollywood superstar|Also called SRK
+Danny DeVito|Voice of the Lorax|Matilda’s father
+Shah Rukh Khan|Bollywood superstar|Star of Chennai Express
 Priyanka Chopra|Indian actress|Quantico
 Jack Nicholson|The Shining|Joker opposite Michael Keaton
 Antonio Banderas|Spanish actor|Puss in Boots voice
 ## Football stars
-Cristiano Ronaldo|Portugal|Number seven celebration
+Cristiano Ronaldo|Portuguese football star|Leaping Siuuu celebration
 Lionel Messi|Argentina|Barcelona number ten
 David Beckham|England free kicks|Married a Spice Girl
 Neymar|Brazilian winger|Barcelona with Messi and Suárez
 Kylian Mbappé|French striker|World Cup winner as a teen
 Erling Haaland|Norwegian striker|Manchester City goals
-Mohamed Salah|Egyptian winger|Liverpool’s Egyptian King
+Mohamed Salah|Egyptian winger|Liverpool number 11
 Wayne Rooney|England striker|Manchester United number ten
-Ronaldinho|Brazilian trickster|Barcelona smile and headband
+Ronaldinho|Brazilian football trickster|Famous grin and Barcelona headband
 Pelé|Brazilian legend|Three World Cups
 Diego Maradona|Argentina number ten|Hand of God
 Harry Kane|English striker|Tottenham to Bayern
@@ -225,9 +225,9 @@ Gareth Bale|Welsh winger|Real Madrid overhead kick
 Luis Suárez|Uruguay striker|Barcelona forward famous for biting
 ## Sports stars
 Michael Jordan|Chicago Bulls|Number 23 and a famous shoe
-LeBron James|Basketball|Lakers star from Cleveland
-Kobe Bryant|LA Lakers|Black Mamba
-Shaquille O'Neal|Giant basketball centre|Shaq
+LeBron James|Basketball star who wore 23|Won titles with Miami, Cleveland and LA
+Kobe Bryant|LA Lakers guard|Wore both 8 and 24
+Shaquille O'Neal|Towering basketball centre|Played alongside Kobe on the Lakers
 Stephen Curry|Golden State Warriors|Three point shots
 Usain Bolt|Jamaican sprinter|Lightning pose
 Michael Phelps|American swimmer|Record haul of Olympic golds
@@ -268,18 +268,18 @@ Ellen DeGeneres|Talk show|Voice of Dory
 David Attenborough|British narrator|Planet Earth
 Steve Irwin|Australian wildlife presenter|Crocodile Hunter
 Bear Grylls|Survival shows|Man vs Wild
-## Famous faces
+## Fashion and TV stars
 Kim Kardashian|Reality television|Skims founder
 Kylie Jenner|Reality television|Lip kits
 Kendall Jenner|Reality TV family|Runway model sister
 Paris Hilton|Hotel heiress|The Simple Life
-Victoria Beckham|Spice Girls|Posh Spice
+Victoria Beckham|Fashion designer|Married a footballer from England
 Gigi Hadid|Fashion model|Bella’s sister
 Heidi Klum|German model|Project Runway
 Tyra Banks|American model|America’s Next Top Model
 RuPaul|Drag icon|Drag Race host
 Martha Stewart|Home entertaining|Cooking with Snoop
-## Entertainment
+## TV personalities
 Jimmy Fallon|American late night host|The Tonight Show
 Jimmy Kimmel|US late night TV|Mean Tweets segment
 James Corden|British host|Carpool Karaoke
@@ -290,36 +290,37 @@ David Blaine|American illusionist|Extreme endurance stunts
 Stephen King|Horror author|The Shining
 Steven Spielberg|Film director|Jaws and E.T.
 Quentin Tarantino|Film director|Pulp Fiction
+## Artists and creators
 Stan Lee|Comic creator|Marvel cameos
-## Public figures
-Nelson Mandela|South Africa|Madiba
+Walt Disney|Animation|Mickey Mouse co-creator
+Pablo Picasso|Spanish painter|Painted faces from several angles
+## US and South African politics
+Nelson Mandela|South African president|Spent years on Robben Island
 Barack Obama|US president|Yes We Can
 Michelle Obama|US first lady|Author of Becoming
 Donald Trump|US president|The Apprentice
 ## British royal family
-Queen Elizabeth II|British monarch|Seven decades on the throne
-King Charles III|British monarch|Eldest son of Elizabeth II
-Princess Diana|Royal family|William and Harry’s mother
-Prince Harry|British royal|Younger son of Diana
+Queen Elizabeth II|Corgis and colourful hats|Seven decades on the throne
+King Charles III|Longtime Prince of Wales|Eldest son of Elizabeth II
+Princess Diana|Known for her charity work|William and Harry’s mother
+Prince Harry|Married Meghan Markle|Younger son of Diana
 Meghan Markle|Suits|Duchess of Sussex
-Prince William|British royal|Elder son of Diana
-## Famous people
-Elon Musk|Electric cars|SpaceX
-Bill Gates|Microsoft|Co-founder with Paul Allen
-Steve Jobs|Apple|Introduced the iPhone
+Prince William|Married Kate Middleton|Elder son of Diana
+## Tech founders
+Elon Musk|Electric cars and rockets|Runs SpaceX
+Bill Gates|Co-founded Microsoft|Helped put Windows on millions of PCs
+Steve Jobs|Black polo neck at product launches|Introduced the first iPhone
 Mark Zuckerberg|Social network|Facebook founder
 Jeff Bezos|Online shopping|Amazon founder
+## Science and space
 Albert Einstein|Physics|Wild hair and relativity
 Stephen Hawking|British physicist|A Brief History of Time
 Neil Armstrong|Apollo 11|First steps on the Moon
-Walt Disney|Animation|Mickey Mouse co-creator
-Pablo Picasso|Spanish painter|Cubism and Guernica
-
 # Objects
 ## School supplies
 Pencil|Grey lines|Erasable writing
 Pen|Writing tool|Uses ink
-Eraser|Fixes mistakes|Rubs out graphite
+Eraser|Fixes mistakes|Rubs out pencil marks
 Ruler|Straight edge|Shows centimetres
 Pencil case|Small school pouch|Holds writing tools
 Sharpener|Makes a point|Leaves curly shavings
@@ -349,7 +350,7 @@ Sticky tape|Clear strip|Seals wrapping paper
 ## Sports equipment
 Sports bag|Holds trainers|Carry it to practice
 Football|Kick it|Score a goal
-Tennis racket|Stringed frame|Serve over a net
+Tennis racket|Stringed frame|Used to serve at Wimbledon
 Cricket bat|Flat wooden blade|Hit a six
 Rugby ball|Oval shape|Score a try
 Basketball hoop|High target|Shoot through a net
@@ -364,7 +365,7 @@ Surfboard|Ride waves|Stand up at sea
 Snowboard|One plank|Slide downhill in winter
 Ice skates|Blades on your feet|Glide around a rink
 Trampoline|Springy surface|Bounce high
-Swimming flippers|Worn in pairs|Helps you kick underwater
+Swimming flippers|Worn on your feet|Help you kick underwater
 Snorkel|Breathing tube|Face down in the sea
 Dumbbell|Handheld weight|Bicep curls
 Punching bag|Hangs in a gym|Boxing practice
@@ -381,9 +382,9 @@ Telescope|Look through a lens|See distant stars
 Binoculars|Two lenses|Watch distant birds
 ## School and stationery
 Envelope|Paper pocket|Seal a letter inside
-Postage stamp|Small square|Stick on mail
+Postage stamp|Tiny picture with a price|Goes in the corner of an envelope
 Bookmark|Saves your place|Between pages
-Rubber band|Stretchy loop|Flick it across a desk
+Rubber band|Stretchy loop|Holds a bundle of pencils together
 Tape dispenser|Desk accessory|Cuts sticky strips
 Hole punch|Press down|Makes circles in paper
 Binder|Holds documents|Rings inside
@@ -394,13 +395,13 @@ School desk|Classroom furniture|Write on top
 Phone|Fits in a pocket|Make calls
 Tablet|Touchscreen|Bigger than a smartphone
 Laptop|Portable computer|Folds shut
-Headphones|Private listening|Over your ears
+Headphones|Private listening|Two padded cups joined by a band
 Keyboard|Lots of buttons|Type on it
 Computer mouse|Moves a cursor|Click and scroll
 Webcam|Video calls|Lens above the screen
 Charger|Gives devices power|Connect to a wall socket
 Power bank|Portable energy|Charges a phone on the go
-USB stick|Portable storage|Plugs into a computer
+USB stick|Small enough for a keyring|Move files between computers
 TV|Watch shows|Living room screen
 Remote control|Lots of buttons|Changes channels
 Microphone|On stage|Makes your voice louder
@@ -419,15 +420,15 @@ Radio|Tune in|Music on the air
 Record player|Spins a disc|Needle on vinyl
 DVD|Shiny disc|Movies before streaming
 Memory card|Tiny storage|Goes in a camera
-Ring light|Circular glow|Face lighting for videos
-Earbuds|Tiny speakers|Go inside your ears
+Ring light|Circular glow|Used to brighten faces in videos
+Earbuds|Small pair for listening to music|Each goes into an ear
 ## Electrical items
 Wi-Fi router|Internet connection|Sends a wireless signal
 Alarm clock|Beside the bed|Wakes you up
 Doorbell|Visitors use it|Chimes inside
 Battery|Stores energy|Plus and minus ends
 Light switch|On the wall|Makes a room go dark
-Extension cord|Extra reach|More sockets on a cable
+Extension cord|Adds extra reach|Lets a cable reach a distant socket
 Plug|Metal pins|Push into a socket
 Flashlight|Handheld beam|Useful in a blackout
 Monitor|Desktop screen|Shows the computer picture
@@ -442,7 +443,7 @@ Mug|Has a handle|Hot coffee
 Drinking straw|Thin tube|Sip through it
 Water bottle|Refillable|Take to the gym
 Chopsticks|Come in pairs|Pick up noodles
-Teapot|Has a spout|Brews leaves
+Teapot|Has a spout|Pour a hot drink from it
 ## Kitchen tools
 Frying pan|Long handle|Cook eggs in it
 Saucepan|Deep with a handle|Boil pasta in it
@@ -461,7 +462,7 @@ Fridge|Keeps food cold|Milk goes inside
 Freezer|Below zero|Keeps ice cream solid
 Oven|Hot inside|Bake cakes in it
 Blender|Spinning blades|Makes smoothies
-Air fryer|Countertop machine|Crisps chips with hot currents
+Air fryer|Basket slides out|Crisps chips with very little oil
 Kitchen scale|Shows grams|Weighs ingredients
 Dishwasher|Cleaning appliance|Racks for plates
 Coffee machine|Countertop appliance|Brews your morning cup
@@ -498,8 +499,9 @@ Lamp|Bedside glow|Has a shade
 Curtains|Hang in pairs|Draw them across windows
 Carpet|Soft floor covering|Vacuum it
 Bookshelf|Stores stories|Novels stand in rows
+Hot water bottle|Rubber pouch with a stopper|Keeps your toes warm in bed
 ## Home furnishings
-Couch|Seats several people|Living room sofa
+Couch|Long cushioned seat|The remote gets lost between the cushions
 Beanbag|Soft seat|Filled with little pellets
 Rocking chair|Curved runners|Sway while seated
 Coffee table|Low furniture|In front of a sofa
@@ -546,6 +548,8 @@ Toilet paper|Comes on a roll|Next to the loo
 Bathrobe|Soft and belted|Wear after a shower
 Bath mat|Absorbs splashes|Step onto it after washing
 Shower cap|Keeps hair dry|Wear while washing
+Toilet seat|Lift it up or put it down|Hinged ring in the loo
+Bathroom scale|Stand on it|Shows your weight
 ## Bathroom and personal care
 Plunger|Suction cup|Unblocks a drain
 Rubber duck|Yellow bath toy|Squeaks and floats
@@ -553,7 +557,7 @@ Bathtub|Fill with hot water|Soak in bubbles
 Hairbrush|Lots of bristles|Detangles curls
 Sunscreen|Beach essential|Protects against burning
 Tissue|Soft paper|Blow your nose
-Nail clippers|Tiny metal tool|Trims fingertips
+Nail clippers|Small metal tool with a lever|Trims the hard edges you file in a manicure
 Dental floss|Thin string|Cleans between teeth
 Cotton bud|Small stick|Soft white ends
 ## Safety and health
@@ -561,24 +565,24 @@ Plaster|Sticky strip|Covers a small cut
 First aid kit|Emergency supplies|Contains bandages
 Fire extinguisher|Red cylinder|Stops a blaze with a spray
 ## Footwear
-Sneaker|Casual footwear|Trainer with a rubber sole
-Slipper|Soft and cosy|Indoor footwear
-Sandals|Open footwear|Straps over toes
-High heels|Dressy footwear|Adds height at the back
-Boots|Sturdy footwear|Covers the ankle
-Flip-flops|Beach footwear|Strap between toes
+Sneaker|Usually has laces|Soft sports shoe with a rubber sole
+Slipper|Soft and cosy|Worn indoors with pyjamas
+Sandals|Open at the front|Straps over your feet
+High heels|Dressy shoes|Lift you up at the back
+Boots|Pull them on|Cover the ankles and sometimes the knees
+Flip-flops|Often worn at the beach|Strap between the first two toes
 ## Clothing and accessories
 Laces|Come in pairs|Tie your shoes
-Watch|On your wrist|Tells time
+Watch|Strap or bracelet|Tells the time on your wrist
 Bow tie|Formal accessory|Two loops at the collar
 Button|Fastens clothes|Slips through a hole
 Zip|Fastener|Two rows of teeth
-Wig|Changes your hairstyle|Wear someone else’s curls
+Wig|Put it on to change your hairstyle|A whole head of artificial hair
 Badge|Small symbol|Pins onto clothes
 ## Things you wear
 Tights|Stretchy legwear|From waist to toes
 Jeans|Casual trousers|Blue denim
-Shorts|Legwear|Ends above the knee
+Shorts|Two leg openings|Trousers that end above the knee
 T-shirt|Casual top|Often short sleeved
 Hoodie|Casual sweatshirt|Covers your head too
 School tie|Uniform accessory|Knot at the collar
@@ -587,7 +591,7 @@ Skirt|From the waist|No separate legs
 Suit|Matching outfit|Jacket and trousers
 Raincoat|Waterproof layer|Wear in wet weather
 Scarf|Warm strip|Wrap around the neck
-Gloves|Come in pairs|Separate fingers
+Gloves|Keep hands warm|A separate space for each finger
 Beanie|Snug winter hat|Often knitted
 Baseball cap|Curved peak|Sporty headwear
 Sun hat|Wide brim|Shades your face
@@ -600,7 +604,7 @@ Bracelet|Jewellery|Circles your wrist
 Ring|Small circle|Jewellery on a finger
 Belt|Has a buckle|Holds trousers up
 Swimming costume|Beach outfit|Wear in a pool
-Goggles|Protect your eyes|See underwater
+Goggles|Protect your eyes|Keep water out while you swim
 Helmet|Hard shell|Protects your head
 Knee pads|Protective pair|Strap over leg joints
 Life jacket|Safety gear|Keeps you afloat
@@ -626,7 +630,7 @@ Skipping rope|Swing it overhead|Jump over it
 Water pistol|Summer toy|Squirts friends
 Marbles|Small glass balls|Roll them in a circle
 Spinning top|Pointed base|Twirls on a table
-Bubble wand|Dip in soapy liquid|Blow floating spheres
+Bubble wand|Dip the loop in soapy water|Blow through it to make floating spheres
 Dice|Roll them|Count the dots
 Playing cards|Come in a deck|Hearts and spades
 Chessboard|Chequered squares|Kings and queens
@@ -640,29 +644,29 @@ Stopwatch|Measures seconds|Times a race
 Fishing rod|Bends under tension|Line and hook
 ## Camping equipment
 Tent|Portable shelter|Pegs and poles
-Sleeping bag|Warm zipped cover|Camping bed
+Sleeping bag|Climb inside and zip it up|Keeps you warm in a tent
 Hammock|Hang between trees|Swing while resting
 ## Tools and hardware
-Hammer|Swing it|Drives in metal pins
+Hammer|Swing it|Drives nails into wood
 Nail|Sharp metal point|Hit it with a hammer
 Saw|Row of teeth|Cuts wood
 Screwdriver|Twist by hand|Tightens a cross shaped head
 Drill|Power tool|Makes holes
 Screw|Threaded fastener|Twist into wood
 Spanner|Hand tool|Tightens nuts
-Pliers|Two handles|Grips wire
+Pliers|Squeeze the handles|Grip or bend wire
 Tape measure|Rolls into a case|Marked in centimetres
 Ladder|Has rungs|Climb it
 Paint roller|Covers walls|Spreads colour in wide stripes
 ## Garden equipment
 Garden hose|Flexible tube|Waters the lawn
-Spade|Has a blade|Digs soil
+Spade|Long handle and a flat blade|Dig a hole in the soil
 Rake|Many teeth|Collects leaves
 Wheelbarrow|One wheel|Push heavy garden loads
 Watering can|Has a spout|Gives plants a drink
 Flowerpot|Container|Roots and soil inside
 Fence|Marks a boundary|Rows of posts
-Gate|Opens on hinges|Entrance to a garden
+Gate|Opens on hinges|Lets you through a fence
 Sprinkler|Sprays in circles|Waters grass
 ## Tools and equipment
 Toolbox|Stores equipment|Holds a hammer and pliers
@@ -686,16 +690,16 @@ Tyre|Rubber circle|Wraps around a wheel
 Steering wheel|In front of a driver|Turn to change direction
 Seat belt|Clicks into place|Restrains a passenger
 Windscreen wiper|Swings across glass|Clears rain
-Car horn|Makes a loud noise|Drivers press it
+Car horn|Warns other drivers|Press the steering wheel to make it honk
 Number plate|Letters and digits|Identifies a vehicle
 Petrol pump|At a service station|Fills a fuel tank
 Bicycle pump|Handheld tool|Inflates tyres
 Anchor|Heavy metal|Stops a boat drifting
 Paddle|Long blade|Moves a canoe
 ## Musical instruments
-Guitar|Strings|Strum a chord
+Guitar|Has strings and a long neck|Strum a chord
 Piano|Black and white keys|Pedals underfoot
-Drum kit|Several round surfaces|Sticks and cymbals
+Drum kit|Keep the beat with your feet and hands|Sticks and cymbals
 Violin|Tucked under your chin|Played with a bow
 Trumpet|Shiny brass|Three valves
 Saxophone|Curved body|Jazz with a reed
@@ -718,9 +722,6 @@ Bouncy castle|Inflatable play area|Jump inside
 Hair tie|Stretchy loop|Holds a ponytail
 Perfume|Small bottle|Spray a scent
 Deodorant|Stick or spray|Used under arms
-Toilet seat|Bathroom fitting|Hinged ring
-Bathroom scale|Stand on it|Shows your weight
-Hot water bottle|Warm rubber pouch|Warms your bed
 ## Personal belongings
 Handbag|Carry by a strap|Purse inside
 Suitcase|Travel luggage|Pack clothes inside
@@ -753,7 +754,6 @@ Cat flap|Little doorway|Lets a kitten outside
 Scratching post|Covered in rope|Cats sharpen claws here
 Dog collar|Around a neck|Holds a pet’s tag
 Pet carrier|Portable crate|Trip to the vet
-
 # Animals & nature
 ## Wild mammals
 Elephant|Huge grey animal|Long trunk
@@ -788,12 +788,12 @@ Skunk|Black and white|Smelly spray
 Raccoon|Masked face|Striped tail and clever paws
 Panda|Black and white|Eats bamboo
 Polar bear|Arctic predator|White fur
-Brown bear|Large forest mammal|Grizzly
+Brown bear|Large forest mammal|Grizzlies belong to this family
 Koala|Australian tree dweller|Eucalyptus leaves
 Kangaroo|Australian jumper|Carries a baby in a pouch
 Wombat|Australian burrower|Cube shaped droppings
 Platypus|Egg laying mammal|Duck bill
-Possum|Nocturnal climber|Tree dwelling marsupial
+Possum|Nocturnal climber|Carries babies in a pouch
 Tasmanian devil|Australian marsupial|Loud screeches and strong jaws
 Dingo|Australian hunter|Wild dog
 Jaguar|Spotted cat|American rainforest predator
@@ -802,19 +802,19 @@ Lynx|Wild cat|Tufted ears
 Jackal|Wild canine|African scavenger
 Badger|Burrows underground|Black and white face stripes
 Mongoose|Small quick hunter|Fights snakes
-## Mammals
-Wolf|Hunts in packs|Howls
+Wolf|Hunts in packs|Howls at night
 Fox|Pointed ears|Bushy red tail
 Coyote|American wild canine|Chases a cartoon roadrunner
-Guinea pig|Small squeaking pet|Loves hay and vegetables
-Ferret|Long slim pet|Related to weasels
-Mole|Lives underground|Leaves little soil hills
-Bat|Hangs upside down|Flying mammal
+Mole|Digs tunnels|Leaves little hills of soil
+Bat|Hangs upside down|Flies with leathery wings
+## Small pets
+Guinea pig|Squeaks for food|Eats hay and fresh vegetables
+Ferret|Long slim body|Related to weasels
 ## Dog breeds
 Husky|Pulls sleds|Often has blue eyes
 Poodle|Curly coated pet|Often a fancy trim
 Bulldog|Stocky dog|Wrinkled face
-Chihuahua|Tiny dog|Named after a Mexican state
+Chihuahua|Fits in a handbag|Huge ears on a tiny head
 Dalmatian|White dog|Black spots
 ## Animals with hooves
 Moose|Huge deer|Broad flat antlers
@@ -822,14 +822,14 @@ Reindeer|Cold climate|Pulls Santa’s sleigh
 Antelope|Grassland runner|Includes gazelles
 Springbok|Leaps high|South African rugby emblem
 Gazelle|Slender and fast|Antelope with curved horns
-Camel|Desert traveller|Humps
+Camel|Desert traveller|One or two humps on its back
 Llama|South American pack animal|Known for spitting
 Alpaca|Fluffy fleece|Smaller cousin of a llama
 Yak|Long shaggy hair|Himalayan cattle
 Bison|Huge shoulders|American plains herd
 ## Familiar mammals
 Horse|Hooves and a mane|Saddle and reins
-Donkey|Long ears|Brays
+Donkey|Long ears|Makes a hee-haw sound
 Cow|Farm animal|Gives milk and moos
 Sheep|Farm animal|Woolly coat
 Goat|Climbs well|Often a little beard
@@ -838,14 +838,14 @@ Rabbit|Long ears|Hops and nibbles carrots
 Mouse|Small rodent|Squeaks near a trap
 Rat|Long bare tail|Larger cousin of a mouse
 Hamster|Small pet|Runs on a wheel
-Dog|Common pet|Barks
-Cat|Common pet|Purrs
+Dog|Common pet|Barks at the doorbell
+Cat|Common pet|Purrs and chases mice
 ## Birds
 Eagle|Powerful talons|Soaring bird of prey
-Owl|Night hunter|Hoots
+Owl|Night hunter|Hoots and turns its head far around
 Ostrich|Cannot fly|Huge African runner
 Flamingo|Pink feathers|Stands on one leg
-Penguin|Cannot fly|Looks dressed for dinner
+Penguin|Cannot fly|Waddles in a black and white suit
 Peacock|Colourful male|Fans a huge tail
 Parrot|Colourful feathers|Copies speech
 Pigeon|City squares|Used to carry messages
@@ -853,13 +853,13 @@ Seagull|Near the beach|Steals chips
 Hummingbird|Tiny hoverer|Drinks nectar
 Chicken|Farmyard feathers|Lays breakfast eggs
 Duck|Webbed feet|Quacks
-Goose|Long neck|Honks
+Goose|Large bird with a long neck|Honks and flies in a V
 Turkey|Large farm bird|Thanksgiving dinner
 Swan|Graceful swimmer|Long curved neck
 Pelican|Coastal fisher|Pouch under its bill
-Woodpecker|Taps on trees|Hammers with its beak
+Woodpecker|Clings to tree trunks|Drums on bark with its beak
 Vulture|Circles overhead|Eats dead animals
-Crow|Black feathers|Caws
+Crow|Black feathers|Makes a loud cawing sound
 Toucan|Tropical bird|Huge colourful bill
 Robin|Garden visitor|Orange red breast
 Sparrow|Small brown bird|Chirps near houses
@@ -874,12 +874,12 @@ Roadrunner|Fast desert bird|Escapes a cartoon coyote
 ## Water creatures
 Shark|Sharp teeth|Fin above the waves
 Dolphin|Playful mammal|Clicks and whistles
-Blue whale|Ocean giant|Largest animal
-Killer whale|Black and white|Also called an orca
+Blue whale|Filters tiny shrimp-like creatures|Largest animal on Earth
+Killer whale|Hunts in a pod|Black and white with a tall dorsal fin
 Octopus|No bones|Eight arms
 Squid|Shoots ink|Ten limbs
 Jellyfish|Drifts in water|Stinging tentacles
-Starfish|Ocean floor|Five arms in a star shape
+Starfish|Lives on the seabed|Usually has five arms and can regrow one
 Seahorse|Tiny upright swimmer|Male carries the babies
 Stingray|Flat body|Barbed tail
 Crab|Hard shell|Walks sideways
@@ -907,7 +907,7 @@ Crocodile|River ambush|Long V shaped snout
 Alligator|Armoured swimmer|Broad U shaped snout
 Tortoise|Slow walker|Carries a shell on land
 Chameleon|Long sticky tongue|Changes colour
-Lizard|Scaly skin|Often loses its tail
+Lizard|Scaly skin|Some can shed their tails to escape
 Gecko|Small reptile|Climbs glass walls
 Iguana|Large lizard|Spines along its back
 Komodo dragon|Giant lizard|Indonesian island predator
@@ -949,7 +949,7 @@ Caterpillar|Eats leaves|Future butterfly
 Earthworm|Wriggles in soil|No legs
 Snail|Slow trail|Carries a spiral shell
 Slug|Slimy trail|Like a snail without a shell
-Centipede|Many legs|One pair per body segment
+Centipede|Many legs|Long flat body with a venomous bite
 Millipede|Many legs|Curls up like a coil
 Firefly|Night insect|Flashing light
 Leech|Lives in water|Attaches and drinks blood
@@ -959,31 +959,32 @@ Dung beetle|Rolls a ball|Makes use of animal droppings
 ## Plants and plant parts
 Tree|Grows tall|Has a trunk
 Bush|Woody plant|Short and dense
-Grass|Green carpet|Mow it
 Leaf|Often green|Falls in autumn
 Flower|Blooms|Has petals
 Root|Usually underground|Absorbs water
 Branch|Grows from a trunk|Supports leaves
 Twig|Thin and woody|Small fallen branch
 Thorn|Sharp point|On a rose stem
-Tree stump|Cut down low|What remains after logging
 Acorn|Little cap|Grows into an oak
 Pine cone|Woody scales|Falls from an evergreen
 Seed|Tiny beginning|Plant it in soil
 Petal|Colourful and delicate|Part of a flower
 Pollen|Yellow dust|Bees carry it
 Tree bark|Rough outer layer|Covers a trunk
-Hay|Dried grass|Stacked in bales
-Clover|Meadow plant|Four leaves mean luck
 Venus flytrap|Carnivorous plant|Snaps shut on insects
 Water lily|Pond flower|Floats beside round pads
+## Farm and garden
+Grass|Green carpet|Mow it
+Tree stump|Cut down low|What remains after logging
+Clover|Meadow plant|Four leaves mean luck
+Hay|Dried grass|Stacked in bales
 ## Garden plants
 Rose|Fragrant bloom|Thorns and romance
 Sunflower|Tall and yellow|Huge dark centre
 Daisy|White petals|Yellow centre
 Tulip|Spring bulb|Cup shaped flower
-Lily|Showy bloom|Long pollen covered stamens
-Dandelion|Yellow weed|Blow away the fluffy clock
+Lily|Large trumpet-shaped bloom|Leaves orange pollen stains
+Dandelion|Yellow weed|Blow its fluffy seeds away
 Orchid|Tropical bloom|Delicate houseplant flowers
 Lavender|Purple spikes|Used in scented sachets
 Cactus|Dry climate|Covered in spines
@@ -998,7 +999,11 @@ Baobab|African giant|Very thick trunk
 Fern|Leafy fronds|Unfurls from a curl
 Moss|Soft green carpet|Grows on damp rocks
 Ivy|Climbing plant|Clings to walls
-Seaweed|Grows in the ocean|Wraps sushi
+## By the sea
+Seaweed|Washes up on the beach|Wraps sushi
+Coral reef|Underwater habitat|Colourful colonies shelter fish
+Wave|Breaking water|Surfers ride it
+Seashell|Found on a beach|Hold it to your ear to hear the ocean
 ## Space
 Sun|Daytime light|Our nearest star
 Moon|Night sky|Orbits Earth
@@ -1013,7 +1018,7 @@ Black hole|Extreme gravity|Even light cannot escape
 Galaxy|Huge collection of stars|The Milky Way is one
 Shooting star|Quick streak|Make a wish
 Eclipse|Sky darkens|One body blocks another
-Full moon|Bright at night|Whole lunar disc visible
+Full moon|Lights up the night|Brings out werewolves in stories
 Milky Way|Our galaxy|Looks like a pale band
 ## Weather and sky
 Northern lights|Colourful night sky|Dancing ribbons near the Arctic
@@ -1050,10 +1055,8 @@ Jungle|Dense greenery|Tropical forest
 Swamp|Wet ground|Trees in standing water
 Glacier|Moves slowly|River of ice
 Iceberg|Floats at sea|Mostly underwater ice
-Coral reef|Underwater habitat|Colourful colonies shelter fish
 Lagoon|Shallow blue water|Separated from the sea by a barrier
 ## Nature
-Wave|Breaking water|Surfers ride it
 Tsunami|Coastal danger|Huge surge after an undersea quake
 Earthquake|Ground shakes|Measured by magnitude
 Avalanche|Mountain danger|Snow rushing downhill
@@ -1067,15 +1070,15 @@ Sand|Tiny grains|Build castles on the beach
 ## Natural treasures
 Diamond|Very hard|Sparkles in an engagement ring
 Gold|Precious metal|Yellow bars in a vault
-Crystal|Repeating shape|Quartz is one
+Crystal|Flat faces and sharp edges|Quartz is one
 Fossil|Ancient remains|Preserved in rock
-Seashell|Found on a beach|Once home to a mollusc
 Pearl|Smooth and round|Grows inside an oyster
-## Animal structures
+## Signs of animals
 Spider web|Sticky silk|Traps flying insects
-Bird nest|Twigs and grass|Eggs in a tree
+Bird nest|Built with twigs and grass|Eggs tucked high in a tree
 Beehive|Busy colony|Honeycomb inside
 Cocoon|Protective case|A moth emerges
+Paw print|Tracks in mud|Shows an animal’s toes
 ## Water and ice
 Raindrop|Falls from clouds|Single splash on a window
 Icicle|Freezing weather|Pointed ice hanging down
@@ -1092,20 +1095,18 @@ Mirage|Optical illusion|Looks like water on a hot road
 Wool|Soft fibres|Sheared from sheep
 Feather|Light and fluffy|Covers a bird
 Claw|Sharp tip|Cats can retract it
-Paw print|Track in mud|Shows an animal’s toes
 Beak|Hard mouth|Bird uses it to peck
 Elephant trunk|Long and flexible|Grey giant’s nose
-Antler|Grows on a head|Branched like a deer’s crown
+Antler|Shed and regrown|Branches on a deer’s head
 Fin|Helps with steering|Sticks out of a shark’s back
 Tail|At the back|Wags on a happy dog
 Whiskers|Sensitive hairs|Beside a cat’s nose
-
 # Food & drink
 ## Fruit
-Apple|Crunchy core|Orchard pie
+Apple|Crunchy with a core|Falls on Newton’s head in the story
 Banana|Yellow curve|Slippery peel
 Orange|Citrus|Named like a colour
-Pear|Narrow top|Wide bottom
+Pear|Often green and juicy|Narrow at the top and wide at the bottom
 Peach|Fuzzy skin|One large stone
 Plum|Purple skin|Dries into a prune
 Grapes|Grow in bunches|Used for wine
@@ -1140,7 +1141,8 @@ Olive|Often in brine|Green or black on pizza
 Tomato|Red and juicy|Ketchup base
 Cucumber|Long and green|Cool slices on eyes
 Lettuce|Leafy crunch|Burger topping
-Croutons|Crunchy cubes|Toasted bread in soup
+Croutons|Crunchy cubes|Toasted bread in a Caesar salad
+Pickle|Tangy and crunchy|Cucumber in brine
 ## Dried fruit
 Raisins|Small and wrinkled|Dried grapes
 Prune|Dark and wrinkled|Dried plum
@@ -1163,13 +1165,13 @@ Sweet potato|Often orange inside|Roasted in wedges
 Peas|Small green spheres|Share a pod
 Green beans|Long edible pods|Snap off the ends
 Sweetcorn|Yellow kernels|Grows on a cob
-Chilli pepper|Can burn your tongue|Spicy red pods
+Chilli pepper|Can burn your tongue|Long red or green pods in hot sauce
 Bell pepper|Not spicy|Hollow and colourful
 Beetroot|Deep purple root|Stains fingers
 Radish|Crunchy root|Red outside and white inside
-Celery|Crunchy stalks|Strings in the ribs
-Courgette|Green and long|Also called zucchini
-Aubergine|Purple and glossy|Also called eggplant
+Celery|Crunchy green stalks|Often dipped in peanut butter
+Courgette|Long green vegetable|Often sliced into ratatouille
+Aubergine|Purple and glossy|Shaped like a giant pear with a green cap
 Asparagus|Green spears|Delicate tips
 Leek|White and green stalk|Like a giant spring onion
 Brussels sprouts|Tiny green heads|Miniature cabbages
@@ -1190,7 +1192,7 @@ Paprika|Red powder|Can be smoked
 Vanilla|Sweet aroma|Pods in custard
 Nutmeg|Warm spice|Grated over custard
 Vinegar|Sour liquid|On fish and chips
-Olive oil|Golden liquid|Mediterranean fruit pressed
+Olive oil|Golden salad dressing ingredient|Pressed from small green or black fruits
 ## Herbs
 Mint|Fresh green leaves|Toothpaste flavour
 Basil|Fragrant leaves|Main herb in pesto
@@ -1208,12 +1210,23 @@ Black beans|Dark pulses|Burrito filling
 Pizza|Sliced in triangles|Toppings on a round base
 Hot dog|Long bun|Sausage inside
 Burger|Round bun|Patty in the middle
-Chicken nuggets|Bite sized pieces|Breaded poultry
-Fish fingers|Breaded strips|White seafood inside
-Spring roll|Crispy wrapper|Vegetables inside
-Dumpling|Little dough parcel|Steamed or boiled
 Fish and chips|Wrapped in paper|Battered fillet and fries
 Chicken wings|Often spicy|Tiny bones and sticky fingers
+## Breaded foods
+Chicken nuggets|Bite-sized pieces|Dip these bits of poultry in sauce
+Fish fingers|Golden strips|White fish inside
+## Savoury snacks
+Spring roll|Crispy wrapper|Shredded vegetables rolled inside
+Falafel|Crispy balls in a pita|Made from ground chickpeas
+Samosa|Triangular pastry|Spiced filling
+Pretzel|Salty and twisted|Baked knot
+Cracker|Thin and crisp|Served with cheese
+## Asian dishes
+Dumpling|Little dough parcel|Often steamed in a bamboo basket
+Noodles|Long strands|Stir fry staple
+Ramen|Brothy bowl|Japanese strands
+Sushi|Japanese bites|Rice rolled with seaweed
+Fried rice|Wok dish|Grains tossed with egg
 ## Sandwiches and wraps
 Cheese sandwich|Bread slices|Yellow filling that melts
 Chicken wrap|Rolled flatbread|Poultry filling
@@ -1224,48 +1237,57 @@ Steak|Served rare or well done|Thick cut of beef
 Roast chicken|Sunday dinner|Carve a whole bird
 Ribs|Sticky sauce|Bones in a rack
 Chilli con carne|Spicy stew|Beans and minced beef
-## Italian food
+Kebab|Grilled chunks of meat|Threaded onto a skewer
+## Pasta dishes
 Spaghetti|Long strands|Twirl on a fork
 Lasagne|Baked layers|Sheets with sauce
-Mac and cheese|Creamy pasta|Elbow shapes
 Ravioli|Stuffed pasta|Little parcels
-## Asian dishes
-Noodles|Long strands|Stir fry staple
-Ramen|Brothy bowl|Japanese strands
-Sushi|Japanese bites|Rice rolled with seaweed
-Fried rice|Wok dish|Grains tossed with egg
+Mac and cheese|Creamy baked pasta|Elbows covered in melted cheddar
 ## Mexican food
-Taco|Folded shell|Mexican fillings
+Taco|Folded shell|Filled from the top with mince and lettuce
 Burrito|Wrapped cylinder|Rice and beans inside
 Nachos|Crunchy triangles|Melted cheese on top
 Quesadilla|Folded tortilla|Toasted with melted cheese
-## Food you might share
-Kebab|Grilled pieces|On a skewer
-Falafel|Crispy balls|Ground chickpeas
-Hummus|Creamy dip|Blended chickpeas
+## Sauces and dips
+Hummus|Creamy beige dip|Blended chickpeas
+Ketchup|Red bottle|Tomato on chips
+Mustard|Yellow condiment|Sharp on a hot dog
+Mayonnaise|Creamy and pale|Egg and oil
+Barbecue sauce|Smoky and sweet|Brushed on ribs
+Soy sauce|Dark and salty|Dip sushi in it
+Hot sauce|Spicy bottle|Chilli kick
+Salad dressing|Pour over leaves|Oil and vinegar mix
+Gravy|Sunday roast|Made from pan juices
+Salsa|Chunky dip|Tomatoes with nachos
+Guacamole|Green dip|Mashed avocado
+Chutney|Fruity condiment|Sweet and tangy with curry
+Pesto|Green pasta topping|Basil and pine nuts
+Fish sauce|Salty liquid|Fermented seafood
+Salad cream|Pale tangy dressing|Like a sharper mayonnaise
+## Hot dishes
 Curry|Spiced sauce|Often served with rice
-Samosa|Triangular pastry|Spiced filling
+Soup|Hot liquid in a bowl|You can have tomato or chicken by the spoonful
+Stew|Slow cooked|Chunky gravy
+Chicken soup|Comfort food when you’re ill|Poultry broth with noodles
+Fish pie|Mashed potato topping|Seafood underneath
+## Savoury pastries
+Meat pie|Pastry lid|Savoury mince filling
+Sausage roll|Flaky pastry|Long seasoned filling
+Quiche|Savoury tart|Eggy filling
+## Party food
 Cheese platter|Shared board|Brie and cheddar
-Cheese fondue|Shared hot pot|Dip bread in melted dairy
+Cheese fondue|Shared hot pot|Dip bread into melted cheddar or Gruyère
+Chocolate fountain|A sweet centrepiece that flows|Dip strawberries in the brown cascade
 ## Side dishes
-Mashed potato|Creamy side|Tubers crushed with butter
+Mashed potato|Smooth and buttery|Crush boiled spuds to make it
 Baked potato|Fluffy inside|Split the jacket for toppings
-Garlic bread|Buttery slices|Strong breath after a pasta side
+Garlic bread|Buttery slices with herbs|Pasta side that leaves you with bad breath
 Corn on the cob|Yellow rows|Bite kernels straight off
 French fries|Long golden sticks|Dipped in ketchup
 Onion rings|Battered circles|Layers inside
 Hash brown|Crispy breakfast side|Grated potato patty
 Potato salad|Cold side dish|Chunks of spud in mayo
 Stuffing|Sunday roast|Herbed bread filling
-## Hot dishes
-Soup|Often in a bowl|Eaten with a spoon
-Stew|Slow cooked|Chunky gravy
-Chicken soup|Comfort bowl|Poultry broth
-## Savoury pastries
-Meat pie|Pastry lid|Savoury mince filling
-Sausage roll|Flaky pastry|Long seasoned filling
-Quiche|Savoury tart|Eggy filling
-Fish pie|Mashed potato topping|Seafood underneath
 ## Salads
 Green salad|Fresh side|Mostly leaves
 Coleslaw|Shredded cabbage|Creamy dressing
@@ -1293,16 +1315,21 @@ Bagel|Chewy bread|Hole in the middle
 Toast|Crunchy slice|Pops up when done
 French toast|Breakfast slices|Bread dipped in egg
 Muffin|Individual bake|Blueberry or choc chip
+## Bread and baking
 Scone|Afternoon tea|Split for jam and cream
-Baguette|Long crusty loaf|French bakery
+Baguette|Long crusty loaf|Carried home from a French bakery
+Bread roll|Individual bun|Split for a sandwich
+Pita bread|Flat and round|Pocket for fillings
+Naan bread|Indian flatbread|Served with curry
+Breadstick|Long and crunchy|Snap one in half or dip it in soup
+Tortilla|Thin and round|Wraps a burrito
+Raisin bread|Sweet loaf|Dried grapes inside
 ## Baked snacks
-Pretzel|Salty and twisted|Baked knot
 Biscuit|Crunchy and sweet|Dunked in tea
-Cracker|Thin and crisp|Served with cheese
 Fig roll|Sweet biscuit|Sticky fruit centre
 ## Breakfast
 Porridge|Warm bowl|Soft cooked oats
-Cornflakes|Crunchy cereal|Golden flakes with milk
+Cornflakes|Crunchy breakfast cereal|Thin golden pieces that go soggy in milk
 Granola|Crunchy clusters|Baked oats and nuts
 Yoghurt|Cold and creamy|Cultured milk
 Muesli|Breakfast mix|Uncooked oats and fruit
@@ -1311,7 +1338,7 @@ Fried egg|Breakfast in a pan|Sunny side up
 Scrambled eggs|Breakfast on toast|Soft yellow curds
 Boiled egg|In a shell|Soft or hard centre
 ## Baking ingredients
-Egg yolk|Yellow centre|Surrounded by white
+Egg yolk|Yellow centre|Breaks when you dip your toast in it
 Dough|Knead it|Before bread goes in the oven
 Yeast|Helps bread rise|Living ingredient
 Baking powder|White raising agent|Helps cakes puff up
@@ -1328,17 +1355,10 @@ Coconut milk|Creamy tropical liquid|In Thai curry
 Cocoa|Brown powder|Used to make chocolate
 Coffee beans|Roasted and ground|Morning caffeine
 Ice cube|Cold and clear|Small frozen block
-## Bread and baking
-Bread roll|Individual bun|Split for a sandwich
-Pita bread|Flat and round|Pocket for fillings
-Naan bread|Indian flatbread|Served with curry
-Breadstick|Long crunchy snack|Italian dipping sticks
-Tortilla|Thin and round|Wraps a burrito
-Raisin bread|Sweet loaf|Dried grapes inside
 ## Snack foods
 Rice cake|Round and light|Puffed grains
 Popcorn|Cinema|Explodes when heated
-Potato crisps|Crunchy packet|Thin fried slices
+Potato crisps|Crunchy and sold in packets|Thin fried slices of spud
 Trail mix|Packed for a hike|Nuts and dried fruit
 Granola bar|Chewy rectangle|Oats held together
 ## Dairy foods
@@ -1356,7 +1376,7 @@ Jelly bean|Tiny and colourful|Curved like a kidney
 Lollipop|Hard sweets|On a stick
 Bubble gum|Chew it|Blow a pink dome
 Cotton candy|Funfair|Spun sugar
-Gummy bear|Chewy sweet|Tiny animal
+Gummy bear|Colourful chewy sweet|Tiny animal with round ears and paws
 Liquorice|Often black|Chewy twists
 Candy cane|Christmas stripes|Hooked end
 Toffee|Chewy and golden|Sticks to teeth
@@ -1391,7 +1411,7 @@ Gingerbread man|Spiced biscuit|Icing buttons
 Rice pudding|Creamy dessert|Milk and soft grains
 Macaroon|Chewy biscuit|Often made with coconut
 ## Nuts and seeds
-Peanuts|Often salted|Two in a shell
+Peanuts|Often salted|Crack a bumpy shell to find a pair
 Almond|Oval and brown|Used in marzipan
 Cashew|Cream coloured|Curved like a comma
 Pistachio|Green inside|Split shell
@@ -1400,8 +1420,7 @@ Sunflower seeds|Often in bird feeders|From a tall yellow flower
 Pumpkin seeds|Flat and green inside|From an orange squash
 Pine nuts|Small pale kernels|Pesto ingredient
 ## Sweet treats
-Chocolate fountain|Party centrepiece|Dip fruit in the cascade
-Easter egg|Spring holiday|Foil wrapped and hollow
+Easter egg|Hidden for a holiday hunt|Foil wrapped and hollow
 Fudge|Sweet cubes|Crumbles in your mouth
 Popping candy|Tiny crystals|Crackles on your tongue
 Churros|Fried sticks|Dipped in chocolate
@@ -1424,33 +1443,17 @@ Bubble tea|Wide straw|Chewy pearls
 Espresso|Tiny cup|Strong coffee shot
 Cappuccino|Coffee shop|Milky foam on top
 Iced coffee|Cold caffeine|Chilled brew over cubes
-Sparkling water|Clear and fizzy|No sweetener needed
+Sparkling water|Clear drink with bubbles|The fizzy alternative to still
 Fruit punch|Party bowl|Mixed juices
 Slushie|Bright colours|Crushed ice through a straw
-Chocolate milk|Sweet brown drink|Cocoa in dairy
+Chocolate milk|Sweet brown drink|Add cocoa to what you pour over cereal
 Coconut water|Tropical drink|Clear liquid inside a hairy shell
 Apple juice|Orchard drink|Pressed from crunchy fruit
-Tomato juice|Thick red drink|Bloody Mary base
+Tomato juice|Thick red drink|Made from the same fruit as ketchup
 Protein shake|After the gym|Powder in a shaker
-Sports drink|After exercise|Replaces electrolytes
+Sports drink|Sip it during a match|Replaces salts you lose in sweat
 Root beer|Sweet brown fizz|Vanilla ice cream float
 Limeade|Tart citrus drink|Green cousin of lemonade
-## Sauces and dips
-Ketchup|Red bottle|Tomato on chips
-Mustard|Yellow condiment|Sharp on a hot dog
-Mayonnaise|Creamy and pale|Egg and oil
-Barbecue sauce|Smoky and sweet|Brushed on ribs
-Soy sauce|Dark and salty|Dip sushi in it
-Hot sauce|Spicy bottle|Chilli kick
-Salad dressing|Pour over leaves|Oil and vinegar mix
-Gravy|Sunday roast|Made from pan juices
-Salsa|Chunky dip|Tomatoes with nachos
-Guacamole|Green dip|Mashed avocado
-Pickle|Tangy and crunchy|Cucumber in brine
-Chutney|Fruity condiment|Sweet and tangy with curry
-Pesto|Green pasta topping|Basil and pine nuts
-Fish sauce|Salty liquid|Fermented seafood
-Salad cream|Pale tangy dressing|Like a sharper mayonnaise
 ## Spreads and toppings
 Peanut butter|Smooth or crunchy|Nutty sandwich filling
 Jam|Cooked fruit|In a jar for toast
@@ -1462,7 +1465,6 @@ Sour cream|Tangy dairy dollop|On nachos
 Condensed milk|Sweet thick liquid|Sticky dairy from a tin
 Cheese sauce|Creamy topping|Melted cheddar over cauliflower
 Garlic butter|Melts on steak|Flavoured with cloves
-
 # People & roles
 ## Family and ages
 Baby|Very young|Nappies and bottles
@@ -1470,15 +1472,15 @@ Godparent|Chosen by a family|Special role at a christening
 Teenager|Between child and adult|Thirteen to nineteen
 Grandmother|Older relative|Your parent’s mum
 Grandfather|Older relative|Your parent’s dad
-Mum|Parent|Another word for mother
-Dad|Parent|Another word for father
+Mum|One of your parents|Gets a card on Mother’s Day
+Dad|One of your parents|Gets a card on Father’s Day
 Sister|Sibling|Female child of your parents
 Brother|Sibling|Male child of your parents
 Twin|Same birthday|Born alongside a sibling
 ## Family members
-Aunt|Family member|Your parent’s sister
-Uncle|Family member|Your parent’s brother
-Cousin|Family member|Your aunt’s child
+Aunt|One generation older on the family tree|Your parent’s sister
+Uncle|One generation older on the family tree|Your parent’s brother
+Cousin|Same generation on the family tree|Your aunt’s child
 ## People you know
 Best friend|Chosen family|Your closest pal
 Neighbour|Lives nearby|Person next door
@@ -1496,7 +1498,7 @@ Best man|Wedding helper|Usually gives a speech for the groom
 Wedding guest|Invited to a ceremony|Watches two people marry
 Flower girl|Young wedding helper|Scatters petals
 Birthday boy|Celebrating another year|He blows out candles
-Party crasher|No invitation|Turns up anyway
+Party crasher|Nobody put them on the guest list|Turns up for cake without an invitation
 Guest of honour|Special invitation|Celebration is in their name
 ## People at school
 School prefect|Senior pupil|Helps enforce rules
@@ -1505,178 +1507,12 @@ Teacher|In a classroom|Sets homework
 Headteacher|Runs the school|Leads assembly
 Librarian|Works with books|Checks out loans
 School bully|Picks on others|Playground troublemaker
-Class clown|School joker|Makes pupils laugh
+Class clown|Always in trouble for joking|Makes the whole class laugh
 Teacher's pet|Always has a hand up|The favourite pupil in class
-Team captain|Wears an armband|Leads teammates
-Cheerleader|On the sidelines|Pom-poms
 Exchange student|Studies abroad|Lives with a host family
-## People in everyday life
-Babysitter|Trusted helper|Watches children for an evening
-Dog walker|Works outdoors|Holds several leads
-Pet owner|Has an animal at home|Pays the vet bills
-Gardener|Works with plants|Prunes and weeds
-Cleaner|Hired for chores|Mops and dusts
-Landlord|Owns property|Collects rent
-Tenant|Lives in rented property|Pays rent
-Customer|Visits a shop|Person buying something
-Shopkeeper|Runs a store|Behind the counter
-Street vendor|Sells outdoors|Has a stall on the pavement
-## Safety and rescue
-Firefighter|Emergency worker|Hose and ladder
-Police officer|Wears a badge|Can arrest people
-Detective|Investigates clues|Solves crimes
-Security guard|Watches an entrance|Protects a building
-Bodyguard|Protects a person|Stays near celebrities
-Bouncer|At a nightclub door|Checks the guest list
-Soldier|Uniform and boots|Serves in the army
-Spy|Undercover|Gathers secrets
-Lifeguard|Near water|Rescues swimmers
-Paramedic|Emergency worker|Arrives by ambulance
-Lifeboat crew|At sea|Rescues stranded sailors
-## Health and care
-Doctor|Examines patients|Writes prescriptions
-Nurse|Looks after patients|Checks vital signs
-Dentist|Bright chair light|Checks teeth
-Vet|Medical professional|Treats animals
-Surgeon|Wears scrubs|Performs operations
-Pharmacist|Behind a counter|Dispenses prescriptions
-Optician|Checks vision|Helps fit glasses
-Midwife|Birth specialist|Helps deliver babies
-## Travel and delivery
-Bus conductor|Works on public transport|Checks fares on board
-Taxi driver|Takes fares|Drives a cab
-Bus driver|Stops along a route|Carries many passengers by road
-Truck driver|Long road trips|Hauls heavy cargo
-Pilot|In a cockpit|Flies aircraft
-Flight attendant|Works in a cabin|Explains safety before takeoff
-Sailor|Works at sea|Handles ropes on deck
-Ship captain|In command at sea|Orders the crew
-Train driver|At the front|Travels along rails
-Driving instructor|Sits beside a learner|Teaches parking
-Postman|Visits every house|Delivers letters
-## Food and farming
-Chef|Wears an apron|Runs a kitchen
-Waiter|Works in a restaurant|Takes orders at tables
-Baker|Early riser|Makes bread
-Butcher|Works with knives|Sells cuts of meat
-Barista|Works at a counter|Makes lattes
-Pizza delivery driver|Brings dinner to your door|Carries flat square boxes
-Ice cream seller|Serves cold treats|Offers scoops in cones
-Food critic|Eats for work|Reviews restaurants
-Farmer|Works on land|Raises crops or livestock
-Fisherman|Works near water|Uses nets or rods
-## Hands-on jobs
-Carpenter|Works with wood|Makes furniture
-Builder|Construction site|Puts up houses
-Plumber|Fixes leaks|Works with pipes
-Electrician|Works with wiring|Installs sockets
-Painter|Changes wall colours|Uses a roller
-Mechanic|Workshop|Repairs engines
-Locksmith|Works with doors|Cuts keys
-Welder|Protective visor|Joins metal with heat
-Miner|Works underground|Digs out coal or ore
-Window cleaner|Works high up|Polishes glass
-Blacksmith|Hot metal|Hammer and anvil
-## Science and exploration
-Astronaut|Wears a suit|Travels to space
-Scientist|Tests ideas|Runs experiments
-Inventor|Creates new things|Applies for patents
-Treasure diver|Searches underwater|Looks for sunken gold
-Explorer|Travels far|Maps unknown places
-Zookeeper|Feeds animals|Cares for lions in enclosures
-Beekeeper|Protective veil|Collects honey
-Park ranger|Works outdoors|Protects nature reserves
-Marine biologist|Studies life|Researches ocean creatures
-Geologist|Studies the planet|Examines rocks
-## Law and leadership
-Lawyer|Knows the law|Represents clients
-Judge|In court|Hands down sentences
-Jury member|Hears evidence|Helps decide guilt
-Mayor|Local leader|Runs a city
-President|Head of state|Leads a republic
-Politician|Seeks votes|Campaigns for office
-Prime minister|Government leader|Heads a cabinet
-King|Royal role|Male monarch
-Queen|Royal role|Female monarch
-Town crier|Old public messenger|Rings a bell before shouting news
-## Business jobs
-Cashier|Handles money|Scans purchases at checkout
-Banker|Finance job|Arranges loans
-Accountant|Works with numbers|Prepares financial statements
-Office worker|Works at a desk|Meetings and emails
-Receptionist|Front desk|Welcomes visitors
-Manager|Runs a department|Organises a team
-Boss|Person in charge|You work for them
-Salesperson|Persuades customers|Earns commission
-Real estate agent|Shows houses|Helps buyers find a home
-Travel agent|Books holidays|Arranges flights and hotels
-## Style and creative jobs
-Hairdresser|Works in a salon|Cuts and colours
-Makeup artist|Uses brushes|Applies lipstick for others
-Barber|Uses a razor|Trims beards
-Tailor|Measures customers|Alters suits
-Fashion designer|Sketches outfits|Creates clothing collections
-Model|Poses for photos|Walks the runway
-Jeweller|Works with precious metals|Makes rings
-Photographer|Works with a camera|Takes portraits
-Florist|Works with flowers|Arranges bouquets
-Tattoo artist|Uses ink|Draws permanently on skin
-## Design and media
-Architect|Draws plans|Designs buildings
-Engineer|Solves technical problems|Designs machines or bridges
-Computer programmer|Works with software|Writes code
-Video editor|Works with footage|Cuts clips together
-News reporter|Covers events|Speaks live from the scene
-Weather presenter|On screen|Explains tomorrow’s forecast
-Radio host|On the air|Introduces songs between callers
-Journalist|Asks questions|Writes articles for publication
-Writer|Uses words|Creates books or stories
-Illustrator|Works with images|Draws pictures for books
-## Performers
-Actor|Learns lines|Plays a character
-Movie director|Behind the camera|Calls action and cut
-Stunt double|Takes risks|Replaces a star in dangerous scenes
-Dancer|Moves to music|Learns choreography
-Ballerina|Performs on tiptoe|Tutu and pointe shoes
-Opera singer|Powerful voice|Sings dramatic roles on stage
-Rock star|Loud concerts|Guitars and screaming fans
-Rapper|Rhythm and rhyme|Delivers verses over beats
-DJ|Works at parties|Mixes tracks
-Drummer|Keeps the beat|Sticks and cymbals
-## Music and performance
-Guitarist|Uses a pick|Strums six strings
-Pianist|Seated musician|Plays black and white keys
-Violinist|Uses a bow|Instrument under the chin
-Conductor|Faces musicians|Directs an orchestra with a baton
-Choir singer|Performs in a group|Harmonises in rows
-Pop star|Famous musician|Chart hits and catchy choruses
-Boy band|Group of male singers|Coordinated dance moves
-Beatboxer|Uses a microphone|Makes drum sounds by mouth
-Songwriter|Works on music|Writes lyrics and melodies
-Street musician|Performs outdoors|Plays for coins from passersby
-## Stage and circus
-Magician|Trick performer|Pulls a rabbit from a hat
-Clown|Circus joker|Red nose
-Mime|Silent performer|Invisible wall
-Juggler|Several objects|Keeps balls in the air
-Acrobat|Flexible performer|Flips through the air
-Lion tamer|Circus act|Trains a big cat
-Ringmaster|In charge at the circus|Introduces each act
-Puppeteer|Works behind the scenes|Moves characters with strings
-Comedian|Makes people laugh|Delivers punchlines
-Sword swallower|Dangerous stage act|Slides a blade down the throat
-## Entertainment
-Game show host|Runs a competition|Asks contestants questions
-Talent judge|Sits on a panel|Rates performers
-Influencer|Social media|Promotes products to followers
-Gamer|Screen and controller|Plays for high scores
-Live streamer|Online audience|Broadcasts in real time
-Podcaster|Records episodes|People listen on headphones
-Superfan|Follows every event|Obsessed with one star
-Mascot|Big costume|Represents a team
-Paparazzi|Carry cameras|Chase celebrities for photos
-Auctioneer|Talks very fast|Takes bids and says sold
 ## People in sport
+Team captain|May wear an armband|Leads teammates onto the pitch
+Cheerleader|On the sidelines|Dances with pom-poms
 Footballer|Runs on grass|Kicks towards a goal
 Basketball player|Dribbles on court|Shoots hoops
 Rugby player|Oval ball|Scores a try
@@ -1717,6 +1553,196 @@ Ball boy|Helps on a court|Retrieves stray serves
 Olympic champion|On the podium|Wins gold at the Games
 Chess player|Quiet competition|Moves knights and pawns
 Yoga instructor|Leads a class|Teaches poses and breathing
+Race marshal|Track safety|Waves flags at drivers
+## People in everyday life
+Babysitter|Trusted helper|Watches children for an evening
+Dog walker|Works outdoors|Holds several leads
+Pet owner|Has an animal at home|Pays the vet bills
+Gardener|Works with plants|Prunes and weeds
+Cleaner|Hired for chores|Mops and dusts
+Landlord|Owns property|Collects rent
+Tenant|Might sign a lease|Pays rent to a landlord
+Customer|Visits a shop|Person buying something
+Shopkeeper|Runs a store|Behind the counter
+Street vendor|Sells outdoors|Has a stall on the pavement
+## Safety and rescue
+Firefighter|Emergency worker|Hose and ladder
+Police officer|Wears a badge|Can arrest people
+Detective|Investigates clues|Solves crimes
+Security guard|Watches an entrance|Protects a building
+Bodyguard|Protects a person|Stays near celebrities
+Bouncer|At a nightclub door|Checks the guest list
+Lifeguard|Near water|Rescues swimmers
+Paramedic|Emergency worker|Arrives by ambulance
+Lifeboat crew|At sea|Rescues stranded sailors
+Crossing guard|Helps children|Stops cars near school
+## Military and intelligence
+Soldier|Uniform and boots|Serves in the army
+Spy|Works undercover|Gathers secrets
+## Health and care
+Doctor|Examines patients|Writes prescriptions
+Nurse|Looks after patients|Checks vital signs
+Dentist|Bright chair light|Checks teeth
+Vet|Medical professional|Treats animals
+Surgeon|Wears scrubs|Performs operations
+Pharmacist|Behind a counter|Dispenses prescriptions
+Optician|Checks vision|Helps fit glasses
+Midwife|Birth specialist|Helps deliver babies
+## Travel and delivery
+Bus conductor|Works on public transport|Checks fares on board
+Taxi driver|Takes fares|Drives a cab
+Bus driver|Stops along a route|Carries many passengers by road
+Truck driver|Long road trips|Hauls heavy cargo
+Pilot|In a cockpit|Flies aircraft
+Flight attendant|Works in a cabin|Explains safety before takeoff
+Sailor|Works at sea|Handles ropes on deck
+Ship captain|In command at sea|Orders the crew
+Train driver|At the front|Travels along rails
+Driving instructor|Sits beside a learner|Teaches parking
+Postman|Visits every house|Delivers letters
+Tour guide|Leads visitors|Explains local sights
+Hotel porter|First to meet you in the lobby|Takes your bags up to your room
+School bus driver|Follows a morning pick-up route|Takes a whole class on a trip by road
+## Food and farming
+Chef|Wears an apron|Runs a kitchen
+Waiter|Works in a restaurant|Takes orders at tables
+Baker|Early riser|Makes bread
+Butcher|Works with knives|Sells cuts of meat
+Barista|Works at a counter|Makes lattes
+Pizza delivery driver|Brings dinner to your door|Carries flat square boxes
+Ice cream seller|Serves cold treats|Offers scoops in cones
+Food critic|Eats for work|Reviews restaurants
+Farmer|Works on land|Raises crops or livestock
+Fisherman|Works near water|Uses nets or rods
+Food taster|Uses their senses|Samples dishes for work
+## Hands-on jobs
+Carpenter|Works with wood|Makes furniture
+Builder|Construction site|Puts up houses
+Plumber|Fixes leaks|Works with pipes
+Electrician|Works with wiring|Installs sockets
+Painter|Changes wall colours|Uses a roller
+Mechanic|Workshop|Repairs engines
+Locksmith|Works with doors|Cuts keys
+Welder|Protective visor|Joins metal with heat
+Miner|Works underground|Digs out coal or ore
+Window cleaner|Works high up|Polishes glass
+Blacksmith|Hot metal|Hammer and anvil
+Street cleaner|Works outdoors|Sweeps public roads
+Pearl diver|Swims down to the seabed|Looks for gems inside oysters
+Piano tuner|Works on an instrument|Adjusts strings behind a keyboard
+## Science and exploration
+Astronaut|Wears a suit|Travels to space
+Scientist|Tests ideas|Runs experiments
+Inventor|Creates new things|Applies for patents
+Treasure diver|Searches underwater|Looks for sunken gold
+Explorer|Travels far|Maps unknown places
+Marine biologist|Studies life|Researches ocean creatures
+Geologist|Studies the planet|Examines rocks
+## People who work with animals
+Zookeeper|Feeds animals|Cares for lions in enclosures
+Beekeeper|Protective veil|Collects honey
+Dog trainer|Keeps treats in a pocket|Teaches puppies to sit and stay
+Shepherd|Works outdoors|Guides a flock of sheep
+Stable hand|Works around horses|Mucks out stalls
+Animal rescuer|Helps creatures in danger|May work at a shelter
+Wildlife photographer|Uses a camera|Captures animals in the wild
+Horse trainer|Works at a stable|Prepares animals for racing
+Dog groomer|Clippers and shampoo|Trims a puppy’s coat
+## People you see outdoors
+Park ranger|Patrols trails|Protects nature reserves
+Bird watcher|Carries binoculars|Ticks off feathered species on a list
+Camp leader|Organises outdoor games|In charge of children in tents
+## Law and leadership
+Lawyer|Knows the law|Represents clients
+Judge|In court|Hands down sentences
+Jury member|Hears evidence|Helps decide guilt
+Mayor|Local leader|Runs a city
+President|Head of state|Leads a republic
+Politician|Seeks votes|Campaigns for office
+Prime minister|Government leader|Heads a cabinet
+King|Royal role|Male monarch
+Queen|Royal role|Female monarch
+## Historical roles
+Town crier|An early way of spreading news|Rings a bell before shouting announcements
+Viking|Norse warrior|Sails a longship
+Gladiator|Ancient fighter|Roman arena
+## Business jobs
+Cashier|Handles money|Scans purchases at checkout
+Banker|Finance job|Arranges loans
+Accountant|Works with numbers|Prepares financial statements
+Office worker|Works at a desk|Meetings and emails
+Receptionist|Front desk|Welcomes visitors
+Manager|Runs a department|Organises a team
+Boss|Person in charge|You work for them
+Salesperson|Persuades customers|Earns commission
+Real estate agent|Shows houses|Helps buyers find a home
+Travel agent|Books holidays|Arranges flights and hotels
+Auctioneer|Talks very fast|Takes bids and says sold
+## Style and creative jobs
+Hairdresser|Works in a salon|Cuts and colours
+Makeup artist|Uses brushes|Applies lipstick for others
+Barber|Uses a razor|Trims beards
+Tailor|Measures customers|Alters suits
+Fashion designer|Sketches outfits|Creates clothing collections
+Model|Poses for photos|Walks the runway
+Jeweller|Works with precious metals|Makes rings
+Photographer|Works with a camera|Takes portraits
+Florist|Works with flowers|Arranges bouquets
+Tattoo artist|Uses ink|Draws permanently on skin
+## Design and media
+Architect|Draws plans|Designs buildings
+Engineer|Solves technical problems|Designs machines or bridges
+Computer programmer|Works with software|Writes code
+Video editor|Works with footage|Cuts clips together
+News reporter|Covers events|Speaks live from the scene
+Weather presenter|On screen|Explains tomorrow’s forecast
+Radio host|On the air|Introduces songs between callers
+Journalist|Asks questions|Writes articles for publication
+Writer|Uses words|Creates books or stories
+Illustrator|Works with images|Draws pictures for books
+Movie director|Behind the camera|Calls action and cut
+## Performers
+Actor|Learns lines|Plays a character
+Stunt double|Takes risks|Replaces a star in dangerous scenes
+Dancer|Moves to music|Learns choreography
+Ballerina|Performs on tiptoe|Tutu and pointe shoes
+Opera singer|Powerful voice|Sings dramatic roles on stage
+Rock star|Loud concerts|Guitars and screaming fans
+Rapper|Rhythm and rhyme|Delivers verses over beats
+DJ|Works at parties|Mixes tracks
+Drummer|Keeps the beat|Sticks and cymbals
+## Music and performance
+Guitarist|May use a pick|Strums six strings on stage
+Pianist|Seated musician|Plays black and white keys
+Violinist|Uses a bow|Instrument under the chin
+Conductor|Faces musicians|Directs an orchestra with a baton
+Choir singer|Performs in a group|Harmonises in rows
+Pop star|Famous musician|Chart hits and catchy choruses
+Boy band|Group of male singers|Coordinated dance moves
+Beatboxer|Uses a microphone|Makes drum sounds by mouth
+Songwriter|Works on music|Writes lyrics and melodies
+Street musician|Performs outdoors|Plays for coins from passersby
+## Stage and circus
+Magician|Trick performer|Pulls a rabbit from a hat
+Clown|Circus joker|Red nose
+Mime|Silent performer|Invisible wall
+Juggler|Several objects|Keeps balls in the air
+Acrobat|Flexible performer|Flips through the air
+Lion tamer|Circus act|Trains a big cat
+Ringmaster|In charge at the circus|Introduces each act
+Puppeteer|Works behind the scenes|Moves characters with strings
+Comedian|Makes people laugh|Delivers punchlines
+Sword swallower|Dangerous stage act|Slides a blade down the throat
+## Entertainment
+Game show host|Runs a competition|Asks contestants questions
+Talent judge|Sits on a panel|Rates performers
+Influencer|Social media|Promotes products to followers
+Gamer|Screen and controller|Plays for high scores
+Live streamer|Online audience|Broadcasts in real time
+Podcaster|Records episodes|People listen on headphones
+Superfan|Follows every event|Obsessed with one star
+Mascot|Big costume|Represents a team
+Paparazzi|Carry cameras|Chase celebrities for photos
 ## Storybook roles
 Pirate|At sea|Skull and crossbones
 Cowboy|Rides a horse|Uses a lasso
@@ -1746,10 +1772,8 @@ Goblin|Small mischievous creature|Pointed ears and a nasty grin
 Elf|Pointed ears|Helps make Christmas toys
 Genie|Lives in a lamp|Grants three wishes
 Angel|Wings|Halo overhead
-Ninja|Stealthy fighter|Throws stars
-Viking|Norse warrior|Sails a longship
-Gladiator|Ancient fighter|Roman arena
 ## Adventure roles
+Ninja|Stealthy fighter|Throws stars
 Time traveller|Goes beyond today|Visits the past or future
 Mad scientist|Lab coat|Builds dangerous inventions
 Villain|Opposes the hero|Plots evil schemes
@@ -1768,15 +1792,15 @@ Tooth fairy|Visits at night|Leaves money under a pillow
 Easter bunny|Long ears|Delivers chocolate eggs
 Snowman|Winter figure|Carrot nose
 Scarecrow|Stands in a field|Chases birds away
-Ghost hunter|Paranormal investigator|Looks for spirits
+Ghost hunter|Visits spooky buildings|Looks for spirits with special equipment
 Jester|Royal entertainer|Pointed hat with bells
 Fortune teller|Predicts your future|Reads palms
 Hypnotist|Uses suggestion|Puts people in a trance
-Invisible man|Hard to spot|Nobody can see him
+Invisible man|A walking suit with nobody inside|You can hear his voice but can’t see him
 ## Habits and personalities
 Sleepwalker|Active at night|Gets out of bed while dreaming
-Snorer|Loud at night|Noisy breathing in bed
-Prankster|Loves tricks|Plays practical jokes
+Snorer|Keeps a partner awake|Makes a rumbling sound with each breath
+Prankster|Loves April Fools’ Day|Plays practical jokes
 Chatterbox|Very sociable|Never stops talking
 Daydreamer|Mind wanders|Imagines things while awake
 Drama queen|Big reactions|Treats everything like a crisis
@@ -1784,38 +1808,19 @@ Early bird|Up before everyone|Loves mornings
 Night owl|Stays up late|Most active after dark
 Sore loser|Hates defeat|Sulks when someone else wins
 Backseat driver|Not at the wheel|Gives unwanted directions
-## Jobs
-Wedding planner|Plans a celebration|Organises the ceremony and reception
+## Events and entertainment
+Wedding planner|Organises a couple’s big day|Books the venue and arranges the reception
 Fire eater|Dangerous performer|Puts a flame in their mouth
-Street cleaner|Works outdoors|Sweeps public roads
-Art teacher|Works at school|Gives painting lessons
 Tour manager|Travels with performers|Organises concert schedules
 Balloon artist|Party entertainer|Twists inflatable animals
-Translator|Works with languages|Converts text between languages
-Food taster|Uses their senses|Samples dishes for work
-Race marshal|Track safety|Waves flags at drivers
-Cartoonist|Draws characters|Creates comic strips
-Pearl diver|Searches underwater|Looks for gems inside oysters
-Ghostwriter|Works on books|Someone else gets the author credit
-Tour guide|Leads visitors|Explains local sights
-Hotel porter|Carries luggage|Takes bags up to your room
 Bell ringer|Makes a loud sound|Pulls a rope in a tower
-Piano tuner|Works on an instrument|Adjusts strings behind a keyboard
 Circus strongman|Stage act|Lifts huge weights
-Crossing guard|Helps children|Stops cars near school
 Church choir leader|Directs singers|Leads hymns during a service
-School bus driver|Transports children|Drives pupils to class
-Camp leader|Organises outdoor games|In charge of children in tents
-## People who work with animals
-Dog trainer|Teaches commands|Helps puppies obey
-Shepherd|Works outdoors|Guides a flock of sheep
-Bird watcher|Carries binoculars|Spots feathered species
-Stable hand|Works around horses|Mucks out stalls
-Animal rescuer|Helps creatures in danger|May work at a shelter
-Wildlife photographer|Uses a camera|Captures animals in the wild
-Horse trainer|Works with riders|Prepares animals for racing
-Dog groomer|Clippers and shampoo|Trims a puppy’s coat
-
+## Writing and art
+Art teacher|Works at school|Gives painting lessons
+Translator|Might work on books or subtitles|Rewrites text in another language
+Cartoonist|Draws characters|Creates comic strips
+Ghostwriter|Works on books|Someone else gets the author credit
 # Out & about
 ## Places in town
 School|Morning bell|Lessons and homework
@@ -1824,7 +1829,7 @@ Library|Quiet shelves|Borrow books
 Post office|Counter and queue|Send letters and parcels
 Police station|Report a crime|Officers work here
 Fire station|Emergency vehicles|Hoses and ladders
-Bank|Money|Deposit savings
+Bank|Has a vault|Deposit savings or withdraw cash
 Shopping centre|Under one roof|Many different shops
 Supermarket|Food aisles|Trolleys and checkouts
 Market|Busy stalls|Buy fresh produce
@@ -1833,7 +1838,6 @@ Barbershop|Striped pole|Shaves and beard trims
 Bookshop|Shelves of stories|Buy a novel
 Clothes shop|Fitting cubicles|Try on outfits
 Pharmacy|Health counter|Collect a prescription
-Waiting room|Before an appointment|Chairs and old magazines
 Vet clinic|Animal care|Take a sick pet here
 Car wash|Drive in|Soap and spinning brushes
 Petrol station|Roadside stop|Fill up your car
@@ -1841,19 +1845,19 @@ Hardware shop|DIY supplies|Buy tools and nails
 Construction site|Hard hats|Building in progress
 Prison|Locked cells|People serve sentences
 Courthouse|Legal disputes|Judges and trials
+## Inside buildings
+Waiting room|Before an appointment|Chairs and old magazines
+Lift|Push a button|Travels between floors
+Escalator|Moving steps|Found in malls
 ## Places to visit
 Cinema|Popcorn|Big screen films
 Theatre|Stage curtains|Live plays
 Museum|Exhibits|Fossils and ancient objects
 Art gallery|Quiet rooms|Paintings on display
 Concert hall|Rows of seats|Orchestra on stage
-Stadium|Large crowd|Stands around a pitch
-Gym|Workouts|Weights and treadmills
-Public pool|Changing rooms|Swim in marked lanes
 Skate park|Outdoor ramps|Boards and tricks
 Playground|Children outside|Slides and swings
 Bowling alley|Lanes indoors|Knock down pins
-Ice rink|Slippery surface|Glide on blades
 Mini golf course|Small obstacles|Putt through a windmill
 Arcade|Flashing machines|Play games for tokens
 Escape room|Timed team challenge|Solve puzzles to unlock a door
@@ -1862,32 +1866,43 @@ Climbing wall|Harness and ropes|Coloured handholds
 Dance floor|Music playing|Space to show your moves
 Comedy club|Live performances|Stand up and jokes
 Recording studio|Soundproof space|Microphones and mixing desk
+## Sports facilities
+Stadium|Large crowd|Stands around a pitch
+Gym|Workouts|Weights and treadmills
+Public pool|Changing rooms|Swim in marked lanes
+Ice rink|Slippery surface|Glide on blades
+Tennis court|Marked surface|Net and rackets
+Football pitch|Marked grass|Goal at each end
+Swimming lane|In a pool|Strip between floating ropes
 ## Shops and food
 Restaurant|Tables and menus|Waiters take orders
 Coffee shop|Cosy tables|Baristas make lattes
 Bakery|Smells delicious|Fresh bread sold here
 Butcher shop|Counter and knives|Sells cuts of meat
 Ice cream shop|Cold treats|Choose flavours by the scoop
-Pizza shop|Takeaway counter|Order slices with toppings
+Pizza shop|Takeaway in flat boxes|Choose toppings for a round base
 Drive-through|Stay in your car|Collect food at a window
 Food court|Inside a mall|Many stalls share tables
 Toy shop|Children’s favourite|Dolls and building sets
 Pet shop|Animal supplies|Kibble and cages
+Music shop|Try out a guitar|Buy instruments and sheet music here
+Sweet shop|You can buy treats by weight|Jars of candy behind the counter
 ## Buildings
 Hotel|Overnight guests|Reception and room keys
 Office|Workplace|Desks and meetings
 Factory|Machines inside|Mass production
 Warehouse|Huge shelves|Stores goods before delivery
 ## Places of worship
-Church|Place of worship|Often a cross and steeple
-Mosque|Place of worship|Muslim prayers
-Temple|Place of worship|Hindu or Buddhist shrines
+Church|Bells on a Sunday|Often a cross and steeple
+Mosque|Often has a tall minaret|Muslims gather here for prayer
+Temple|May have statues and incense|Hindu or Buddhist worship
 ## Travel and roads
 Train station|Platforms|Timetables for rail journeys
 Bus stop|By the road|Wait for public transport
 Airport|Departures|Planes take off here
 Harbour|By the sea|Ships dock here
 Lighthouse|Tall coastal building|Beam warns ships
+Airport runway|Long strip of tarmac|Planes accelerate here
 ## Roads and travel
 Bridge|Crosses a gap|Road above water
 Tunnel|Dark passage|Through a mountain
@@ -1902,7 +1917,7 @@ Cafeteria|Lunch queue|Trays of food
 Computer room|Desks with screens|Typing lessons
 Music room|Instruments inside|Band practice
 Changing room|Lockers|Swap into sports kit
-Principal's office|Head of the school|Called here for serious trouble
+Principal's office|The head of the school works here|You might be sent here for breaking rules
 Detention|School punishment|Stay behind after lessons
 Hallway|Connects rooms|Walk along it between lessons
 ## Around the home
@@ -1932,13 +1947,10 @@ Campsite|Pitch a tent|Sleep outdoors here
 Beach house|Holiday home|Next to the sand and sea
 Cabin|Small retreat|Often made of logs
 Mansion|Very large home|Many luxurious rooms
-Flat|One building with neighbours|Apartment
+Flat|Several homes share one building|Neighbours can live above and below you
 Houseboat|Floating home|Moored on a river
 Caravan|Holiday accommodation|Tow it behind a car
 Garden shed|Small outdoor building|Stores lawn tools
-## Getting around a building
-Lift|Push a button|Travels between floors
-Escalator|Moving steps|Found in malls
 ## Days out
 Beach|Sand and waves|Build castles by the sea
 Zoo|Animal enclosures|Visit lions and giraffes
@@ -1946,9 +1958,8 @@ Aquarium|Glass tanks|See fish swimming indoors
 Circus|Big tent|Clowns and acrobats
 Theme park|Thrill rides|Roller coasters and queues
 Water park|Wet rides|Giant slides into pools
-Safari park|Drive among animals|Wildlife from your car
+Safari park|See lions without a cage between you|Drive past wild animals in your car
 Botanical garden|Labelled plants|Collections of flowers and trees
-Tennis court|Marked surface|Net and rackets
 Funfair|Travelling rides|Win prizes at stalls
 ## Rides and attractions
 Ferris wheel|Slow ride|Seats on a giant circle
@@ -1991,7 +2002,7 @@ World Cup|Global tournament|Football nations compete
 ## Road vehicles
 Convertible|Sunny drive|Roof folds down
 Bus|Many passengers|Stops along a route
-Taxi|Pay a fare|Hail a cab
+Taxi|Pay a fare|Wave one down for a lift
 Van|Room for goods|Sliding side door
 Ambulance|Siren|Takes patients to hospital
 Fire engine|Emergency vehicle|Ladders and hoses
@@ -1999,13 +2010,13 @@ Police car|Flashing lights|Carries officers
 Limousine|Extra long|Luxury ride to a dance
 Sports car|Low and fast|Two seat performance vehicle
 Monster truck|Huge tyres|Crushes other vehicles
+Camper van|Road holiday|Bed inside a vehicle
 ## Working vehicles
 Rubbish truck|Weekly collection|Empties bins
 Tow truck|Roadside rescue|Pulls broken cars
 Food truck|Street meals|Kitchen on wheels
 Ice cream truck|Plays a tune|Sells frozen treats
 Moving van|Big load|Carries furniture to a new home
-Camper van|Road holiday|Bed inside a vehicle
 Tractor|Farm vehicle|Huge back wheels
 Bulldozer|Heavy machine|Pushes soil with a blade
 Excavator|Construction site|Digs with a big bucket arm
@@ -2021,7 +2032,8 @@ Quad bike|Four wheels|Handlebars off road
 ## Getting around
 Scooter|Standing deck|Push off with one foot
 Segway|Standing ride|Self balancing on two wheels
-Wheelchair|Mobility aid|Seated on two large wheels
+Wheelchair|Mobility aid|A seat you can move by turning the wheels
+Cable car|Hanging cabin|Ride up a mountain on a wire
 ## Air and space travel
 Aeroplane|Wings|Passengers and a runway
 Helicopter|Hovers|Spinning blades overhead
@@ -2031,7 +2043,6 @@ Spaceship|Beyond Earth|Carries astronauts
 Glider|Long wings|Soars without engine power
 Parachute|Opens overhead|Slows a fall
 Jet pack|Worn on your back|Personal flying device
-Cable car|Hanging cabin|Ride up a mountain
 Hang glider|Triangular wing|Pilot suspended underneath
 ## Transport and machines
 Train|Tracks|Engine pulls carriages
@@ -2051,7 +2062,7 @@ Yacht|Luxury vessel|Often has sails
 Speedboat|Fast wake|Powerful motor at the back
 Rowboat|Small craft|Pair of oars
 Canoe|Narrow craft|Single bladed paddle
-Jet ski|Fast water ride|Sit astride handlebars
+Jet ski|Fast water ride|Steer with handlebars like a motorbike
 Raft|Simple floating platform|Logs tied together
 Ferry|Regular crossings|Carries cars over water
 Pirate ship|Sails and cannons|Skull and crossbones
@@ -2066,11 +2077,10 @@ Hockey|Sticks and goals|Can be played on ice
 Baseball|Bat and glove|Home runs
 Volleyball|High net|Bump set and spike
 ## Racket sports
-Badminton|Rackets|Shuttlecock
-Table tennis|Small bats|Ping pong
+Badminton|Played across a high net|Hit a shuttlecock back and forth
+Table tennis|Small bats|Bounce the ball over a tiny net
 ## Sports and games
 Darts|Aim at a circle|Throw at a bullseye
-Pool table|Green cloth|Cues and corner pockets
 Bowling|Heavy ball|Ten pins
 Boxing|Gloves in a ring|Punches and rounds
 Wrestling|Grappling|Pin an opponent
@@ -2078,6 +2088,18 @@ Karate|Martial art|Coloured belts and kicks
 Fencing|Protective mask|Duel with blades
 Archery|Target sport|Bow and arrows
 Gymnastics|Balance and flips|Beam and uneven bars
+## Games and entertainment
+Pool table|Green cloth|Cues and corner pockets
+Chess|Strategy on squares|Checkmate
+Checkers|Diagonal moves|Jump over counters
+Card game|Shuffle and deal|Hearts and spades
+Board game|Played on a table|Move pieces along a track
+Video game|Played on a screen|Use a controller
+Pinball|Arcade machine|Flippers and a metal ball
+Bingo|Numbers called out|Complete a row
+Karaoke|Microphone|Sing along to words on a screen
+Table football|Twist rods|Small players score goals
+Air hockey|Smooth surface|Floating puck and two paddles
 ## Water sports
 Swimming|In lanes|Freestyle and butterfly
 Surfing|At the beach|Catch a wave on a board
@@ -2107,19 +2129,8 @@ Tag|Playground chase|Touch someone to make them it
 Hopscotch|Chalk squares|Jump on one foot
 Musical chairs|Circle of seats|Sit when the song stops
 Charades|Team guessing|Act without speaking
-Rock paper scissors|Hand signals|Best of three with a fist or flat hand
+Rock paper scissors|Settle an argument with your hands|A fist beats two fingers in a V
 Leapfrog|Bend over|Jump over a friend’s back
-## Games and entertainment
-Chess|Strategy on squares|Checkmate
-Checkers|Diagonal moves|Jump over counters
-Card game|Shuffle and deal|Hearts and spades
-Board game|Played on a table|Move pieces along a track
-Video game|Played on a screen|Use a controller
-Pinball|Arcade machine|Flippers and a metal ball
-Bingo|Numbers called out|Complete a row
-Karaoke|Microphone|Sing along to words on a screen
-Table football|Twist rods|Small players score goals
-Air hockey|Smooth surface|Floating puck and two paddles
 ## Special occasions
 Christmas|December|Tree and presents
 Halloween|Costumes|Trick or treat
@@ -2135,7 +2146,7 @@ Eiffel Tower|Paris|Iron landmark
 Great Wall of China|Long fortification|Winds over hills near Beijing
 Statue of Liberty|New York|Torch held high
 Pyramids|Egypt|Triangular tombs
-Big Ben|London|Chiming clock at Westminster
+Big Ben|London landmark|Famous bell that chimes at Westminster
 London Eye|By the Thames|Huge observation wheel
 Leaning Tower of Pisa|Italy|Tilted landmark
 Taj Mahal|India|White marble monument
@@ -2163,7 +2174,7 @@ Fountain|Public square|Decorative jets of water
 Statue|Stone or metal|Carved figure on a pedestal
 Clock tower|Tall landmark|Shows the time
 ## Hobbies
-Baking|Oven|Make cakes
+Baking|Preheat the oven|Turn batter into a cake
 Reading|Quiet hobby|Follow words on a page
 Drawing|Pencil and paper|Make a picture with lines
 Dancing|To the beat|Move your feet to music
@@ -2172,7 +2183,7 @@ Gardening|Outdoors|Plant and weed
 Knitting|Wool and needles|Make a scarf
 Photography|Creative hobby|Capture images with a camera
 Origami|Paper craft|Fold a crane
-Pottery|Clay|Shape bowls on a wheel
+Pottery|Get your hands covered in clay|Shape bowls on a spinning wheel
 ## Activities
 Stargazing|Outside at night|Look for constellations
 Playing guitar|Make music|Strum six strings
@@ -2185,13 +2196,8 @@ Walking the dog|Outdoor chore|Lead and a wagging tail
 Washing dishes|After dinner|Clean plates in the sink
 Getting a haircut|At a salon|Scissors shorten your style
 ## Public places
-Town square|Open meeting place|Central plaza
-Football pitch|Marked grass|Goal at each end
-Music shop|Retail store|Buy instruments here
-Sweet shop|Retail store|Jars of candy
+Town square|Outdoor meeting place|Open space at the centre of town
 Dance studio|Mirrors and barre|Practise choreography
-Internet café|Pay for computer access|Go online away from home
-Swimming lane|In a pool|Strip between floating ropes
+Internet café|Pay by the hour|Rent a computer to go online
 Train platform|By the tracks|Wait for your carriage
-Airport runway|Long strip of tarmac|Planes accelerate here
 Car showroom|Bright windows|New vehicles on display

@@ -259,7 +259,6 @@ body.playing {
   margin-bottom: 24px;
   transform: rotate(-3deg);
 }
-.guide,
 .help {
   text-align: left;
   margin: 18px 0;
@@ -298,86 +297,10 @@ a.join {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.guide {
-  margin-top: 24px;
-  container-type: inline-size;
-}
-.g0.guide {
-  --tag: var(--accent);
-}
-.enterCode + .guide {
-  margin-top: 10px;
-}
-.guideHeading,
-.guideNav,
-.guideDots,
 .fingerKey span {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-.guideHeading,
-.guideNav {
-  justify-content: space-between;
-}
-.guideHeading {
-  margin: 0 2px 10px;
-}
-.guideHeading h2 {
-  margin: 0;
-  font: 28px/1 Bang;
-  letter-spacing: 0.03em;
-}
-.guideHeading span {
-  font-size: 14px;
-  color: var(--muted);
-  font-weight: 700;
-}
-.slide,
-.guideNav {
-  background: var(--panel);
-  border: 1px solid var(--line);
-}
-.slide {
-  border-radius: 16px 16px 0 0;
-  overflow: hidden;
-  border-bottom: 0;
-}
-.slide h3 {
-  font: 27px/1.1 Bang;
-  letter-spacing: 0.03em;
-  margin: 16px 16px 6px;
-  color: var(--tag);
-}
-.guide .slide p {
-  font: 16px/1.4 DM;
-  margin: 0 16px 16px;
-  color: var(--fg);
-}
-.guideNav {
-  padding: 7px 11px;
-  border-radius: 0 0 16px 16px;
-}
-.guideBtn {
-  font-size: 15px;
-  padding: 0 6px;
-  gap: 4px;
-}
-.guideBtn.forward {
-  color: var(--tag);
-  padding: 0 12px;
-  border-radius: 10px;
-  background: var(--bg);
-}
-.guideDots i {
-  width: 7px;
-  height: 7px;
-  border-radius: 6px;
-  background: #706b81;
-}
-.guideDots i.on {
-  width: 17px;
-  background: var(--tag);
 }
 .picture {
   display: grid;
@@ -398,7 +321,6 @@ a.join {
   height: auto;
   max-width: 320px;
 }
-.screenCut,
 .receipt,
 .fingerKey {
   width: min(100%, 340px);
@@ -407,54 +329,10 @@ a.join {
   border-radius: 12px;
   box-shadow: 0 4px 0 #100b2499;
 }
-.screenCut .pulse {
-  margin: 0 0 4px;
-  font-size: 13px;
-}
-.screenCut .pulse strong {
-  font-size: 22px;
-}
-.rideGrid,
 .fingerKey {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 6px;
-}
-.A .screenCut .route {
-  display: flex;
-  padding: 6px;
-  gap: 4px;
-  font-size: 14px;
-  border-radius: 8px;
-}
-.A .screenCut .route strong {
-  position: static;
-  font-size: 20px;
-}
-.screenCut .route span span {
-  font-size: 12px;
-}
-.screenCut .symbol {
-  font-size: 14px;
-  width: 24px;
-  height: 24px;
-}
-.lockSample {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  color: var(--bg);
-  background: var(--tag);
-  font: 24px/1 Bang;
-  letter-spacing: 0.04em;
-  padding: 10px 14px;
-  border-radius: 8px;
-}
-.screenCut .lockSample {
-  margin-top: 7px;
-  font-size: 20px;
-  padding: 6px;
 }
 .receipt {
   border-spacing: 0;
@@ -534,32 +412,15 @@ a.join {
   background: var(--tag);
   border-radius: 12px 12px 0 12px;
 }
-@container (max-width: 345px) {
-  .screenCut .symbol {
-    display: none;
+@container (max-width: 350px) {
+  .receipt,
+  .receipt thead,
+  .fingerKey {
+    font-size: 13px;
   }
-  .receipt {
-    font-size: 14px;
-  }
-}
-@container (max-width: 310px) {
-  .guideDots {
-    gap: 4px;
-  }
-  .guideBtn,
-  .guideBtn.forward {
-    padding: 0 5px;
-  }
-  .screenCut,
   .receipt,
   .fingerKey {
     padding: 7px;
-  }
-  .receipt,
-  .receipt thead,
-  .fingerKey,
-  .A .screenCut .route {
-    font-size: 13px;
   }
 }
 .help summary {
@@ -600,12 +461,6 @@ a.join {
   .details .gameIntro .meta {
     justify-content: flex-start;
     font-size: 13px;
-  }
-  .guide {
-    font-size: 15px;
-  }
-  .guide h2 {
-    font-size: 25px;
   }
 }
 
@@ -897,17 +752,6 @@ a.join {
 .heistDemo svg {
   vertical-align: middle;
 }
-@container (max-width:370px) {
-  .g0 .guideDots {
-    gap: 3px;
-  }
-  .g0 .guideDots i {
-    width: 5px;
-  }
-  .g0 .guideDots i.on {
-    width: 9px;
-  }
-}
 .worked {
   margin: 0 12px 12px;
   padding: 12px;
@@ -996,40 +840,5 @@ a.join {
   }
   .face.aqua .word {
     min-height: 80px;
-  }
-}
-.guide .slide p + p {
-  margin-top: -5px;
-}
-.guide .slide p b {
-  color: var(--tag);
-}
-.guide .spokenHints {
-  margin: 0;
-  width: 100%;
-  max-width: 370px;
-}
-.guide .slide h3,
-.guide .slide > p {
-  text-align: left;
-}
-.guide .slide > p {
-  line-height: 1.48;
-}
-.guide .slide h3 {
-  text-wrap: balance;
-}
-.guide .spokenHints li {
-  padding-block: 3px;
-}
-@container (max-width:350px) {
-  .guideDots {
-    gap: 3px;
-  }
-  .guideDots i {
-    width: 5px;
-  }
-  .guideDots i.on {
-    width: 9px;
   }
 }

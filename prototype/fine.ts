@@ -8,45 +8,19 @@ function fineGuide(): GuideStep[] {
   return [
     {
       title: "Two sellers compete for your vote",
-      picture: `<div class="fpPair"><div>A · Sam<strong>Fly</strong>“Never sit in traffic again.”</div><div>B · Jo<strong>Read minds</strong>“Never lose at poker again.”</div></div>`,
+      picture: () => offerLesson("favourite"),
       caption:
         "Two friends each get a superpower to sell. Everyone else is a buyer. Sam pitches A out loud, then Jo pitches B. Each has one sentence to make you want their power. There’s a catch to each deal, but nobody knows it yet.",
       detail:
         "Ari is buying. Ari taps A or B, then <b>Lock favourite</b>. That’s a first impression. Only the final purchase earns the seller a sale. Everyone sells twice, and the most points wins.",
-      example: {
-        prompt: "Which power sounds better so far?",
-        options: [
-          [
-            "A · Fly",
-            "Sam has your interest. But where are you allowed to fly?",
-          ],
-          [
-            "B · Read minds",
-            "Jo has your interest. Would you still take it if everyone could hear you?",
-          ],
-        ],
-      },
     },
     {
       title: "Put a catch on the other power",
-      picture: `<div class="fpPaper"><b>Jo’s private screen</b><strong>Ruin Sam’s flight</strong>Only indoors　or　A very loud takeoff</div>`,
+      picture: () => offerLesson("catch"),
       caption:
         "While buyers choose favourites, each seller sees two secret side effects. Jo wants to sell mind reading, so she chooses a catch for Sam’s flight. Sam chooses a catch for Jo’s mind reading.",
       detail:
-        "Tap the side effect, then <b>Lock catch</b>. It goes on the OTHER power. Nobody sees your choices until everyone locks or 40 seconds run out.",
-      example: {
-        prompt: "Which catch would you put on Sam’s flight?",
-        options: [
-          [
-            "Only indoors",
-            "That ruins Sam’s commute. Could Sam still sell it to someone who works in a warehouse?",
-          ],
-          [
-            "Loud takeoff",
-            "Sam might say the noise only lasts a second. Ask where they plan to land.",
-          ],
-        ],
-      },
+        "Tap the side effect, then <b>Lock catch</b>. It goes on your rival’s power. Nobody sees your choices until everyone locks or 40 seconds run out.",
     },
     {
       title: "Read the bad news out loud",
@@ -57,17 +31,18 @@ function fineGuide(): GuideStep[] {
         "Both sellers get the same twist. This time the first use is free of the catch. Sam says, “Fly to Paris once. Then enjoy every airport ceiling.” Jo says, “One poker game. One big win. No barking.” Once both have spoken, anyone can tap <b>Start final vote</b>.",
     },
     {
-      title: "Buyers decide. Sellers predict.",
-      picture: scene(
-        "The second vote",
-        "Ari liked A but now wants B.",
-        "Sam predicts 1 sale. Jo predicts 1 too.",
-        "Everyone locks in secret.",
-      ),
+      title: "Would you still buy it?",
+      picture: () => offerLesson("purchase"),
       caption:
         "Buyers have 40 seconds to pick the power they actually want, including its catch. Tap A or B and then <b>Lock purchase</b>. You can stick with your favourite or switch.",
       detail:
-        "At the same time, each seller guesses how many people will buy their own power. Tap a number and then <b>Lock prediction</b>. Even a prediction of zero can earn a point if someone buys the other deal.",
+        "Ari switches to Jo’s mind reading. “I’m only playing online poker. I can mute the microphone.” That switch is worth an extra point to Jo.",
+    },
+    {
+      title: "Predict your sales",
+      picture: () => offerLesson("prediction"),
+      caption:
+        "At the same time, each seller guesses how many people will buy their own power. Tap a number and then <b>Lock prediction</b>. Sam and Jo both predict one sale. Even a prediction of zero can earn a point if someone buys the other deal.",
     },
     {
       title: "Why did Jo get three points?",
@@ -132,12 +107,25 @@ function fineNext(n: number, size: number): string {
       ? "Next duel"
       : "Rematch · New powers";
 }
-function dealButton(value: number, label: string): string {
+function powerDeal(
+  label: string,
+  power: string,
+  catchText?: string,
+  count = 0,
+): string {
+  return `<div class="fpDeal"><b>${label}</b><strong>${power}</strong>${catchText ? `<span>${catchText}</span><em>${count} initially interested</em>` : ""}</div>`;
+}
+function dealButton(
+  value: number,
+  label: string,
+  selected: number | null = contractChoice,
+  disabled = pending || !connected,
+): string {
   return button(
     "contract-" + value,
     label,
     "fpPick",
-    `aria-pressed="${contractChoice === value}" ${pending || !connected ? "disabled" : ""}`,
+    `aria-pressed="${selected === value}" ${disabled ? "disabled" : ""}`,
   );
 }
 function fineView(t: RoomTable, s: RoomSession, n: number): string {
@@ -185,7 +173,16 @@ function fineView(t: RoomTable, s: RoomSession, n: number): string {
   const contract = (i: number) => {
     const clause = first?.[roles.sellers[1 - i]];
     const count = roles.buyers.filter((b) => first?.[b] === i + 1).length;
-    return `<div class="fpDeal"><b>${labels[i]} · ${name(roles.sellers[i])}</b><strong>${powers[pair[i]]}</strong>${open ? `<span>${clause ? penalties[clause - 1] : "No catch · Rival timed out"}</span><em>${count} initially interested</em>` : ""}</div>`;
+    return powerDeal(
+      labels[i] + " · " + name(roles.sellers[i]),
+      powers[pair[i]],
+      open
+        ? clause
+          ? penalties[clause - 1]
+          : "No catch · Rival timed out"
+        : undefined,
+      count,
+    );
   };
   const offers = `<div class="fpPair">${contract(0)}${contract(1)}</div>`;
   const pitchLine = seller

@@ -1,0 +1,424 @@
+.g0 {
+  --tag: var(--accent);
+}
+.guideLaunch,
+.tourTitle,
+.tourBar,
+.guideNav,
+.demoTop,
+.tourSteps summary,
+.tourSteps summary span,
+.guideLaunch span:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.guideLaunch {
+  width: 100%;
+  min-height: 54px;
+  margin: 15px 0;
+  padding: 8px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.enterCode + .guideLaunch {
+  margin-top: 5px;
+}
+.guideLaunch span:first-child {
+  color: var(--tag);
+  font: 23px/1.05 Bang;
+  letter-spacing: 0.035em;
+  text-align: left;
+}
+.guideLaunch span:last-child {
+  font-size: 14px;
+  color: var(--fg);
+  text-align: right;
+}
+html:has(.guide[open]) {
+  overflow: hidden;
+}
+dialog.guide[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  margin: 0;
+  padding: 0 max(14px, env(safe-area-inset-right)) 0
+    max(14px, env(safe-area-inset-left));
+  border: none;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: var(--fg);
+  background:
+    radial-gradient(ellipse at top, #594b912e, transparent 60%),
+    radial-gradient(#ffffff09 1px, transparent 1px) 0 0/7px 7px,
+    var(--bg);
+  --content: 560px;
+  container-type: inline-size;
+}
+.tourBar,
+.guideNav,
+.slide {
+  width: min(100%, var(--content));
+  margin-inline: auto;
+  min-width: 0;
+}
+.tourBar {
+  flex-wrap: wrap;
+  padding-top: max(10px, env(safe-area-inset-top));
+}
+.tourTitle {
+  gap: 12px;
+}
+.tourTitle .art {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  transform: rotate(-4deg);
+  margin: 0;
+}
+.tourTitle b {
+  display: block;
+  font: 24px/1 Bang;
+  letter-spacing: 0.04em;
+}
+.tourTitle span:last-child {
+  font: 700 13px DM;
+  color: var(--muted);
+}
+.tourClose {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--panel);
+  font: 30px/1 DM;
+}
+.progress {
+  width: 100%;
+  display: flex;
+  gap: 5px;
+}
+.progress i {
+  flex: 1;
+  background: var(--line);
+  height: 5px;
+  border-radius: 4px;
+}
+.progress i.filled {
+  background: var(--tag);
+}
+.tourScroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  overscroll-behavior: contain;
+  min-height: 0;
+  scroll-padding-block: 12px;
+}
+.slide {
+  padding: 2px 2px 20px;
+}
+.tourSteps summary {
+  cursor: pointer;
+  min-height: 44px;
+  list-style: none;
+  font: 700 15px DM;
+  color: var(--muted);
+}
+.tourSteps summary::-webkit-details-marker {
+  display: none;
+}
+.tourSteps summary span {
+  color: var(--tag);
+}
+.tourSteps summary svg {
+  transform: rotate(90deg);
+  width: 16px;
+}
+.tourSteps[open] summary svg {
+  transform: rotate(-90deg);
+}
+.lessonMenu .lessonTab {
+  width: 100%;
+  text-align: left;
+  justify-content: start;
+  min-height: 44px;
+}
+.lessonTab[aria-pressed="true"] {
+  background: var(--tag);
+}
+.guide h2 {
+  font: clamp(29px, 8vw, 39px)/1.06 Bang;
+  letter-spacing: 0.03em;
+  margin: 0 0 14px;
+  text-wrap: balance;
+  outline: none;
+}
+.picture {
+  border-radius: 17px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.explain {
+  font: 16px/1.48 DM;
+  padding: 0 3px;
+}
+.explain p {
+  margin: 14px 0;
+  text-wrap: pretty;
+}
+.explain p:last-child {
+  margin-bottom: 0;
+}
+.demoVerdict {
+  background: var(--bg);
+  padding: 2px 12px;
+  border-radius: 12px;
+  width: min(100%, 410px);
+}
+.demoVerdict .dcRow:last-child {
+  border-bottom: 0;
+}
+.explain b {
+  color: var(--tag);
+}
+.guide .worked {
+  margin: 14px 0 0;
+  background: var(--panel);
+  font-size: 16px;
+  padding: 14px;
+}
+.guide .worked .tryPick {
+  min-height: 46px;
+}
+.guideNav {
+  border-top: 1px solid var(--line);
+  padding: 10px 0 max(12px, env(safe-area-inset-bottom));
+}
+.guideBtn {
+  min-height: 48px;
+  padding: 0 17px;
+  border-radius: 12px;
+  font: 700 17px DM;
+}
+.guideBtn:disabled {
+  opacity: 0.44;
+}
+.guideBtn.forward {
+  background: var(--tag);
+  color: var(--bg);
+  font: 25px Bang;
+  letter-spacing: 0.04em;
+  min-width: 50%;
+  box-shadow: inset 0 -4px #0002;
+}
+.demo {
+  display: block;
+  justify-items: normal;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 0;
+  overflow: hidden;
+}
+.demoTop {
+  font-size: 14px;
+  color: var(--tag);
+  padding: 0 14px;
+}
+.resetDemo {
+  color: var(--muted);
+  font: 700 14px DM;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-width: 44px;
+}
+.demoCue {
+  margin: 0 14px 12px;
+  line-height: 1.35;
+  outline: none;
+}
+.demoScreen {
+  background: var(--bg);
+  padding: 12px 11px 16px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+.guideBtn[data-do="guide-more"] svg {
+  transform: rotate(90deg);
+}
+.demoScreen .primary + .dcOption {
+  margin-top: 14px;
+}
+.demoScreen .primary {
+  min-height: 48px;
+  font-size: 23px;
+  margin-top: 9px;
+}
+.demoScreen .pulse,
+.demoScreen .darePick {
+  margin: 0 0 10px;
+}
+.demoScreen .pulse strong {
+  font-size: 22px;
+}
+.demoScreen .face {
+  padding: 0;
+  min-height: 0;
+  gap: 9px;
+}
+.demoScreen .face.aqua:has(.spokenHints) {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+}
+.demoScreen .face .word {
+  min-height: 80px;
+}
+.demoScreen .face .word h1 {
+  font-size: clamp(27px, 8.7vw, 44px);
+  max-width: 100%;
+  text-align: center;
+}
+.demoScreen .face .tile {
+  min-height: 46px;
+  font-size: 22px;
+}
+.demoScreen .status {
+  font-size: 15px;
+  text-align: left;
+}
+.demoScreen .status strong {
+  font-size: 21px;
+}
+.demoScreen .instructions {
+  font-size: 15px;
+}
+.demoScreen .face.aqua > div:last-child {
+  display: block;
+}
+.demoScreen .face .choices + .choices {
+  margin-top: 7px;
+}
+.demoScreen .dcStory,
+.demoScreen .link {
+  margin: 0 0 5px;
+}
+.demoScreen .fpPair {
+  margin-bottom: 10px;
+}
+.demoScreen .signals select {
+  font-size: 16px;
+  min-height: 44px;
+}
+.demoScreen .fingerKey {
+  margin: auto;
+}
+.demoScreen .dcRow {
+  padding: 0;
+  border: none;
+}
+.A .demoScreen .heist .route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 9px;
+}
+.demoScreen .heist .route b {
+  padding: 0;
+}
+.A .demoScreen .heist .symbol {
+  display: none;
+}
+.A .demoScreen .heist .route strong {
+  position: static;
+  font-size: 23px;
+}
+@media (max-width: 380px) {
+  .guideLaunch {
+    padding: 9px;
+  }
+  .guideLaunch span:first-child {
+    font-size: 21px;
+  }
+  .guideLaunch span:last-child {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .demoScreen .heist .route b {
+    font-size: 14px;
+  }
+  .demoScreen .status {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .demoScreen .status strong {
+    font-size: 18px;
+  }
+  .demoScreen .face .tile {
+    padding: 6px;
+  }
+}
+@media (min-width: 850px) {
+  dialog.guide[open] {
+    --content: 900px;
+  }
+  .slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  .tourSteps,
+  .slide h2 {
+    grid-column: 1/-1;
+  }
+  .picture:not(.demo) {
+    min-height: 240px;
+  }
+  .picture {
+    grid-column: 1;
+    grid-row: 3/5;
+  }
+  .explain,
+  .guide .worked {
+    grid-column: 2;
+  }
+  .explain {
+    font-size: 18px;
+  }
+  .explain p:first-child {
+    margin-top: 0;
+  }
+  .guideBtn.forward {
+    min-width: 200px;
+  }
+}
+@media (max-height: 510px) {
+  .tourBar {
+    padding-top: env(safe-area-inset-top);
+    gap: 0;
+  }
+  .tourTitle .art,
+  .tourTitle span:last-child {
+    display: none;
+  }
+  .guideNav {
+    padding: 4px 0 max(4px, env(safe-area-inset-bottom));
+  }
+  .guideBtn {
+    min-height: 44px;
+  }
+  .guide h2 {
+    font-size: 27px;
+  }
+}

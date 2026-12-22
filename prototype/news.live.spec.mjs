@@ -96,7 +96,9 @@ async function join(i) {
   find("#room-form button").click();
   await until(() => btn("lobbyReady"), "admission");
   if (!i) assert.ok(find(".invite svg"));
+  await click("guide-open");
   await click("guide-next");
+  await click("guide-close");
   await click("lobbyReady");
 }
 async function playFine() {

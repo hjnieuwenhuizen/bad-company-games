@@ -344,6 +344,6 @@
   margin-top: 5px;
 }
 
-.guide + [data-do="lobbyReady"] {
+.guideLaunch + [data-do="lobbyReady"] {
   margin-top: 0;
 }

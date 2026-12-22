@@ -1,9 +1,9 @@
-// Static examples use the live route artwork and scoring rules. They cannot submit a move.
+// Interactive pictures receive only example state. No player or room data.
 type GuideStep = {
   title: string;
   caption: string;
   detail?: string;
-  picture: string;
+  picture: string | (() => GuideScreen);
   example?: Example;
 };
 
@@ -15,7 +15,7 @@ function decision(example?: Example): string {
   return `<div class="worked"><b>${example.prompt}</b><div>${example.options.map(([label], i) => button("example-" + i, label, "tryPick", `aria-pressed="${i === lessonPick}"`)).join("")}</div>${selected ? `<p role="status">${selected[1]}</p>` : ""}</div>`;
 }
 function pickExample(index: number): void {
-  const box = app.querySelector(".worked");
+  const box = tour?.querySelector(".worked");
   if (!box) return;
   const step = guideSteps(stage === "room" ? roomGame(table) : featured)[
     guidePage
@@ -23,7 +23,7 @@ function pickExample(index: number): void {
   if (!step.example?.options[index]) return;
   lessonPick = index;
   box.outerHTML = decision(step.example);
-  const current = app.querySelector<HTMLElement>(".worked")!;
+  const current = tour!.querySelector<HTMLElement>(".worked")!;
   current
     .querySelector<HTMLButtonElement>('[aria-pressed="true"]')
     ?.focus({ preventScroll: true });
@@ -78,13 +78,6 @@ function firstReveal(): string {
   <thead><tr><th>Player</th><th>You stick</th><th>You switch</th></tr></thead>
   <tbody>${["Ari", "Bo", "Sam (you)", "Dev"].map((name, i) => `<tr><th scope="row">${name}</th>${cell(kept, i)}${cell(broken, i)}</tr>`).join("")}</tbody></table>`;
 }
-function rideSnapshot(): string {
-  const plan = escapePlan(0, 1, 4);
-  return `<div class="screenCut"><div class="pulse"><b>Round 1 / 5</b><strong>32s</strong><span>2/4 locked</span></div>
-  <div class="rideGrid">${plan.offers.map((_, i) => `<div class="route${i === 2 ? " chosen" : ""}">${rideFace(plan, i, false)}</div>`).join("")}</div>
-  <span class="lockSample">${icon("lock")} Lock Van</span></div>`;
-}
-
 function heistLessons(): GuideStep[] {
   const names = ["Ari", "Bo", "Sam", "Dev"];
   const task = { job: 0, target: 1 };
@@ -131,32 +124,10 @@ function heistLessons(): GuideStep[] {
     },
     {
       title: "Round 2 · Double Cross",
-      picture: panel(icon(3) + " Three in the van", [
-        "Ari betrays · Ari +" + betrayal.points[0] + " · Bo 0 · Sam 0",
-        "Sam betrays too · Both 0 · Bo +" + collision.points[1],
-        "Van → Double Cross → Lock",
-      ]),
+      picture: () => rideLesson(plan(2), [first]),
       caption:
         "From round 2, you can betray the people sharing your ride. Tap Van or Sidecar, then <b>Double Cross</b> before locking. It costs your one use even if the ride fails.",
-      detail:
-        "Imagine the same three people fill the van again. If only Ari betrays, Ari takes the usual 4 plus 3 extra. You and Bo get zero. If you betray too, both traitors get zero and Bo still earns 4.",
-      example: {
-        prompt: "Ari already plans to betray you. What happens if you…",
-        options: [
-          [
-            "Betray too",
-            "Both traitors get 0. Bo gets " +
-              collision.points[1] +
-              ". You have spent your Double Cross.",
-          ],
-          [
-            "Save it",
-            "Ari takes " +
-              betrayal.points[0] +
-              ". You score 0 but can still betray the diamond holder later.",
-          ],
-        ],
-      },
+      detail: `The van fills again. Ari betrays you and takes 4 plus 3 extra. You and Bo get zero. If you betray too, both traitors get zero and Bo still scores. <b>Ari alone → Ari +${betrayal.points[0]}. Both betray → Both 0 · Bo +${collision.points[1]}.</b>`,
     },
     {
       title: "Round 3 · Who’s lying?",
@@ -172,31 +143,13 @@ function heistLessons(): GuideStep[] {
     },
     {
       title: "Round 4 · Steal the diamond",
-      picture: panel("◆ " + names[theft.before] + " holds the diamond", [
-        icon(2) + " Bo + Sam · Exactly 2",
-        "Sam arms Double Cross · Bo stays loyal",
-        "Bo 0 → ◆ " + names[theft.holder] + " +" + theft.points[2],
-      ]),
+      picture: () => rideLesson(plan(4), [first, betrayal, police]),
       caption:
         "Bo has the diamond. Whoever holds it at the end earns 5 extra points. To steal it, join Bo in a van or sidecar, fill every seat exactly and be the only person to use Double Cross.",
       detail:
-        "Suppose you saved your Double Cross in round 2. Tell Bo, “Let’s take the sidecar. Easy three points.” Check the rule first. It either shows who can still betray or gives everyone a free use just this round, even if they’ve already used theirs.",
-      example: {
-        prompt:
-          "Bo has the diamond and locks Sidecar. Nobody else joins. You tap…",
-        options: [
-          [
-            "Sidecar",
-            "Two seats filled. You both earn 3 and Bo keeps the diamond.",
-          ],
-          [
-            "Sidecar + Double Cross",
-            "You lock it. Bo stays loyal so you get " +
-              theft.points[2] +
-              " and steal the diamond. If Bo also betrays, both get 0 and Bo keeps it.",
-          ],
-        ],
-      },
+        "In our example you saved your Double Cross in round 2. Bo takes the sidecar with you and stays loyal. You betray Bo, take 3 plus 3 extra and steal the diamond. <b>Bo 0 → ◆ Sam +" +
+        theft.points[2] +
+        ".</b> If Bo betrays too, you both get zero and Bo keeps it. Check the rule first. It either shows who can still betray or gives everyone a free use just this round, even if they’ve already used theirs.",
     },
     {
       title: "Round 5 · Keep it or lose it",
@@ -250,11 +203,7 @@ function getawayGuide(): GuideStep[] {
     portableGame
       ? {
           title: "Count down and show fingers",
-          picture: `<div class="fingerKey">${offers(1)
-            .map(
-              (r, i) => `<span>${icon(i + 1)}<b>${i + 1}</b> ${r.name}</span>`,
-            )
-            .join("")}</div>`,
+          picture: handLesson,
           caption:
             "Choose the number of players on the phone and agree who is Player 1. Take about 45 seconds to talk. Then count to three and all show your choices at the same time.",
           detail:
@@ -262,7 +211,7 @@ function getawayGuide(): GuideStep[] {
         }
       : {
           title: "Lock your ride in secret",
-          picture: rideSnapshot(),
+          picture: () => rideLesson(escapePlan(0, 1, 4), []),
           caption:
             "Everyone uses their own phone. Look at the seats and points on each ride. The bike needs one rider, the sidecar needs two and the van needs three. Any number can walk for 1 point.",
           detail:
@@ -324,48 +273,29 @@ function binGuide(): GuideStep[] {
     },
     {
       title: "Answer out loud, then tap",
-      picture: scene(
-        "Jo says “" + sample.topic + "”",
-        "Sam · “Am I a nut?”  →  No",
-        "Sam · “Do I grow on a tree?”  →  No",
-        "Sam · “Do I have a shell?”  →  Yes",
-      ),
+      picture: () => cardLesson("bin", 3),
       caption:
-        "Sam can ask up to eight questions. Jo says the answer and taps <b>Yes</b> or <b>No</b> each time. There’s no timer. If Jo taps the wrong button, <b>Undo</b> removes the last answer.",
+        "Jo says “Nuts and seeds”. Sam asks “Am I a nut?” No. “Do I grow on a tree?” No. “Do I have a shell?” Yes. Sam can ask up to eight questions. Jo says the answer and taps <b>Yes</b> or <b>No</b> each time. There’s no timer. If Jo taps the wrong button, <b>Undo</b> removes the last answer.",
       detail:
         "Sam tries “Pumpkin seeds?” Jo taps <b>No</b>. A wrong guess uses a question too. That was the fourth, so Sam has four left. If Sam names the card correctly, tap <b>Got it! +2</b> straight away.",
     },
     {
-      title: "Ask for a hint or play for two",
-      picture: hintList(sample),
+      title: "Do you want a hint?",
+      picture: () => cardLesson("bin", 4),
       caption:
-        "After four questions, Sam can ask for help. Jo taps <b>Show hints</b> and reads the first hint aloud. If Sam is still stuck, Jo can read the second one too. Neither hint uses a question.",
+        "After four questions, Sam can ask for help. Jo taps <b>Show hints</b> and reads “" +
+        sample.hints[0] +
+        "” aloud. If Sam is still stuck, Jo can read the second one too. Neither hint uses a question.",
       detail:
-        "Showing hints drops the reward from 2 points to 1 for this turn. That choice can’t be taken back. Sam hears “From a tall yellow flower” and guesses “Sunflower seeds!”",
-      example: {
-        prompt: "Which button should Jo tap now?",
-        options: [
-          [
-            "Got it! +1",
-            "Correct. Sam earns 1 instead of 2 because Jo opened the hints. The turn ends.",
-          ],
-          [
-            "Yes",
-            "Yes records a question. Tap Got it! to score a correct guess and finish the turn.",
-          ],
-        ],
-      },
+        "Showing hints drops the reward from 2 points to 1 for this turn. That choice can’t be taken back. Sam hears “" +
+        sample.hints[1] +
+        "” and guesses “Sunflower seeds!”",
     },
     {
       title: "You get one last guess",
-      picture: scene(
-        "What if Sam needs all eight?",
-        "8 questions used · Final guess",
-        "Sam · “Sunflower seeds?”",
-        "Right without hints +2 · With hints +1",
-      ),
+      picture: () => cardLesson("bin", 8),
       caption:
-        "After the eighth answer, Sam gets one last guess. Jo can still open the hints before Sam guesses. Tap <b>Got it!</b> if Sam gets it right or <b>Missed it</b> for zero.",
+        "Suppose Sam carried on without hints. After the eighth answer, Sam gets one last guess. Jo can still open the hints before Sam guesses. Tap <b>Got it!</b> if Sam gets it right or <b>Missed it</b> for zero.",
       detail:
         "If Sam wants to stop earlier, tap <b>Give up</b> for zero. Made a scoring mistake? Tap the card on the results screen to correct it before passing the phone.",
     },
@@ -410,39 +340,19 @@ function loudGuide(): GuideStep[] {
     },
     {
       title: "Keep guessing until the buzzer",
-      picture: scene(
-        "One turn for the Rats",
-        "Jo · “Bread goes in. Breakfast jumps out.”",
-        "Sam · “Toaster!”  →  Got it! +1",
-        "Next card · Umbrella",
-      ),
+      picture: () => cardLesson("loud"),
       caption:
-        "Jo taps <b>Got it!</b> for each correct answer. There’s no limit on guesses per card. If you’re stuck or someone breaks the rule, tap <b>Pass</b>. That card scores zero.",
+        "Jo taps <b>Got it!</b> for each correct answer. The next card appears immediately. For Umbrella, Jo says “It opens when it rains.” There’s no limit on guesses per card. If you’re stuck or someone breaks the rule, tap <b>Pass</b>. That card scores zero.",
       detail:
         "The turn ends after five cards or 45 seconds, whichever comes first. An unfinished card earns zero. Pass the phone to the Pigeons. They play the same rule with fresh cards.",
     },
     {
       title: "Would you risk the dare?",
-      picture: scene(
-        "Same five cards, different scores",
-        "4 right normally → 4 points",
-        "4 right with the dare → " + turnPoints(4, true) + " points",
-        "3 right with the dare → " + turnPoints(3, true) + " points",
-      ),
+      picture: dareLesson,
       caption:
         "Before the clock starts, each team can tap <b>Take the dare</b> once per match. Get four or five right and add 2 points. Get fewer and lose 1 point from this turn. The score can’t drop below zero.",
       detail:
         "Jo counted four right, but the other team heard “toast”. Tap that card on the results screen to correct the recap. The game recalculates the dare too.",
-      example: {
-        prompt: "What would three correct cards earn?",
-        options: [
-          ["No dare", "Three correct cards earn 3 points."],
-          [
-            "Dare",
-            "The team missed the target. This turn earns 2 points. That one broken rule cost the Rats four points.",
-          ],
-        ],
-      },
     },
     {
       title: "The clue rule changes each round",
@@ -489,43 +399,155 @@ function guideSteps(game: number): GuideStep[] {
       throw Error("Missing tutorial");
   }
 }
-function tutorial(game: number, steps: GuideStep[] = guideSteps(game)): string {
+
+let tour: HTMLDialogElement | undefined;
+let exampleScreen: GuideScreen | undefined;
+let sizeObserver: ResizeObserver | undefined;
+
+// A short viewport must never let the forward button skip the explanation.
+function trackLessonHeight(dialog: HTMLDialogElement): void {
+  const viewport = dialog.querySelector<HTMLElement>(".tourScroll")!;
+  const slide = dialog.querySelector<HTMLElement>(".slide")!;
+  const forward = dialog.querySelector<HTMLButtonElement>(".forward")!;
+  const nextLabel = forward.innerHTML;
+  const bottomPadding = parseFloat(getComputedStyle(slide).paddingBottom) || 0;
+  function update(): void {
+    const more =
+      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight >
+      bottomPadding + 1;
+    const action = more ? "guide-more" : "guide-next";
+    if (forward.dataset.do === action) return;
+    forward.dataset.do = action;
+    forward.innerHTML = more ? "Read on " + icon("right") : nextLabel;
+  }
+  sizeObserver?.disconnect();
+  if (typeof ResizeObserver !== "undefined") {
+    sizeObserver = new ResizeObserver(update);
+    sizeObserver.observe(slide);
+    sizeObserver.observe(viewport);
+  }
+  viewport.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+function tutorial(game: number): string {
+  return button(
+    "guide-open",
+    `<span>How to play</span><span>Walk through a round ${icon("right")}</span>`,
+    `guideLaunch g${game}`,
+    'aria-haspopup="dialog"',
+  );
+}
+function closeGuide(restore = true): void {
+  if (!tour) return;
+  sizeObserver?.disconnect();
+  sizeObserver = undefined;
+  tour.close?.();
+  tour.remove();
+  tour = undefined;
+  exampleScreen = undefined;
+  guidePage = 0;
+  lessonPick = -1;
+  if (restore)
+    app
+      .querySelector<HTMLButtonElement>(".guideLaunch")
+      ?.focus({ preventScroll: true });
+}
+
+function demoMarkup(screen: GuideScreen): string {
+  // Keep example controls out of the document's live game and form handlers.
+  return `<div class="demoTop"><b>${screen.role} · Example</b>${button("reset", "Reset", "resetDemo")}</div>
+   <div class="demoCue" role="status" tabindex="-1">${screen.cue}</div>
+   <div class="demoScreen">${screen.draw()}</div>`
+    .replaceAll("data-do=", "data-demo=")
+    .replaceAll("data-hand=", "data-seat=")
+    .replaceAll('id="clock"', "");
+}
+
+function tryControl(event: Event): void {
+  const el = (event.target as Element).closest<HTMLElement>(
+    "[data-demo],[data-seat]",
+  );
+  if (!el || !exampleScreen || !tour) return;
+  event.stopPropagation();
+  const action = el.dataset.demo;
+  if (event.type === "click" && !action) return;
+  if (action === "reset") return changeGuide(String(guidePage));
+  exampleScreen.tap(
+    action ?? "seat-" + el.dataset.seat + "-" + (el as HTMLSelectElement).value,
+  );
+  const panel = tour.querySelector<HTMLElement>(".demo")!;
+  panel.innerHTML = demoMarkup(exampleScreen);
+  const focus =
+    panel.querySelector<HTMLElement>(
+      action
+        ? `[data-demo="${action}"]:enabled`
+        : `[data-seat="${el.dataset.seat}"]`,
+    ) ?? panel.querySelector<HTMLElement>(".demoCue")!;
+  focus.focus({ preventScroll: true });
+  panel.scrollIntoView?.({ block: "nearest" });
+}
+
+function changeGuide(direction: string): void {
+  if (direction === "close") return closeGuide();
+  if (direction === "more") {
+    const viewport = tour?.querySelector<HTMLElement>(".tourScroll");
+    if (viewport) viewport.scrollTop += Math.max(1, viewport.clientHeight - 36);
+    return;
+  }
+  if (direction === "open") {
+    if (tour || !app.querySelector(".guideLaunch")) return;
+    tour = document.createElement("dialog");
+    tour.setAttribute("aria-labelledby", "tourTitle");
+    tour.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeGuide();
+    });
+    tour.addEventListener("click", tryControl);
+    tour.addEventListener("change", tryControl);
+    document.body.append(tour);
+  }
+  if (!tour) return;
+  const game = stage === "room" ? roomGame(table) : featured;
+  const steps = guideSteps(game);
+  lessonPick = -1;
+  if (direction === "open") guidePage = 0;
+  else if (direction === "next") guidePage++;
+  else if (direction === "prev") guidePage = Math.max(0, guidePage - 1);
+  else if (/^\d+$/.test(direction)) guidePage = Number(direction);
+  if (!steps[guidePage]) return closeGuide();
   const step = steps[guidePage];
+  exampleScreen =
+    typeof step.picture === "function" ? step.picture() : undefined;
+  const visual = exampleScreen
+    ? `<div class="picture demo">${demoMarkup(exampleScreen)}</div>`
+    : `<div class="picture">${step.picture}</div>`;
   const last = guidePage === steps.length - 1;
-  return `<section class="guide g${game}" aria-label="How to play">
-  <div class="guideHeading"><h2>How to play</h2><span>Step ${guidePage + 1} of ${steps.length}</span></div>
-  ${game === 0 && steps.length === 8 ? `<div class="lessonMenu">${["Deal", "Lock", "Seats", "Agenda + bike", "Double Cross", "Police", "Steal the diamond", "Finale"].map((name, i) => button("guide-" + i, name, "lessonTab", `aria-pressed="${guidePage === i}"`)).join("")}</div>` : ""}
-  <div class="slide" aria-live="polite" aria-atomic="true">
-    <div class="picture">${step.picture}</div>
-    <h3>${step.title}</h3><p>${step.caption}</p>${step.detail ? `<p>${step.detail}</p>` : ""}${decision(step.example)}
+  tour.className = `guide g${game}`;
+  tour.innerHTML = `<div class="tourBar">
+    <div class="tourTitle">${coverArt(game)}<div><b id="tourTitle">${games[game].name}</b><span>How to play</span></div></div>
+    ${button("guide-close", "×", "tourClose", 'aria-label="Close tutorial"')}
+    <div class="progress" aria-hidden="true">${steps.map((_, i) => `<i class="${i <= guidePage ? "filled" : ""}"></i>`).join("")}</div>
+  </div>
+  <div class="tourScroll">
+   <div class="slide">
+    <details class="tourSteps"><summary>Step ${guidePage + 1} of ${steps.length} <span>All steps ${icon("right")}</span></summary>
+     <div class="lessonMenu">${steps.map((s, i) => button("guide-" + i, `${i + 1}. ${s.title}`, "lessonTab", `aria-pressed="${guidePage === i}"`)).join("")}</div>
+    </details>
+    <h2 tabindex="-1">${step.title}</h2>
+    ${visual}
+    <div class="explain"><p>${step.caption}</p>${step.detail ? `<p>${step.detail}</p>` : ""}</div>
+    ${decision(step.example)}
+   </div>
   </div>
   <div class="guideNav">${button("guide-prev", icon("left") + " Back", "guideBtn", guidePage === 0 ? "disabled" : "")}
-  <div class="guideDots" aria-hidden="true">${steps.map((_, i) => `<i class="${i === guidePage ? "on" : ""}"></i>`).join("")}</div>
-  ${button("guide-next", last ? "Read again" : "Next " + icon("right"), "guideBtn forward")}</div></section>`;
-}
-function changeGuide(direction: string): void {
-  const guide = app.querySelector<HTMLElement>(".guide");
-  if (!guide) return;
-  const game = stage === "room" ? roomGame(table) : featured;
-  lessonPick = -1;
-  const steps = guideSteps(game);
-  guidePage = /^\d$/.test(direction)
-    ? Number(direction)
-    : direction === "next"
-      ? (guidePage + 1) % steps.length
-      : Math.max(0, guidePage - 1);
-  guide.outerHTML = tutorial(game, steps);
-  const moved = app.querySelector<HTMLElement>(".guide")!;
-  moved
-    .querySelector<HTMLButtonElement>(
-      `[data-do="guide-${/^\d$/.test(direction) ? direction : guidePage === 0 ? "next" : direction}"]`,
-    )
-    ?.focus({ preventScroll: true });
-  if (
-    moved.getBoundingClientRect().bottom > window.innerHeight ||
-    moved.getBoundingClientRect().top < 0
-  )
-    moved.scrollIntoView?.({ block: "start" });
+  ${button("guide-next", last ? "Finish" : "Next " + icon("right"), "guideBtn forward")}</div>`;
+  if (!tour.open) {
+    if (tour.showModal) tour.showModal();
+    else tour.setAttribute("open", "");
+  }
+  trackLessonHeight(tour);
+  tour.querySelector<HTMLElement>("h2")!.focus({ preventScroll: true });
 }
 function rulesHelp(): string {
   const full = stage === "room" && (table?.edition ?? 0) >= 4;

@@ -286,12 +286,13 @@ function liveLobby(s: RoomSession, t: RoomTable): string {
       : "";
   const help = needsReady ? "All players must be ready. " : "";
   return `<h1>${host ? (game === 2 ? "Open for business" : news ? "Call the press" : "Assemble the crew") : "You’re in!"}</h1>
-  ${host ? invite : tutorial(game)}
+  ${host ? invite : ""}
+  ${tutorial(game)}
   ${toggle}
   <div class="roll"><b>${needsReady ? total + " / " + t.size + " ready · " + min + "–8 players" : t.size + " / 8 seats"}</b>${roll}</div>
   ${launch}
   <p class="hint">${help}${host ? "Start once the whole crew is here. Missing someone? They can rejoin on the same phone or you can create a new room." : "The host starts the game. After 90 seconds anyone can start it."}</p>
-  ${host ? tutorial(game) : `<details class="help"><summary>Invite more friends</summary>${invite}</details>`}`;
+  ${host ? "" : `<details class="help"><summary>Invite more friends</summary>${invite}</details>`}`;
 }
 function liveRound(s: RoomSession, t: RoomTable, n: number): string {
   const r = roundNumber(n),
