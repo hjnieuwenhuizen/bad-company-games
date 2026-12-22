@@ -6,7 +6,7 @@ Run `npm ci` and then `node prototype/preview.mjs` with Node 24, then open [the 
 
 ## Tonight’s three games
 
-Each title opens with a short pitch. Choose **Try a practice turn** for a sample decision and immediate feedback. Practice never scores or consumes a card. Returning groups can go straight to play. Surprise me chooses only from playable games matching the filters.
+Each playable title opens with **How to play** and a practice turn. Tap a choice for immediate feedback. Getaway also teaches the game in the lobby, including when you enter by QR. Practice never scores or consumes a card. Returning groups can go straight to play. Surprise me chooses only from playable games matching the filters.
 
 ### Loud & Wrong · 4–10 players · two teams
 
@@ -16,24 +16,24 @@ Split into the Rats and the Pigeons. Your guesser holds the phone against their 
 2. Switch guessers. Act it out. Sound effects are legal. Words cost you the card.
 3. Switch again. Give one clue word, wait for a guess, then offer another clue. The answer itself is always off limits.
 
-After both teams play all three rounds, highest total wins. Share ties.
+After both teams play all three rounds, highest total wins. Share ties. Rematches alternate the original three rules with one-star reviews, silent disasters and questions only. Both teams see the same rule and example each round.
 
 ### Am I a Bin? · 2–10 players · one group
 
-Pick the player count. Hold the screen facing out and have a friend reveal the card. Ask up to eight yes/no questions out loud. A friend taps the answer. Undo a mistaken tap. A wrong guess uses a question. After eight questions, make one final guess. Score one for a correct answer, otherwise zero. Pass clockwise until everyone has tried once. Aim for a perfect group score.
+Pick the player count. Hold the screen facing out and have a friend reveal the card. Ask up to eight yes/no questions out loud. A friend taps the answer. Undo a mistaken tap. A wrong guess uses a question. After question four a friend can mime one free clue. After eight questions, make one final guess. Score one for a correct answer, otherwise zero. Pass clockwise until everyone has tried once. Aim for a perfect group score.
 
 Both forehead games share 160 cards mixed from animals, objects, characters and food. Every block of four includes one from each category. Passed cards stay out. After 160 draws the pack reshuffles. Switching games and rematching preserve the deck. Reloading starts a new session.
 
 ### Getaway · 4–8 players · multiplayer or hand signals
 
-On the [live site](https://bad-company-games.web.app/), choose Host a room. Each guest joins on a separate phone by scanning the QR code or entering the code. See [room behaviour](../multiplayer/README.md).
+On the [live site](https://bad-company-games.web.app/), choose Host a room. Each guest joins on a separate phone by scanning the QR code or entering the code. Each player locks privately within 60 seconds. Anyone can check **How to play** without leaving the round. The timer continues. See [room behaviour](../multiplayer/README.md).
 
 #### Offline simulation only
 
 1. Filter to 5 players, Bluffing, ≤10 minutes. Open Getaway. Host as Cleo or try guest join as Ari with **HEIST5**. The QR encodes only those characters. The scan button simulates guest entry. The public lobby labels the four scripted seats.
 2. Start. Read the payouts aloud and make deals. The 45-second cue is skippable for review. Make a private choice as Cleo. Lock the bike. Switch to Ari before revealing and lock the van. An untouched seat follows its script.
 3. Reveal together. Ari and Bo are short one, Cleo and Eli are one over. Dev gets 1. Retry with Cleo in the van and Ari still there. The van earns 4 each, Eli earns 5 and Dev gets 1. Changing perspective never shows the previous seat’s lock.
-4. Continue through the five twists, including the empty-bike bonus, then rematch. Or choose **Play with hand signals** on the Getaway page to score an actual table of 4–8 using the published rules. Follow the same clockwise order throughout. Rematches shuffle the three middle twists. The opener and the ferry stay in place.
+4. Continue through the five twists, including the empty-bike bonus, then rematch. Or choose **Play with hand signals** on the Getaway page to score an actual table of 4–8 using the published rules. Follow the same clockwise order throughout. The simulation shuffles the three middle twists. Live and hand-signal rematches rotate in [new twists](../games/getaway.md#app-rematches). The opener and the ferry stay in place.
 
 The offline demo has fixed seats. The hand-signals path supports real groups. Returning to the shelf discards game scores. The other six titles open pitches. The earlier [architecture proposal](ARCHITECTURE.md) records alternatives.
 
@@ -45,7 +45,7 @@ The offline demo has fixed seats. The hand-signals path supports real groups. Re
 | **Damage Control** | The spokesperson explains a horse in the lift. Another player asks why the other six were invoiced as staff. | A confident speaker can monopolize the table. Give everyone a headline or receipt, limit the apology to two sentences and let the next person inherit the final sentence. Count how many different people talk. |
 | **Cut the Wrong Wire** | One person describes a panel and the others negotiate contradictory instructions. | The expert can take over, repeated puzzles become memorized and the panel pulls eyes down. Try one 60-second puzzle with each clue owner allowed one correction. See if the panel holder looks up. |
 
-**Release candidate — Getaway, conditional on a rematch test.** It has the lowest content burden and no acting requirement or single busy operator. If deals are mechanical, try Damage Control before spending time on a network layer. Cut the Wrong Wire is the strongest small-group follow-up once there is a reliable way to test puzzle solvability.
+**Release candidate — Getaway, conditional on a rematch test.** It has the lowest content burden and no acting requirement or single busy operator. If deals are mechanical, test Damage Control alongside a revised version of Getaway. Cut the Wrong Wire is the strongest small-group follow-up once there is a reliable way to test puzzle solvability.
 
 The other ideas have narrower jobs. **The Fine Print** repeats the performance problem. Have a sceptical buyer choose a power *before* the seller hears the catch, then allow one renegotiation. **Mouth Trap** fits a long dinner but creates disputes over exact wording. Use a witness and retire a phrase after its first contested claim. **Last Biscuit** risks quiet arithmetic and slow turns. Everyone should point to a tin at once before a single swap is allowed. **Pocket Poltergeist** has the highest setup cost. Keep the seated, single-device experiment in the technical note separate from launch.
 

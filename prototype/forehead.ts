@@ -203,18 +203,48 @@ function dealWord(): string {
 }
 
 const teamNames = ["The Rats", "The Pigeons"];
-const clueRounds = [
-  ["Talk your way out.", "Describe it. Don’t say any part of the answer."],
-  ["Make a scene.", "Act it out. Sound effects allowed. No words."],
-  [
-    "One word at a time.",
-    "Say one word. Wait for a guess before the next clue.",
-  ],
+type ClueRound = { title: string; rule: string; example: string };
+const clueRounds: ClueRound[] = [
+  {
+    title: "Talk your way out",
+    rule: "Describe it. Don’t say any part of the answer.",
+    example: "For a kettle, try “It screams when the water boils.”",
+  },
+  {
+    title: "Make a scene",
+    rule: "Act it out. Sound effects allowed. No words.",
+    example: "For a kettle, stick out a spout and whistle.",
+  },
+  {
+    title: "One word at a time",
+    rule: "Say one clue word, then wait for a guess. No part of the answer.",
+    example: "For a kettle, try “boil”. Wait for a guess, then try “tea”.",
+  },
+  {
+    title: "One-star review",
+    rule: "Complain about it. Don’t say any part of the answer.",
+    example: "For a kettle, try “Wakes up the whole house for one cup of tea.”",
+  },
+  {
+    title: "Silent disaster",
+    rule: "Mime something going wrong with it. No sounds.",
+    example: "For a kettle, pour imaginary tea all over your trousers.",
+  },
+  {
+    title: "Questions only",
+    rule: "Give clues as questions. No part of the answer.",
+    example: "For a kettle, try “What whistles when it boils?”",
+  },
 ];
+// Each team plays the same three rules. Alternate each pair of related modes on replay.
+function clueFor(game: ForeheadMatch): ClueRound {
+  return clueRounds[game.clueOffset + Math.floor(game.turn / 2)];
+}
 type ForeheadMode = "loud" | "bin";
 type CardResult = { word: string; correct: boolean };
 type ForeheadMatch = {
   mode: ForeheadMode;
+  clueOffset: number;
   turns: number;
   turn: number;
   word: string;
@@ -223,9 +253,14 @@ type ForeheadMatch = {
   scores: number[];
   endAt: number;
 };
-function newMatch(mode: ForeheadMode, count: number): ForeheadMatch {
+function newMatch(
+  mode: ForeheadMode,
+  count: number,
+  remix = false,
+): ForeheadMatch {
   return {
     mode,
+    clueOffset: remix ? 3 : 0,
     turns: mode === "loud" ? 6 : count,
     turn: 0,
     word: "",

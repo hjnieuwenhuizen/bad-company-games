@@ -1,6 +1,10 @@
-# Getaway rooms · v0.2.0
+# Getaway rooms
 
 Firebase Hosting serves the game. The online module loads only for Getaway room requests on the two production origins. The standalone file and local preview remain offline simulations. For real play, use [the hosted game](https://bad-company-games.web.app/). The other two games use one shared phone.
+
+## Version compatibility
+
+Refresh all phones before hosting or joining a new game after an update. The first five turns retain their original payouts. From v0.3.0 onward, rematch twists are calculated from the immutable room creation timestamp and turn number. A tab still running v0.2.0 will show the old rematch rules. Practice answers never go to Firebase.
 
 ## Privacy and trust
 

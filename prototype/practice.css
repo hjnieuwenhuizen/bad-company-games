@@ -263,3 +263,122 @@ body.playing {
 .word h1.long {
   --fit: 12vw;
 }
+
+.gameIntro .art {
+  margin-bottom: 24px;
+  transform: rotate(-3deg);
+}
+.guide,
+.help {
+  text-align: left;
+  margin: 18px 0;
+}
+.guide h2 {
+  font: 30px/1 Bang;
+  letter-spacing: 0.035em;
+  color: var(--tag, var(--accent));
+}
+.steps {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.steps li {
+  position: relative;
+  padding-left: 36px;
+  line-height: 1.35;
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--tag, var(--accent));
+  color: var(--bg);
+  font: 19px/1 Bang;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transform: rotate(-7deg);
+}
+.sample {
+  padding: 15px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px dashed var(--tag, var(--accent));
+}
+.sample small,
+.sample strong {
+  display: block;
+  color: var(--tag, var(--accent));
+  margin-bottom: 7px;
+}
+.sample strong {
+  font: 27px/1.1 Bang;
+  color: var(--fg);
+}
+.sample .tile {
+  background: var(--bg);
+  min-height: 52px;
+  padding: 8px;
+  font-size: 16px;
+}
+.guide + .primary,
+.guide .undo {
+  margin: 0;
+}
+.guide .undo {
+  display: block;
+}
+.help summary {
+  padding: 12px 0;
+  color: var(--pop);
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+}
+.play .dare {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .feature:has(.playable) {
+    margin-top: 20px;
+    max-width: 500px;
+  }
+  .gameIntro {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+    text-align: left;
+  }
+  .details .gameIntro .art {
+    margin: 0;
+    width: min(22vw, 106px);
+  }
+  .gameIntro small {
+    font-size: 10px;
+  }
+  .gameIntro h1 {
+    font-size: clamp(30px, 9vw, 42px);
+    margin: 4px 0;
+  }
+  .details .gameIntro .meta {
+    justify-content: flex-start;
+    font-size: 13px;
+  }
+  .guide {
+    font-size: 15px;
+  }
+  .guide h2 {
+    font-size: 25px;
+  }
+}

@@ -11,6 +11,12 @@ and the phones deal the secrets. The arguments happen in person.
 
 [**Play Riot Club**](https://bad-company-games.web.app/) · [Riot Club instructions](prototype/NOTES.md) · [Play Getaway without the app](games/getaway.md)
 
+## Learn by playing
+
+Every playable game opens with three steps and an interactive practice turn. Getaway guests can practise in the lobby while the crew joins. Practice never spends a card, starts the clock or locks a choice.
+
+Use the [group playtest](games/playtest.md) for every new game. Watch what people choose to replay.
+
 ## Play together
 
 | Game | Players | Phones | How to play |
@@ -71,6 +77,7 @@ Before release, package the playtest and verify the allowlisted static files. Pu
 
 ```sh
 npm run package:playtest
+node --test prototype/tutorial.spec.mjs
 npm run check:release
 firebase deploy --only database --project bad-company-games
 firebase deploy --only hosting --project bad-company-games

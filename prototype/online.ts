@@ -41,6 +41,7 @@ function remember(value: string): void {
   }
 }
 function showForm(host: boolean, code = ""): void {
+  example = "";
   isCreator = host;
   invitation = code;
   roomError = "";
@@ -188,11 +189,19 @@ function locks(t: RoomTable): number {
 function seconds(ms: number): number {
   return Math.max(0, Math.ceil(ms / 1000));
 }
+function onlineTwist(t: RoomTable, turn: number): number {
+  const index = Math.floor((turn - 1) / 5);
+  return heistOrder(index, t.created)[roundNumber(turn) - 1];
+}
+
 function liveLobby(s: RoomSession, t: RoomTable): string {
   const host = t.seats[1] === s.uid,
     canStart = host || s.now() >= t.created + 90000;
-  return `<h1>Assemble the crew</h1><p>Scan with your phone camera or enter the code under <b>Join room</b>.</p>
+  const invite = `<p>Scan with your phone camera or enter the code under <b>Join room</b>.</p>
  <div class="invite">${inviteQr}<strong>${s.code.slice(0, 4)} ${s.code.slice(4)}</strong>${button("copy", "Copy invite link", "link")}</div>
+ `;
+  return `<h1>${host ? "Assemble the crew" : "You’re in!"}</h1>
+ ${host ? invite : tutorial(0)}
  <div class="roll"><b>${t.size} / 8 seats</b>${orderSeats(t)
    .map(
      (id, i) =>
@@ -200,13 +209,16 @@ function liveLobby(s: RoomSession, t: RoomTable): string {
    )
    .join("")}</div>
  ${button("launch", t.size < 4 ? "Need " + (4 - t.size) + " more" : canStart ? "Start Getaway" : "Waiting for the host", "primary", t.size < 4 || !canStart || pending || !connected ? "disabled" : "")}
- <p class="hint">${host ? "Start when everyone is in. The crew is fixed for all five rounds." : "If the host leaves, anyone can start after 90 seconds."}</p>`;
+ <p class="hint">${host ? "Start when everyone is in. The crew is fixed for all five rounds." : "Anyone can start after 90 seconds."}</p>
+ ${host ? tutorial(0) : `<details class="help"><summary>Invite more friends</summary>${invite}</details>`}`;
 }
 function liveRound(s: RoomSession, t: RoomTable, n: number): string {
   const r = roundNumber(n),
+    twist = onlineTwist(t, n),
+    speaker = t.players[t.seats[1 + ((n - 1 + t.created) % t.size)]],
     locked = t.locks?.[s.uid] === n,
     remaining = seconds(t.starts![n] + 60000 - s.now());
-  const options = offers(r)
+  const options = offers(twist)
     .map((ride, i) =>
       button(
         "ride-" + (i + 1),
@@ -220,12 +232,13 @@ function liveRound(s: RoomSession, t: RoomTable, n: number): string {
  ${
    locked || pending || !remaining
      ? `<div class="sealed">${art(7)}<h1>${pending ? "Confirming…" : locked ? "Lips sealed." : "Time’s up!"}</h1><p>${pending ? "Waiting for server confirmation." : locked ? "Phone down. You can’t change your ride." : "Unsubmitted choices score zero."}</p></div>`
-     : `<h1>${twists[r - 1][0]}</h1><p>${twists[r - 1][1]}</p>
+     : `<h1>${twists[twist - 1][0]}</h1><p>${twists[twist - 1][1]}</p>
+ <p class="dare">${icebreaker(twist, speaker)}</p>
  <p class="private">${icon("lock")} ${t.players[s.uid]} · Private choice</p>
  <div class="routes">${options}</div>
- <p class="hint">Make deals out loud. Fill each ride exactly. Lock one ride before time runs out. Most points after five rounds wins.</p>
- ${button("commit", icon("lock") + " Lock " + (onlineChoice ? offers(r)[onlineChoice - 1].name : "choice"), "primary", !onlineChoice || !connected ? "disabled" : "")}`
- }`;
+ <p class="hint">Negotiate out loud. Lock in secret. Wrong headcount scores zero.</p>
+ ${button("commit", icon("lock") + " Lock " + (onlineChoice ? offers(twist)[onlineChoice - 1].name : "choice"), "primary", !onlineChoice || !connected ? "disabled" : "")}`
+ }${rulesHelp()}`;
 }
 function liveResult(s: RoomSession, t: RoomTable, n: number): string {
   const ids = orderSeats(t),
@@ -238,7 +251,7 @@ function liveResult(s: RoomSession, t: RoomTable, n: number): string {
     if (!record)
       return `<h1>Opening the envelopes…</h1><p>Waiting for the server’s reveal.</p>`;
     delta = score(
-      roundNumber(i),
+      onlineTwist(t, i),
       ids.map((id) => record[id] ?? null),
     );
     delta.forEach((d, k) => (total[k] += d));
@@ -256,16 +269,24 @@ function liveResult(s: RoomSession, t: RoomTable, n: number): string {
     .sort((a, b) => total[b.i] - total[a.i])
     .map(({ id, i }) => {
       const choice = current[id];
-      const route = choice ? offers(r)[choice - 1] : null;
+      const route = choice ? offers(onlineTwist(t, n))[choice - 1] : null;
       const riders = ids.filter((p) => current[p] === choice).length;
       return `<div class="outcome">${choice ? icon(choice) : "–"}<div><b>${i + 1}. ${t.players[id]}${id === s.uid ? " (you)" : ""}</b><br>${route ? route.name + (route.seats ? " · " + riders + "/" + route.seats : "") : "Timed out"}</div><strong>+${delta[i]}</strong><b>${total[i]} pts</b></div>`;
     })
     .join("");
   const wait = seconds(end + 5200 - s.now());
+  const missed = ids.filter((id, i) => current[id] && !delta[i]);
+  const story = missed.length
+    ? missed.map((id) => t.players[id]).join(", ") +
+      " · Caught. Who changed the plan?"
+    : ids.every((id) => current[id])
+      ? "Everyone got away. Who accidentally told the truth?"
+      : "A moment of silence for the crew who missed the deadline.";
   return `<div class="revealTitle">${art(8)}<div><small>Round ${r} / 5</small><h1>${title}</h1></div></div>
+ <p class="dare">${story}</p>
  <div class="results">${rows}</div>
- <p class="hint">${r === 5 ? "Rematch keeps this crew. Create a new room to change players." : "Wrong headcount pays zero. Any player can start the next round."}</p>
- ${n < 50 ? button("advance", wait ? "Results · " + wait + "s" : r === 5 ? "Rematch" : "Start round " + (r + 1), "primary", wait || !connected || pending ? "disabled" : "") : "<p>Room limit reached. Create a new room.</p>"}`;
+ <p class="hint">${r === 5 ? "Rematch with this crew for new twists. Start a new room to change players." : "Wrong headcount pays zero. Any player can start the next round."}</p>
+ ${n < 50 ? button("advance", wait ? "Results · " + wait + "s" : r === 5 ? "Rematch · New twists" : "Start round " + (r + 1), "primary", wait || !connected || pending ? "disabled" : "") : "<p>Room limit reached. Create a new room.</p>"}`;
 }
 function onlineRoom(): string {
   if (!room || !table) return room ? "<h1>Finding the crew…</h1>" : roomForm();

@@ -23,6 +23,8 @@ const script = stripTypeScriptTypes(
     "\n" +
     read("online.ts") +
     "\n" +
+    read("tutorial.ts") +
+    "\n" +
     read("preview.ts"),
 );
 

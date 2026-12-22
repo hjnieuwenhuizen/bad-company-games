@@ -1,0 +1,16 @@
+# Would they play again?
+
+Use this check for every game, starting with a single playable round. Try the smallest and largest advertised groups. Include someone who has never seen the rules. Keep anonymous observations locally.
+
+1. **Hand over the phone.** Give no introduction. Can they make a meaningful choice in under a minute? Check the host and anyone who arrived by invitation separately. Record the first point of confusion.
+2. **Watch the table.** Count how many different people make a deal, give a clue, ask a question or change someone’s mind. Note anyone left waiting through a round, including players who are losing.
+3. **Look for repetition.** Track repeated answers, deals that always work, turns decided before they start and rules that need explaining twice. Change one thing at a time.
+4. **Leave the next choice open.** At the end, let them replay, switch games or stop. Record what they actually start. Ask “Which moment would you tell someone about?” and “What would you cut?”
+
+| Game | Try to break it | Watch for |
+| --- | --- | --- |
+| Getaway | Ask one crew to agree on fixed seats for a whole match. | Does anyone have a reason to lie? Can players explain their zeroes and the last ferry? |
+| Loud & Wrong | Rotate guessers and play both sets of clue rules. | Are both teams contributing? Does a clue rule lead to long silences or instant passes? |
+| Am I a Bin? | Let a new player start and reach question four. | Does the mime help them ask a better question, or give away the answer? |
+
+Record group size, seconds to first action, people participating, repeated questions, next choice and one memorable moment. If people need coaching, revise the example. If they understand the game but stop engaging, change the decision or shorten the wait before adding more content. A voluntary rematch is encouraging evidence. Try another group before drawing conclusions.

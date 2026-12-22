@@ -11,7 +11,6 @@ type Stage =
   | "reveal"
   | "scores"
   | "hands"
-  | "practice"
   | "ready"
   | "card"
   | "recap";
@@ -28,9 +27,9 @@ let deadline = 0,
   hands: Route[] = [],
   handCount = 5;
 let picks: Route[] = [];
-let order = [1, 2, 3, 4, 5];
+let handMatch = 0;
+let order = heistOrder(0, 0);
 const twistId = (): number => order[round - 1];
-let practiceAnswer = "";
 let match = newMatch("loud", 4);
 let guessers = 4;
 const filters = ["", "", ""];
@@ -208,24 +207,29 @@ function shelf(): string {
 }
 function details(): string {
   const g = games[featured];
-  const live = playable.includes(featured);
-  if (featured === 0 && onlineAvailable)
-    return `<section class="details">${coverArt(0)}<div><small>Multiplayer · One phone per player</small><h1>Getaway</h1>${meta(0)}<p>${g.pitch}</p>
-  ${button("onlineHost", "Host a room " + icon("right"))}${button("onlineJoin", "Join with a code", "link")}
-  ${button("practice", "Try a practice turn", "link")}${button("hands", "One shared phone · Hand signals", "link")}</div></section>`;
-  const quick =
-    featured === 0
-      ? button("hands", "Play with hand signals", "link") +
-        button("host", "Simulate a room", "link")
-      : button("ready", "Skip practice · Play now", "link");
-  return `<section class="details">${coverArt(featured)}<div><small>${g.mood} · ${live ? "1 shared phone" : "Concept only"}</small><h1>${g.name}</h1>${meta(featured)}<p>${g.pitch}</p>${live ? button("practice", "Try a practice turn " + icon("right")) + quick : button("shelf", "Back to the shelf")}</div></section>`;
+  if (!playable.includes(featured))
+    return `<section class="details">${coverArt(featured)}<div><small>${g.mood} · Concept only</small><h1>${g.name}</h1>${meta(featured)}<p>${g.pitch}</p>${button("shelf", "Back to the shelf")}</div></section>`;
+  const online = featured === 0 && onlineAvailable;
+  const play =
+    featured !== 0
+      ? button("ready", "Set up game " + icon("right"))
+      : online
+        ? button("onlineHost", "Host a room " + icon("right")) +
+          button("onlineJoin", "Join with a code", "link") +
+          button("hands", "One shared phone · Hand signals", "link")
+        : button("hands", "Play with hand signals") +
+          button("host", "Simulate a room", "link");
+  return `<section class="details playable">
+    <div class="gameIntro">${coverArt(featured)}<div><small>${online ? "Multiplayer · 1 phone each" : "1 shared phone"}</small><h1>${g.name}</h1>${meta(featured)}</div></div>
+    <div>${tutorial(featured)}${play}</div>
+  </section>`;
 }
 const code = "HEIST5";
 function join(): string {
   return `<small>Getaway · Guest</small><h1>Join a room</h1><p>Try the sample code <b>${code}</b> or simulate a scan.</p><form id="code"><input id="pin" aria-label="Room code" placeholder="Room code" maxlength="6" autocomplete="off" autocapitalize="characters"><p role="alert" id="error"></p><button class="primary">Join as Ari ${icon("right")}</button></form>${button("scan", "Simulate QR scan", "link")}`;
 }
 function lobby(): string {
-  return `<small>Getaway · Room ${code}</small><h1>The usual suspects</h1><div class="lobby"><div class="ticket"><img src="assets/room.svg" alt="Sample QR code containing HEIST5"><strong>${code}</strong>${button("join", "Try guest join", "link")}</div><div class="crew">${crew.map((name, i) => `<div><span class="avatar a${i}">${name[0]}</span>${name}<small>${i === player ? "You" : "Sim"}${i === 2 ? " · Host" : ""}</small></div>`).join("")}</div></div><p>QR contains the code only. Four simulated players, one local preview.</p>${button("talk", guest ? "Simulate host starting" : "Start the heist " + icon("right"))}`;
+  return `<small>Getaway · Room ${code}</small><h1>The usual suspects</h1><div class="lobby"><div class="ticket"><img src="assets/room.svg" alt="Sample QR code containing HEIST5"><strong>${code}</strong>${button("join", "Try guest join", "link")}</div><div class="crew">${crew.map((name, i) => `<div><span class="avatar a${i}">${name[0]}</span>${name}<small>${i === player ? "You" : "Sim"}${i === 2 ? " · Host" : ""}</small></div>`).join("")}</div></div><p>QR contains the code only. Four simulated players, one local preview.</p>${tutorial(0)}${button("talk", guest ? "Simulate host starting" : "Start the heist " + icon("right"))}`;
 }
 const roundTag = (): string =>
   `<small>Getaway &nbsp; / &nbsp; Round ${round} of 5</small>`;
@@ -275,7 +279,7 @@ function result(): string {
     ? "Cleo ditched the van. Eli brought one helmet. Dev brought sensible shoes."
     : !hands.length && round === 1 && picks[2] === 3 && picks[0] === 3
       ? "Cleo kept the promise. The van scores 4 each. Eli gets the bike."
-      : picks.filter((p) => p === 1).length > 1
+      : picks.filter((p) => p === 1).length > offers(twistId())[0].seats!
         ? "One bike. Several owners. A brief but passionate custody battle."
         : points.every(Boolean)
           ? "Everyone made it. This is highly suspicious."
@@ -283,7 +287,7 @@ function result(): string {
             ? "The walkers have requested a moment of smug silence."
             : "Those who got caught can split the cab fare.";
   return `<div class="revealTitle">${art(8)}<div>${roundTag()}<h1>${title}</h1></div></div><p>${story}</p><div class="results">${offers(
-    round,
+    twistId(),
   )
     .map((r, i) => {
       const names = picks.flatMap((p, j) =>
@@ -310,7 +314,7 @@ function scores(): string {
   return `${roundTag()}<h1>${round === 5 ? (leaders.length > 1 ? "Shared glory!" : leaders[0].name + " wins!") : "The loot"}</h1><div class="ranking">${ranking.map((r) => `<div><b>${r.name}</b><span>+${r.n}</span><strong>${r.total} pts</strong></div>`).join("")}</div>${round < 5 ? button("next", "Round " + (round + 1) + " " + icon("right")) : ""}${button("rematch", "Rematch · Shuffle twists", round === 5 ? "primary" : "link")}`;
 }
 function onePhone(): string {
-  return `${roundTag()}<h1>${twists[twistId() - 1][0]}</h1>${round === 1 ? `<label>Players <select id="count">${[4, 5, 6, 7, 8].map((n) => `<option ${handCount === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<p>${twists[twistId() - 1][1]} Make deals for 45 seconds. On three, all show 1–4 fingers together.</p>${routes(false)}<p>Each number picks a route, even when seats change. Enter fingers clockwise from the same seat.</p><div class="signals">${Array.from({ length: handCount }, (_, i) => `<label>P${i + 1} <select data-hand="${i}"><option value="">–</option>${[1, 2, 3, 4].map((n) => `<option ${hands[i] === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>`).join("")}</div>${button("count", "Score signals", "primary", hands.filter(Boolean).length === handCount ? "" : "disabled")}`;
+  return `${roundTag()}<h1>${twists[twistId() - 1][0]}</h1>${round === 1 ? `<label>Players <select id="count">${[4, 5, 6, 7, 8].map((n) => `<option ${handCount === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<p>${twists[twistId() - 1][1]} Make deals for 45 seconds. On three, all show 1–4 fingers together.</p><p class="dare">${icebreaker(twistId(), "P" + (((handMatch * 5 + round - 1) % handCount) + 1))}</p>${routes(false)}<p>Each number picks a route, even when seats change. Enter fingers clockwise from the same seat.</p><div class="signals">${Array.from({ length: handCount }, (_, i) => `<label>P${i + 1} <select data-hand="${i}"><option value="">–</option>${[1, 2, 3, 4].map((n) => `<option ${hands[i] === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>`).join("")}</div>${button("count", "Score signals", "primary", hands.filter(Boolean).length === handCount ? "" : "disabled")}${rulesHelp()}`;
 }
 function timeLabel(): string {
   const s = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
@@ -321,9 +325,9 @@ setInterval(() => {
   if (timer) timer.textContent = timeLabel();
 }, 500);
 function render(focus = true): void {
+  const keepHelp = !focus && app.querySelector(".help[open]");
   document.body.classList.toggle("playing", stage === "card");
   const pages: Record<Stage, () => string> = {
-    practice,
     ready,
     card,
     recap,
@@ -342,6 +346,7 @@ function render(focus = true): void {
   app.innerHTML =
     (stage === "card" ? "" : header()) +
     `<main tabindex="-1" class="${stage === "shelf" ? "catalog" : stage === "details" ? "feature" : "play"}">${pages[stage]()}</main>`;
+  if (keepHelp) app.querySelector(".help")?.setAttribute("open", "");
   if (focus) {
     app.querySelector("main")!.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -359,7 +364,7 @@ function clearRound(): void {
   hands = [];
 }
 function start(asGuest = false): void {
-  order = [1, 2, 3, 4, 5];
+  order = heistOrder(0, 0);
   guest = asGuest;
   player = guest ? 0 : 2;
   round = 1;
@@ -402,58 +407,9 @@ document.addEventListener("change", (e) => {
       hands.filter(Boolean).length !== handCount;
   }
 });
-function practice(): string {
-  const title = `<small>${games[featured].name} · Practice · No points</small>`;
-  const next =
-    featured === 0
-      ? onlineAvailable
-        ? button("onlineHost", "Host a room") +
-          button("onlineJoin", "Join room", "link") +
-          button("hands", "One shared phone · Hand signals", "link")
-        : button("hands", "Play with hand signals") +
-          button("host", "Simulate a room", "link")
-      : button("ready", "Play for real " + icon("right"));
-  const options = (a: string, b: string) =>
-    `<div class="choices">${button("demo-a", a, "tile")}${button("demo-b", b, "tile")}</div>`;
-  if (featured === 0) {
-    const van = practiceAnswer === "a";
-    return (
-      title +
-      `<h1>Two in the van.</h1><p>Ari and Bo saved you the third seat. Eli swears he’s taking the one-seat bike. Pick a ride.</p>
-   ${
-     practiceAnswer
-       ? `<div class="lesson"><strong>${van ? "Perfect fit! +4 each" : "Two on a bike. Ouch."}</strong>${van ? "You filled the van. Eli rides alone for 5." : "Eli meant it. The bike has one rider too many and the van has one too few. All four of you get zero."}</div>
-    <p>Fill a ride exactly to score. Walking always pays. Most points after five rounds wins.</p>${next}${button("practice", "Try the other ride", "link")}`
-       : options(icon(3) + " Van · 4 pts", icon(1) + " Bike · 5 pts")
-   }`
-    );
-  }
-  const loud = featured === 7;
-  if (!loud && !practiceAnswer)
-    return (
-      title +
-      `<h1>What’s on my head?</h1><p>You’re the guesser. The others can only answer yes or no. Which question works?</p>${options("Am I alive?", "What colour am I?")}`
-    );
-  if (!loud && practiceAnswer === "b")
-    return (
-      title +
-      `<h1>Make it yes or no.</h1><p>“What colour?” needs more than a yes or no. Try asking if you’re alive.</p>${button("demo-a", "Am I alive?")}`
-    );
-  const picked = practiceAnswer === "right" || practiceAnswer === "wrong";
-  const first = loud ? "A lawn mower" : "A sock",
-    second = loud ? "A blender" : "A dragon";
-  return (
-    title +
-    `<h1>${loud ? "Guess from the clue." : "Am I alive?"}</h1>
- <div class="lesson"><small>${loud ? "Your teammate says" : "Your friends answer"}</small>
- <strong>${loud ? "“It gives the garden a haircut.”" : "“No.”"}</strong>${loud ? "They can’t say any part of the answer." : "Next you ask, “Do I go on a foot?” They say yes."}</div>
- ${picked ? `<p><b>${practiceAnswer === "right" ? "Got it!" : "Close call."} ${loud ? "It’s a lawn mower." : "You’re a sock."}</b> ${loud ? "A teammate taps Got it for a point or Pass to move on." : "You have eight questions, then one final guess. Your friends tap the answers."}</p>${next}` : `<div class="choices">${button("demo-right", first, "tile")}${button("demo-wrong", second, "tile")}</div>`}`
-  );
-}
-
 function ready(): string {
   const loud = match.mode === "loud";
-  const [title, rule] = clueRounds[Math.floor(match.turn / 2)] ?? [];
+  const clue = loud ? clueFor(match) : null;
   const setup =
     match.turn === 0 && !loud
       ? `<label class="people">Players <select id="guessers">${Array.from({ length: 9 }, (_, i) => `<option ${guessers === i + 2 ? "selected" : ""}>${i + 2}</option>`).join("")}</select></label>`
@@ -461,8 +417,8 @@ function ready(): string {
   return `<small>${games[featured].name} · ${loud ? "Round " + (1 + Math.floor(match.turn / 2)) + " of 3" : "One turn each"}</small>
  <h1>${loud ? teamNames[match.turn % 2] : "Player " + (match.turn + 1)}, you’re up!</h1>
  ${setup}
- <div class="lesson"><strong>${loud ? title : "Eight yes/no questions"}</strong>
- ${loud ? rule + " Five cards in 45 seconds. One point per correct guess." : "Ask up to eight questions, then make one final guess. Each correct guess earns the group a point."}</div>
+ <div class="lesson"><strong>${clue ? clue.title : "Eight yes/no questions"}</strong>
+ ${clue ? clue.rule + `<p>${clue.example}</p>Five cards in 45 seconds. One point per correct guess.` : "Start broad. “Am I alive?” works. After four questions a friend can mime one clue. After eight, make your final guess."}</div>
  <div class="handoff">${coverArt(featured)}<div><b>${loud ? (match.turn < 2 ? "Pick your team’s guesser." : "Switch guessers.") : "Guesser, no peeking."}</b> Hold the phone to your forehead, screen facing out. A friend taps below.</div></div>
  ${button("begin", loud ? "Start 45 seconds" : "Show the secret card")}
  <p class="hint">${loud ? "Two teams take turns. Highest total after three rounds wins." : "Pass the phone clockwise after each guess."}</p>`;
@@ -475,10 +431,12 @@ function card(): string {
     used = match.answers.length;
   const last = used === 8;
   const rule = loud
-    ? clueRounds[Math.floor(match.turn / 2)][1]
+    ? clueFor(match).rule
     : last
       ? "Tell them to make one final guess."
-      : "Say yes or no and tap it. A wrong guess counts as a no.";
+      : used === 4
+        ? "Stuck? One friend can mime a clue. Then keep asking."
+        : "Say yes or no and tap it. A wrong guess counts as a no.";
   const count = loud
     ? `<span>${teamNames[match.turn % 2]} · ${match.cards.length + 1}/5</span><strong id="clock">${secondsLeft()}s</strong>`
     : `<span>Player ${match.turn + 1}</span><strong>${last ? "Final guess" : used === 7 ? "1 question left" : 8 - used + " questions left"}</strong>`;
@@ -493,6 +451,7 @@ function card(): string {
 function recap(): string {
   const loud = match.mode === "loud";
   const [a, b] = match.scores;
+  const replay = loud ? "Rematch · New clue rules" : "Rematch · Fresh cards";
   const final = match.turn === match.turns - 1;
   const earned = match.cards.filter((v) => v.correct).length;
   const headline = final
@@ -523,7 +482,7 @@ function recap(): string {
   return `<small>${games[featured].name} · ${final ? "Final score" : "Turn " + (match.turn + 1) + " of " + match.turns}</small>
  <h1>${headline}</h1><div class="standings">${loud ? `<span>The Rats <b>${a}</b></span><span>The Pigeons <b>${b}</b></span>` : `<span>Group score <b>${a} / ${match.turns}</b></span>`}</div>
  <div class="review">${review}</div><p class="hint">Tap a card to correct its score.</p>
- ${final ? button("ready", "Rematch · Fresh cards") + button("shelf", "Back to shelf", "link") : button("handoff", "Pass to " + (loud ? teamNames[(match.turn + 1) % 2] : "Player " + (match.turn + 2)) + " " + icon("right"))}`;
+ ${final ? button("ready", replay) + button("shelf", "Back to shelf", "link") : button("handoff", "Pass to " + (loud ? teamNames[(match.turn + 1) % 2] : "Player " + (match.turn + 2)) + " " + icon("right"))}`;
 }
 function submitCard(correct: boolean): void {
   if (stage !== "card") return;
@@ -559,14 +518,21 @@ document.addEventListener("click", (event) => {
     case "copy":
     case "close":
       return onlineAction(action, n);
-    case "practice":
-      practiceAnswer = "";
-      return go("practice");
-    case "demo":
-      practiceAnswer = n;
-      return go("practice");
+    case "again":
+    case "demo": {
+      const answer = el.closest<HTMLElement>(".answer");
+      if (!answer) return;
+      example = action === "again" ? "" : (n as LessonAnswer);
+      answer.innerHTML = sampleTurn(stage === "details" ? featured : 0);
+      if (event.detail === 0) answer.querySelector("button")?.focus();
+      return;
+    }
     case "ready":
-      match = newMatch(featured === 7 ? "loud" : "bin", guessers);
+      match = newMatch(
+        featured === 7 ? "loud" : "bin",
+        guessers,
+        stage === "recap" && featured === 7 && match.clueOffset === 0,
+      );
       return go("ready");
     case "begin":
       beginTurn(match, Date.now());
@@ -599,9 +565,11 @@ document.addEventListener("click", (event) => {
       start();
       return go("shelf");
     case "open":
+      example = "";
       featured = +n;
       return go("details");
     case "random": {
+      example = "";
       const ids = inPlay();
       featured = ids[Math.floor(Math.random() * ids.length)];
       return go("details");
@@ -613,6 +581,7 @@ document.addEventListener("click", (event) => {
       start(true);
       return go("lobby");
     case "hands":
+      handMatch = 0;
       start();
       return go("hands");
     case "route":
@@ -655,10 +624,15 @@ document.addEventListener("click", (event) => {
       const offline = hands.length > 0;
       const previous = order;
       start(guest);
+      if (offline) {
+        handMatch++;
+        order = heistOrder(handMatch, 0);
+        return go("hands");
+      }
       const middle = shuffled([2, 3, 4]);
       if (middle[0] === previous[1]) middle.push(middle.shift()!);
       order = [1, ...middle, 5];
-      return go(offline ? "hands" : "talk");
+      return go("talk");
     }
     case "talk":
     case "join":

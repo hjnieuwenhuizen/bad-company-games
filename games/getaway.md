@@ -38,6 +38,18 @@ Each twist lasts one round. All other rules stay the same.
 | 4 | **One of you is luggage** | The van needs exactly two people. Each gets 5 points. |
 | 5 | **The last ferry** | The sidecar pays 6 each. If nobody picks the motorbike, every walker earns 3 instead of 1. |
 
+## App rematches
+
+Online play allows 60 seconds for negotiation and locking. A missed deadline scores zero. In both online and hand-signal rematches the first escape and final ferry stay fixed. The middle three rounds rotate through the original twists and these alternatives. Read the seats and points before making a deal.
+
+| Twist | What changes |
+| --- | --- |
+| The tandem menace | The bike needs exactly two riders for 6 each. |
+| Witness protection | The van pays 7 for one passenger travelling alone. |
+| The getaway parade | The sidecar needs exactly three riders for 6 each. The bike pays 2. |
+
+The opening prompt invites someone to start the negotiation. Anyone can speak, and nobody has to keep a promise.
+
 ## A perfectly honest first round
 
 Ari, Bo and Cleo agree to take the van. Dev promises to walk. Eli claims the bike.
