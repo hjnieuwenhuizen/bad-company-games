@@ -11,7 +11,7 @@ Score the most points after five escapes. Tied winners share the glory.
 
 The host taps **Start Getaway** once the whole group has joined and is ready. Read the round event. Keep your agenda and any police tip private. The suggested line is optional. Talk, promise, lie. Pick a ride and lock it privately within 60 seconds. Everyone reveals together. A timeout earns zero and takes no seat.
 
-**First deal.** Ari, Bo and Sam agree to take the van. Dev calls the bike. Keep the deal and they earn 4, 4, 4 and 5. If Sam switches to the bike and Dev stays, both vehicles fail. All four earn zero. Each score tells you why.
+**First deal.** You agree to join two friends in the van. The fourth player takes the bike. If you keep your promise, the three of you earn 4 each and the bike rider earns 5. If you sneak onto the bike too, the van is one short and the bike is overloaded. Everyone earns zero.
 
 | Round | New rule |
 | --- | --- |
@@ -80,16 +80,15 @@ The opening prompt invites someone to start the negotiation. Anyone can speak, a
 
 ## A perfectly honest first round
 
-Ari, Bo and Cleo agree to take the van. Dev promises to walk. Eli claims the bike.
-At the reveal, Cleo has also picked the bike.
+Five of you are playing. You promise to take the van with two friends. One person says they’ll walk and another calls the bike. At the last second you pick the bike too.
 
 | Reveal | Score |
 | --- | --- |
-| Ari and Bo in a three-person van | 0 each |
-| Cleo and Eli fighting over one motorbike | 0 each |
-| Dev walking away from the entire mess | 1 |
+| Your two friends in a three-person van | 0 each |
+| You and a rival fighting over one motorbike | 0 each |
+| The person who walked away from the entire mess | 1 |
 
-Dev is the only person who scored. Give everyone a moment to discuss Cleo's integrity.
+The only person who scored went on foot. Good luck getting back in the van.
 
 ## What to watch for
 

@@ -29,14 +29,14 @@ function ready(): string {
       : "";
   const risk = dareOption(match);
   const lesson = clue
-    ? `<strong>${clue.title}</strong>${clue.rule}<p>${clue.example}</p>Five cards in 45 seconds. Got it earns 1. Pass earns 0.`
-    : `<strong>Eight yes/no questions</strong>One friend answers and taps. They read the topic aloud and keep the answer secret. A wrong guess uses a question. After eight questions you get one last guess.<p>Solve it for 2 points. Stuck after four questions? Ask your friend to tap Show hints. They can read you two clues. Solving the card now earns 1 point.</p>`;
+    ? `<strong>${clue.title}</strong>${clue.rule}<p>${clue.example}</p>You have 45 seconds for five cards. Tap Got it! for 1 point or Pass for zero.`
+    : `<strong>Can you guess the word?</strong>Your friend will tell you the topic. Ask up to eight yes or no questions to work out the word. A wrong guess uses a question. After the eighth answer you get one last guess.<p>Guess correctly for 2 points. After four questions you can ask your friend for hints. If they show the hints, you can still earn 1 point.</p>`;
   return `<section class="setup g${featured}">
  <small>${games[featured].name} · ${loud ? "Round " + (1 + Math.floor(match.turn / 2)) + " of 3" : "One turn each"}</small>
  <h1>${loud ? teamNames[team] : "Player " + (match.turn + 1)}, you’re up!</h1>
  ${match.turn === 0 ? categoryPicker(match.theme) : `<b class="packName">${match.theme}</b>`}${count}
  <div class="lesson">${lesson}</div>${risk}
- <div class="handoff">${coverArt(featured)}<div><b>${loud ? (match.turn < 2 ? "Pick your team’s guesser." : "Switch guessers.") : "Guesser, no peeking."}</b> Phone on forehead, screen facing out. A friend taps below.</div></div>
+ <div class="handoff">${coverArt(featured)}<div><b>${loud ? (match.turn < 2 ? "Pick your team’s guesser." : "Switch guessers.") : "Keep the word hidden."}</b> Hold the phone against your forehead with the screen facing your friends. Ask one of them to tap the button below.</div></div>
  ${button("begin", loud ? "Start 45 seconds" : "Show the secret card")}
  <p class="hint">${loud ? "Two teams alternate. Rivals check the clue rule. Most points after three rounds wins." : "Pass clockwise. Aim for " + match.turns + " points together."}</p>
  </section>`;

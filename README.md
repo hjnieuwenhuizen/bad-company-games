@@ -24,31 +24,31 @@ Open the installed app online once to cache **Loud & Wrong** and **Am I a Bin?**
 
 </details>
 
-## Getaway · Do you trust Dev?
+## Getaway · Would you break the deal?
 
-You’re Sam. You’ve just robbed a casino with Ari, Bo and Dev. You promised Ari and Bo you’d be the third person in the van. Dev says, “I call the bike.”
+Four of you just robbed a casino. You promised two friends you’d take the last seat in their van. The fourth member of the crew says, “I call the bike.”
 
 ![First escape. The van needs exactly three riders for 4 points each. The motorbike needs exactly one rider for 5 points.](docs/first-deal.svg)
 
-**Is Dev bluffing?** Open your choice to reveal everyone’s picks.
+**Would you risk taking the bike?** Open your choice to reveal everyone’s picks.
 
 <details>
 <summary><strong>Lock Van</strong> · Keep your promise</summary>
 
-Ari and Bo kept theirs. With you, that’s exactly three in the van. **You each score 4.** Dev rides off alone with **5**.
+Your two friends kept their promise too. With you, that’s exactly three in the van. **You each score 4.** The bike rider escapes alone with **5**.
 
-You’re a point behind, but Dev’s plates are now flagged. The bike pays Dev just **1** next round.
+You’re a point behind, but the police flagged the rider’s plates. That rider can earn just **1** on the bike next round.
 
 </details>
 
 <details>
 <summary><strong>Lock Motorbike</strong> · Go for five</summary>
 
-Dev picked the bike too. Two people on a one-seater. Two people in a van that needs three. **Everyone scores zero.**
+The person who called the bike actually picked it. Two people on a one-seater. Two people in a van that needs three. **Everyone scores zero.**
 
-> **Ari**　“You said you were in the van.”
+> **Your friend**　“You said you were in the van.”
 >
-> **Sam**　“I said the van was a good idea.”
+> **You**　“I said the van was a good idea.”
 
 </details>
 
@@ -58,7 +58,7 @@ That’s round one. Four escapes left. A diamond to steal. Who’s getting back 
 
 ## Pick a game
 
-Filter the shelf by group size, mood or time. Tap **How to play** below **Start game** for a full-screen walkthrough. Try the controls, tap **Read on** to see the rest of a step, or pick a topic from **All steps**. The examples use fictional players and paused clocks. Hosts and QR guests can open them in the lobby before marking themselves ready.
+Filter the shelf by group size, mood or time. Tap **How to play** below **Start game** for a full-screen walkthrough. Try the controls, tap **Read on** to see the rest of a step, or pick a topic from **All steps**. You can practise a turn with the clock paused. Hosts and QR guests can open them in the lobby before marking themselves ready.
 
 ### One phone each
 

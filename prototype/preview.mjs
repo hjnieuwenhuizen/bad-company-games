@@ -131,6 +131,8 @@ const assets = [
   "bold.woff2",
   "riot.webp",
   "forehead.webp",
+  "at-the-table.webp",
+  "hold-the-phone.webp",
 ];
 const allowed = [
   "index.html",

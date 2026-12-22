@@ -8,10 +8,10 @@ Open The Fine Print on the shelf. Tap **Start game** and show the QR code. Each 
 
 ## Try a duel
 
-1. **Speak, then lock.** A goes first. Sam sells flight. “I’ll never sit in traffic.” Jo sells mind reading. “I’ll never lose at poker.” Each seller secretly chooses one of two catches for the *other* seller and taps **Lock catch**. At the same time, buyers pick A or B and tap **Lock favourite**. Ari chooses flight.
-2. **Read your rival’s catch aloud.** Sam can fly only indoors. Jo barks out loud whenever she reads minds. Both sellers get the same twist. Today the first use is free. Sam offers to change the lights in a cathedral. Jo says “One poker game. One big win. No barking.” Once both have spoken, anyone can start the final vote.
-3. **Close the deal.** Buyers can change sides. Tap A or B and **Lock purchase**. Sellers secretly predict how many buyers they’ll get and tap **Lock prediction**. The two votes each last up to 40 seconds and close early if everyone locks. You can change your selection until you lock it.
-4. **Count the points.** Ari switches to Jo. Both sellers predicted one sale. Jo gets 3 points, one for the sale, one for converting a rival fan and one for guessing right. Sam gets 0. If Ari had stayed, Sam would earn 2. Buyers score when it’s their turn to sell.
+1. **Pitch your power.** Your rival goes first and pitches flight. You pitch mind reading. “I’ll never lose at poker.” The buyer prefers flight and taps **Lock favourite**. At the same time, you each secretly choose a catch for the other seller’s power and tap **Lock catch**.
+2. **Read out the catch you chose.** You reveal that flight only works indoors. Your rival reveals that you bark out loud whenever you read a mind. You both get the same twist. The first use is free of the catch. You have one sentence to save the deal. “One poker game. One big win. No barking.” Once both of you have spoken, anyone can start the final vote.
+3. **Predict your sales.** You and your rival each predict one sale and tap **Lock prediction**. Meanwhile, the buyer chooses A or B and taps **Lock purchase**. Each vote lasts up to 40 seconds and closes early if everyone locks. You can change your selection until you lock it.
+4. **Count the points.** The buyer switches to mind reading. “I only play online poker. I’ll mute the microphone.” You earn 3 points, one for the sale, one for winning over the buyer and one for predicting correctly. Your rival earns zero. If the buyer had stuck with flight, your rival would have earned 2 points. Buyers get to score when it’s their turn to sell.
 
 ## What if…
 

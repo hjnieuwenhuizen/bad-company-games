@@ -17,3 +17,10 @@ Create one wide 2:1 horizontal sprite sheet, composed of exactly TWO equal squar
 ## pwa/icon.svg
 
 The home-screen icon uses the original crowned grin from the shelf header in `preview.ts`. The dark background fills Android masks and the artwork stays inside the central 80% circle. Export opaque square PNGs at 180 px for Apple and 192 and 512 px for the manifest. The checked-in exports were rendered from the SVG with Sharp.
+
+## Illustrated first turns
+
+Generated with OpenAI imagegen as original comic panels with heavy black ink, halftone shadows and the cover palette. Encoded as WebP with cwebp at 880 pixels wide. The walkthrough crops a single row per game and includes an accessible description. The downloadable edition embeds both sheets.
+
+- `assets/hold-the-phone.webp` has two rows. The guesser holds a landscape phone facing a friend. The turquoise screen reads ELEPHANT for Am I a Bin? and the pink screen reads TOASTER for Loud & Wrong. Keep both faces, hands and the whole word in frame.
+- `assets/at-the-table.webp` has three rows. Three raccoons escape in the Getaway van. A speaker faces reporters with tickets to their own funeral in Damage Control. In The Fine Print, a hero discovers the downside of flying indoors.

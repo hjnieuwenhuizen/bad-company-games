@@ -47,13 +47,13 @@ Both teams play each rule. Highest total wins after three rounds. Share ties. Re
 
 ### Am I a Bin? · 2–10 players · one group
 
-Pick the player count. The guesser holds the screen facing out. A friend taps **Show the secret card**, reads the topic aloud and keeps the answer secret. If nobody recognises it, swap once before the first question.
+Choose a category and player count. Your friend holds the phone against their forehead with the screen facing you. Tap **Show the secret card**. You see **Elephant**. Read only the topic aloud, “Wild mammals”. If nobody recognises the answer, you can swap once before the first question.
 
-Ask up to eight yes/no questions. A friend says and taps the answer. A wrong guess uses one question, so tap **No**. Undo a mistaken answer. After eight questions, make one last guess.
+Your friend asks, “Do I have four legs?” Say “Yes” and tap **Yes** so the phone keeps count. They have eight questions. A wrong guess uses one too. If they guess “Giraffe”, say “No” and tap **No**. Tap **Undo** to correct a mistake. After eight questions they still get one final guess.
 
-A correct guess earns two points. After four questions the guesser can ask for help. Tap **Show hints** and read the first clue aloud. Read the second if the guesser is still stuck. Opening the hints makes this turn worth one point. It doesn’t use a question. Misses earn zero. Pass clockwise until everyone has had a turn. Aim for a group total equal to the player count or higher.
+A correct guess earns 2 points. After four questions your friend can ask for help. Explain that opening **Show hints** drops the reward to 1 point. Read “Huge grey animal” and, if needed, “Long trunk”. Hints don’t use up questions. All 2,000 cards include two clues that work offline.
 
-For example, read **Nuts and seeds** aloud. Keep **Sunflower seeds** facing away from the guesser. If they ask for a hint after four questions, try “Often in bird feeders”, then “From a tall yellow flower”. A correct guess now earns one point. All 2,000 cards include two clues that work offline.
+When they guess “Elephant”, tap **Got it!**. If they give up or miss the final guess they score zero. Pass clockwise until everyone has had a turn. The group wins if you have at least as many points as players.
 
 ### Getaway · 4–8 players
 
@@ -80,7 +80,7 @@ The other ideas have narrower jobs. **The Fine Print** repeats the performance p
 
 ## Getaway under pressure
 
-There is no universally winning route. In a base round, an empty bike pays 5 and a contested bike pays 0. Walking guarantees 1, yet loses to a successful pairing. With three others already fighting over the bike at four players, walking is the only profitable response. **Switching to the bike is a bad bet if Dev is credible.** Assuming Ari and Bo keep their word, Sam needs the bike empty more than 80% of the time to beat a certain 4 on expected points. The real hook is getting Dev to blink. Winning the standings can also justify taking fewer points.
+There is no universally winning route. In a base round, an empty bike pays 5 and a contested bike pays 0. Walking guarantees 1, yet loses to a successful pairing. With three others already fighting over the bike at four players, walking is the only profitable response. **Would you believe someone who calls the bike?** If two friends stick with the van, joining them guarantees you 4. Switching to the bike only beats that average if you can count on it being empty more than 80% of the time. Can you talk the other rider out of it? Winning the standings can also justify taking fewer points.
 
 | At four | At eight |
 | --- | --- |

@@ -12,44 +12,68 @@ function resetNews(): void {
 function newsGuide(): GuideStep[] {
   return [
     {
-      title: "Sam defends the scandal",
+      title: "You sold tickets to your own funeral",
+      picture: lessonArt(
+        1,
+        "A nervous speaker holds up a roll of funeral tickets in front of the press.",
+      ),
+      caption:
+        "You have to explain yourself. Your friends are reporters, and they’re about to produce evidence that makes your story much harder to believe.",
+      detail:
+        "Start with an excuse. “My family’s always late. I thought if they paid for a seat, they’d finally show up on time.” Keep a straight face if you can. Everyone votes for the funniest moment.",
+    },
+    {
+      title: "Get your story straight",
       picture: () => reporterLesson("prep"),
       caption:
-        "One person has to explain a ridiculous scandal. Everyone else plays a reporter trying to poke holes in the story. The funniest answers and interruptions earn votes. Everyone gets one turn to defend themselves.",
+        "The host goes first. When it’s your turn to speak, keep the scandal on your screen or tap <b>Try the other scandal</b>. Want backup? Tap <b>Bring a lawyer</b> before you start. The next player helps you make up an excuse.",
       detail:
-        "Sam hosts, so Sam goes first. “I sold tickets to my funeral so my family would turn up on time.” Keep the scandal or tap <b>Try the other scandal</b>. For backup, tap <b>Bring a lawyer</b> before going live. The next player helps Sam make up an excuse. They can still play evidence, but should make it sound innocent.",
+        "Tap <b>Go live</b>, read the scandal aloud and start talking. If you haven’t started after 35 seconds, anyone can start for you. You have 50–75 seconds to defend yourself, depending on the size of the group.",
     },
     {
-      title: "Interrupt with your evidence",
+      title: "Here comes the evidence",
       picture: () => reporterLesson("drop"),
       caption:
-        "In this example Sam goes solo. Sam taps <b>Go live</b>, reads the scandal aloud and starts talking. Each reporter gets one private piece of evidence. After five seconds, Jo can tap <b>Drop evidence</b>, read the card aloud and ask a question. Give Sam time to answer. The next reporter must wait four seconds.",
+        "Each reporter has one private card. After five seconds, a reporter can tap <b>Drop evidence</b>, read it aloud and ask you a question. “Why VIP seats?” You reply, “Better view of the coffin.”",
       detail:
-        "Jo asks “Why VIP seats?” Sam replies “Better view of the coffin.” Before dropping a card, a reporter can tap <b>Risk front page</b> once per match. Get at least one star and earn 2 extra points. Get none and lose 1 point, even if that takes you below zero.",
+        "Give the speaker time to answer. The next reporter must wait four seconds. A lawyer can play a card too, but should try to make it sound innocent. Reporters can also stay quiet. Unplayed evidence can’t earn stars.",
     },
     {
-      title: "Talk your way out of the twist",
+      title: "Would you risk the front page?",
+      picture: scene(
+        "One star for the interruption",
+        `Without the risk, the reporter earns ${pressScore(1, false)} point.`,
+        `With the risk, the reporter earns ${pressScore(1, true)} points.`,
+        "If nobody votes for it, the reporter loses a point instead.",
+      ),
+      caption:
+        "Once per match, a reporter can tap <b>Risk front page</b> before dropping evidence. It’s a bet that someone will vote for their interruption. They can change their mind until they play the card.",
+      detail:
+        "Get at least one star and earn 2 extra points. Get no stars and lose 1 point, even if that takes your total below zero.",
+    },
+    {
+      title: "Now explain why you were late",
       picture: `<div class="dc">${bulletin("Breaking news · Explain this too", "You arrived late to your own funeral.", "dcBreak")}${bulletin("You defend", sampleHeadline)}</div>`,
       caption:
-        "The defence lasts 50–75 seconds, depending on the group size. At the halfway twist, everyone sees a new detail. Sam has to explain it without contradicting the story so far. “I was outside checking tickets. Half of you were on the guest list twice.”",
+        "Everyone sees a twist halfway through your defence. You have to explain it without contradicting what you’ve already said.",
       detail:
-        "Reporters can keep interrupting until the buzzer. Jo has already used her card, so it’s Ari’s chance. If Ari would rather sit this one out, just keep the card private. Unplayed evidence can’t earn stars.",
+        "“Of course I was late. I was outside checking tickets. Half of you tried to get in on a family discount.” Reporters can keep interrupting until the buzzer.",
     },
     {
-      title: "Vote for the funniest moment",
+      title: "Who made you laugh?",
       picture: () => reporterLesson("vote"),
       caption:
-        "Everyone has 25 seconds to vote privately. Tap a name, then <b>Lock star</b>. Choose the speaker or a reporter who actually dropped evidence. You can’t vote for yourself. If nobody is eligible, tap <b>Sit out this vote</b> and confirm. A missed vote gives no star.",
+        "Everyone has 25 seconds to vote privately. Pick a name and tap <b>Lock star</b>. You can vote for the speaker or a reporter who played evidence. You can’t vote for yourself.",
       detail:
-        "In this case, Jo and Ari vote for Sam. Sam votes for Jo. Each star is worth 1 point. Sam got two stars, but Jo risked Front page. Her one star plus the two bonus points puts her ahead. Ari kept quiet and scores zero.",
+        "If nobody else played a card while you were speaking, tap <b>Sit out this vote</b> and confirm. A missed vote gives no star. Each star is worth 1 point.",
     },
     {
-      title: "Now it’s Jo’s turn to explain",
-      picture: `<div class="dcTable demoVerdict">${verdictRow("2 · Jo", "Front page +2", 1, pressScore(1, true))}${verdictRow("1 · Sam", "Defence", 2, pressScore(2, false))}${verdictRow("3 · Ari", "No evidence", 0, 0)}</div>`,
+      title: "How did one star beat two?",
+      picture: `<div class="dcTable demoVerdict">${verdictRow("VIP reporter", "Front page +2", 1, pressScore(1, true))}${verdictRow("You", "Defence", 2, pressScore(2, false))}${verdictRow("Other reporter", "No evidence", 0, 0)}</div>`,
       caption:
-        "Tap <b>Next case</b>. Jo now gets two scandals to choose from. Sam and Ari get fresh evidence. If the speaker hasn’t started after 35 seconds of setup, anyone can start the case for them.",
+        "Both reporters voted for your defence. That’s 2 points for you. You voted for the VIP question. The reporter risked the front page, so your star earned them 1 point plus two bonus points. They’re ahead by one.",
       detail:
-        "You keep your points when you change roles. When everyone has defended once, the highest total wins. If you tie for first, you share the win. In a rematch, scores reset and everyone can risk Front page again.",
+        "Tap <b>Next case</b> to pass the microphone to the next player. Keep your points as you change roles. Once everyone has defended a scandal, the highest total wins. If you tie for first, you share the win.",
     },
   ];
 }

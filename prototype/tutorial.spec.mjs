@@ -65,10 +65,19 @@ test("the main action always starts setup, with an optional illustrated guide be
     click("guide-open");
     assert.ok(d.querySelector("dialog.guide[open]"));
     assert.ok(d.querySelector('[data-do="guide-prev"]').disabled);
-    const pages = id === 0 ? 8 : id === 2 ? 8 : 5;
+    const pages = { 0: 8, 1: 7, 2: 9, 7: 5, 8: 6 }[id];
+    assert.ok(d.querySelector(".picture .lessonArt[role=img]"));
+    assert.match(
+      d.querySelector(".lessonArt").getAttribute("aria-label"),
+      /\w+ \w+/,
+    );
     for (let i = 1; i <= pages; i++) {
       has("Step " + i + " of " + pages);
       assert.ok(d.querySelector(".picture > *"));
+      assert.doesNotMatch(
+        d.querySelector(".slide").textContent,
+        /\b(Sam|Jo|Ari|Dev|Bo)\b/,
+      );
       assert.ok(d.querySelector(".slide p").textContent.length > 0);
       assert.equal(
         d.querySelector('.slide .picture [data-do]:not([data-do^="example-"])'),
@@ -134,7 +143,7 @@ test("Read on exposes the rest of a short viewport before Next advances", (t) =>
   viewport.scrollTop = 560;
   scroll();
   click("guide-next");
-  has("Answer out loud, then tap");
+  has("Tell them the topic");
 });
 test("the offline download teaches the real shared-phone game", (t) => {
   const { d, click, has } = session(t);
@@ -149,7 +158,7 @@ test("the offline download teaches the real shared-phone game", (t) => {
   sam.value = "1";
   sam.dispatchEvent(new d.defaultView.Event("change", { bubbles: true }));
   tryDemo(d, "count");
-  has("Sam earns 0");
+  has("You earn 0");
   assert.equal(d.defaultView.eval("hands.length"), 0);
   click("guide-next");
   has("Step 3 of 4");
@@ -316,10 +325,10 @@ test("the Getaway examples show real choices and payouts without locking a ride"
       Array.from(row.cells, (el) => el.textContent),
     ),
     [
-      ["Ari", "Van +4", "Van 0"],
-      ["Bo", "Van +4", "Van 0"],
-      ["Sam (you)", "Van +4", "Bike 0"],
-      ["Dev", "Bike +5", "Bike 0"],
+      ["Friend 1", "Van +4", "Van 0"],
+      ["Friend 2", "Van +4", "Van 0"],
+      ["You", "Van +4", "Bike 0"],
+      ["Bike rider", "Bike +5", "Bike 0"],
     ],
   );
   has("The van is one short");
@@ -679,24 +688,28 @@ test("the press invitation, lobby and worked verdict teach the same actions as p
  table={edition:6, issue:0,created:1, size:3, seats:{1:"a",2:"b",3:"c"},players:{a:"Sam",b:"Jo",c:"Chris"},ready:{a:true,b:false,c:true}};
  connected=true;deals.set("a",{3:125});deals.set("b",{3:137});render();`);
   click("guide-open");
-  has("Sam defends");
+  has("You sold tickets to your own funeral");
+  click("guide-next");
   click("guide-next");
   run("render(false)");
   has("Why VIP seats?");
   click("guide-next");
+  has("earn 2 extra points");
+  click("guide-next");
   has("checking tickets");
   click("guide-next");
-  has("two bonus points");
+  has("25 seconds");
   click("guide-next");
+  has("two bonus points");
   assert.deepEqual(
     [...d.querySelectorAll(".demoVerdict .dcRow")].map((row) => [
       row.querySelector("b").textContent,
       row.querySelector("strong").textContent,
     ]),
     [
-      ["2 · Jo", "+3"],
-      ["1 · Sam", "+2"],
-      ["3 · Ari", "+0"],
+      ["VIP reporter", "+3"],
+      ["You", "+2"],
+      ["Other reporter", "+0"],
     ],
   );
   click("guide-close");
@@ -839,16 +852,16 @@ test("Getaway teaches the diamond, police, betrayal, agenda and finale on all en
     click("guide-open");
     has("Steal the diamond");
     click("guide-6");
-    has("Bo 0 → ◆ Sam +6");
+    has("diamond along with 6 points");
     click("guide-next");
-    has("Agenda +5 · Diamond +5 · Total 29");
+    has("You finish with 29 points");
     click("guide-3");
-    has("Dev’s bike · +5 now → +1 next time");
+    has("police recognise you");
     click("guide-next");
-    has("Ari +7");
-    has("Both 0 · Bo +4");
+    has("7 for the traitor");
+    has("honest passenger still gets 4");
     click("guide-next");
-    has("3 − 2 = 1 each");
+    has("leaving 1 each");
     assert.equal(run("votes.size"), 0);
   }
 });
@@ -863,22 +876,14 @@ test("example moves teach outcomes without starting clocks, drawing cards or sen
     const tap = (action) => tryDemo(d, action);
     click("open-" + game);
     click("guide-open");
-    if (game !== 1) {
+    if (game === 0 || game === 7) {
       click("example-0");
-      has(
-        game === 0
-          ? "You fill the third seat"
-          : game === 7
-            ? "Tap Got it!"
-            : "up to eight",
-      );
+      has(game === 0 ? "You fill the third seat" : "tap Got it!");
       click("example-1");
-      has(
-        game === 0 ? "both get 0" : game === 7 ? "Tap Pass for 0" : "Swap once",
-      );
-      click("guide-next");
-      assert.equal(d.querySelector(".worked [role=status]"), null);
+      has(game === 0 ? "both get 0" : "Tap Pass for 0");
     }
+    click("guide-next");
+    assert.equal(d.querySelector(".worked [role=status]"), null);
     if (game === 0) {
       tap("ride-1");
       tap("commit");
@@ -898,7 +903,7 @@ test("example moves teach outcomes without starting clocks, drawing cards or sen
       has("Betrayal +3");
       tap("reset");
       tap("commit");
-      has("Bo has the diamond.");
+      has("Your partner has the diamond.");
     } else if (game === 1) {
       tap("dc-swap");
       has("birthday party");
@@ -909,15 +914,17 @@ test("example moves teach outcomes without starting clocks, drawing cards or sen
       has("five seconds");
       click("guide-next");
       tap("dc-bet");
-      has("No stars would lose 1");
+      has("No stars means losing 1");
       tap("dc-drop");
-      has("Jo earns 3 points");
+      has("reporter earns 3 points");
       click("guide-next");
-      has("Unplayed evidence");
+      has("Would you risk the front page?");
+      click("guide-next");
+      has("checking tickets");
       click("guide-next");
       tap("dc-pick2");
       tap("dc-seal");
-      has("Jo gets your star");
+      has("The reporter gets the star");
       assert.equal(run("star"), -1);
       assert.equal(run("callLawyer || useBet || alternateStory"), false);
     } else if (game === 7) {
@@ -938,6 +945,24 @@ test("example moves teach outcomes without starting clocks, drawing cards or sen
       tap("risk");
       has("still available");
     } else {
+      has("Say “Wild mammals”");
+      tap("answer-yes");
+      has("Do I have stripes?");
+      tap("answer-no");
+      has("Do I eat plants?");
+      tap("answer-yes");
+      has("Three questions down");
+      tap("got");
+      has("Tap Elephant below to take back the points");
+      tap("correct-0");
+      has("+0 this turn");
+      tap("reset");
+      tap("swap");
+      for (let i = 0; i < 8; i++) tap("answer-yes");
+      has("last guess is “Giraffe!”");
+      tap("got");
+      has("+2 this turn");
+      click("guide-next");
       tap("answer-yes");
       has("That was a wrong guess");
       tap("undo");
@@ -992,12 +1017,13 @@ test("Fine Print teaches a complete switch, costs, and vote timing on the shelf 
       );
     }
     click("guide-open");
+    click("guide-next");
     has("Lock favourite");
     tryDemo(d, "contract-2");
     tryDemo(d, "sign");
-    has("Jo has your interest");
+    has("The buyer likes mind reading");
     click("guide-next");
-    has("rival’s power");
+    has("catch for flight");
     tryDemo(d, "contract-1");
     tryDemo(d, "sign");
     has("warehouse");
@@ -1009,16 +1035,16 @@ test("Fine Print teaches a complete switch, costs, and vote timing on the shelf 
     has("Lock purchase");
     tryDemo(d, "contract-2");
     tryDemo(d, "sign");
-    has("You switched");
+    has("The buyer switched");
     click("guide-next");
     has("Lock prediction");
     tryDemo(d, "contract-0");
     tryDemo(d, "sign");
-    has("misses the bonus");
+    has("miss the bonus");
     click("guide-next");
-    has("Jo +3 · Sam +0");
+    has("You earned 3 points");
     click("example-1");
-    has("No switch bonus");
+    has("no switch bonus");
     click("example-0");
     has("1 for selling");
     click("guide-next");
@@ -1147,34 +1173,34 @@ const essentialLessons = new Map([
       "exactly three",
       "five rounds",
       "Lock Van within 60 seconds",
-      "No lock means zero",
+      "forget to lock, you score zero",
       "one short",
       "secret agenda",
-      "+5 at the end",
-      "Dev’s bike",
-      "+1 next time",
+      "5 extra points at the end",
+      "first time you escape on it",
+      "1 point, or 2 in the finale",
       "From round 2",
       "Double Cross before locking",
-      "one use even if the ride fails",
-      "Both 0 · Bo +4",
+      "Locking spends it even if the ride fails",
+      "honest passenger still gets 4",
       "private police tip",
-      "3 − 2 = 1 each",
+      "leaving 1 each",
       "can bluff",
       "walking alone",
       "Steal the diamond",
       "only person to use Double Cross",
       "free use just this round",
-      "Bo 0 → ◆ Sam +6",
-      "random scorer",
+      "diamond along with 6 points",
+      "random player who scored",
       "Vehicles pay double",
-      "Agenda +5 · Diamond +5 · Total 29",
+      "You finish with 29 points",
       "tie for first",
     ],
   ],
   [
     1,
     [
-      "Sam hosts, so Sam goes first",
+      "The host goes first",
       "Try the other scandal",
       "Bring a lawyer before",
       "Go live",
@@ -1182,10 +1208,10 @@ const essentialLessons = new Map([
       "Drop evidence",
       "five seconds",
       "wait four seconds",
-      "once per match",
+      "Once per match",
       "earn 2 extra points",
       "lose 1 point",
-      "halfway twist",
+      "twist halfway",
       "25 seconds",
       "Lock star",
       "can’t vote for yourself",
@@ -1201,15 +1227,16 @@ const essentialLessons = new Map([
     2,
     [
       "Two sellers",
+      "You’re seller B",
       "Lock favourite",
-      "rival’s power",
+      "your rival’s power",
       "Lock catch",
       "same twist",
       "Start final vote",
       "Lock purchase",
       "Lock prediction",
       "1 point per sale",
-      "Jo +3 · Sam +0",
+      "You earned 3 points",
       "prediction of zero",
       "sells twice",
       "40 seconds",
@@ -1250,16 +1277,17 @@ const essentialLessons = new Map([
       "wrong guess uses a question",
       "After four questions",
       "Show hints",
-      "Often in bird feeders",
-      "From a tall yellow flower",
+      "Wild mammals",
+      "Huge grey animal",
+      "Long trunk",
       "2 points to 1",
       "one last guess",
       "clockwise",
-      "Total 4",
+      "You still got 4 points",
       "no timer",
       "Give up for zero",
       "Undo",
-      "can’t be taken back",
+      "can’t undo that choice",
       "Missed it",
     ],
   ],
@@ -1354,10 +1382,11 @@ test("Every Bin answer has two short spoken clues and a topic that keeps the ans
     /Invalid card/,
   );
 });
-test("Sunflower seeds uses the live example and never reveals hints until requested", (t) => {
+test("The illustrated elephant turn matches the live hint controls and sunflower seeds keeps its own topic and hints", (t) => {
   const { click, run, d, has } = session(t);
   click("open-8");
   click("guide-open");
+  click("guide-next");
   click("guide-next");
   click("guide-next");
   const list = () =>
@@ -1365,7 +1394,7 @@ test("Sunflower seeds uses the live example and never reveals hints until reques
   const expected = ["Often in bird feeders", "From a tall yellow flower"];
   assert.deepEqual(list(), []);
   tryDemo(d, "rescue");
-  assert.deepEqual(list(), expected);
+  assert.deepEqual(list(), ["Huge grey animal", "Long trunk"]);
   click("guide-close");
   click("ready");
   assert.doesNotMatch(

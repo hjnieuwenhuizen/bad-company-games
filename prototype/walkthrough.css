@@ -422,3 +422,57 @@ dialog.guide[open] {
     font-size: 27px;
   }
 }
+/* Artwork is bundled with the offline copy and shared by all five openings. */
+.guide .picture:has(.lessonArt) {
+  min-height: 0;
+  background: none;
+  overflow: hidden;
+  padding: 0;
+}
+.lessonArt {
+  width: 100%;
+  aspect-ratio: 2.04;
+  background-image: url(assets/at-the-table.webp);
+  background-size: 100% auto;
+  background-position: 50% top;
+  background-repeat: no-repeat;
+}
+.artFor1 {
+  background-position: center;
+}
+.artFor2,
+.artFor7 {
+  background-position: 50% bottom;
+}
+.artFor7,
+.artFor8 {
+  background-image: url(assets/hold-the-phone.webp);
+}
+.lead {
+  margin: 0 3px 14px;
+  font-size: 16px;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+.lead b {
+  color: var(--tag);
+}
+@media (min-width: 850px) {
+  .slide:has(.lead) .picture {
+    grid-row: 3/6;
+  }
+  .slide .lead {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 18px;
+  }
+  .slide:has(.lead) .explain {
+    grid-row: 4;
+  }
+  .slide:has(.lead) {
+    grid-template-rows: auto auto auto auto 1fr;
+  }
+  .slide:has(.lessonArt) {
+    grid-template-rows: auto auto auto 1fr;
+  }
+}

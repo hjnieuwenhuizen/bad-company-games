@@ -52,6 +52,8 @@ assert.deepEqual(
     "assets",
     "assets/riot.webp",
     "assets/forehead.webp",
+    "assets/at-the-table.webp",
+    "assets/hold-the-phone.webp",
     "assets/bangers.woff2",
     "assets/bold.woff2",
     "assets/dm-sans.woff2",

@@ -6,7 +6,7 @@ Defend something absurd while your friends produce evidence you’ve never seen.
 
 ## Before the microphones go on
 
-One player taps **Start game**, chooses a nickname and shows the QR. Friends scan or enter the room code. Read the five illustrated panels and tap **I’m ready**. The host starts. Keep your phone to yourself.
+One player taps **Start game**, chooses a nickname and shows the QR. Friends scan or enter the room code. Try the illustrated example and tap **I’m ready**. The host starts. Keep your phone to yourself.
 
 ## One case
 
@@ -20,15 +20,15 @@ Each star earns one point. Once per match, a reporter may tap **Risk front page*
 
 ## A round at the table
 
-Sam announces a zoo with just one goat. “It’s a very versatile animal.”
+You sold tickets to your own funeral. “My family’s always late. I thought if they paid for a seat, they’d finally show up on time.”
 
-Jo taps **Risk front page**, then **Drop evidence**. “Why do we have a receipt for six decoy horses?”
+A reporter taps **Risk front page**, then **Drop evidence**. “Why VIP seats?”
 
-Sam replies, “Those are the costumes.” Breaking news arrives. Someone has recognised the goat in the penguin enclosure.
+“Better view of the coffin.”
 
-Sam says, “We ran out of horse costumes.”
+Breaking news arrives. You were late to your own funeral. “Of course I was late. I was outside checking tickets. Half of you tried to get in on a family discount.”
 
-Sam gets two stars for two points. Jo gets one star and the two-point bonus for three. If nobody had voted for Jo, she’d have lost a point. A second reporter who kept their card private scores zero.
+Both reporters vote for your defence. You earn 2 points. You vote for the VIP question. Your star gives that reporter 1 point plus 2 for risking the front page. Without your vote they’d have lost 1 point. The other reporter kept their card private and earns zero.
 
 ## Replay and testing
 
