@@ -51,6 +51,99 @@ function rideSnapshot(): string {
   <div class="rideGrid">${plan.offers.map((_, i) => `<div class="route${i === 2 ? " chosen" : ""}">${rideFace(plan, i, false)}</div>`).join("")}</div>
   <span class="lockSample">${icon("lock")} Lock Van</span></div>`;
 }
+
+function heistLessons(): GuideStep[] {
+  const names = ["Ari", "Bo", "Sam", "Dev"];
+  const task = { job: 0, target: 1 };
+  const plan = (n: number) => escapePlan(0, n, 4);
+  const first = resolveEscape(plan(1), [3, 3, 3, 1], undefined, 0, 0, 0);
+  const betrayal = resolveEscape(plan(2), [7, 3, 3, 4], first, 0, 0, 0);
+  const collision = resolveEscape(plan(2), [7, 3, 7, 4], first, 0, 0, 0);
+  const raid = patrol(plan(3), 1, 0);
+  const police = resolveEscape(plan(3), [2, 4, 2, 1], betrayal, raid, 0, 1);
+  const theft = resolveEscape(
+    plan(4),
+    [4, 2, 6, 1],
+    police,
+    patrol(plan(4), 2, 1),
+    1,
+    2,
+  );
+  const finale = resolveEscape(
+    plan(5),
+    [3, 3, 3, 4],
+    theft,
+    patrol(plan(5), 0, 0),
+    0,
+    0,
+  );
+  const total = payout([first, betrayal, police, theft, finale], 2, task);
+  const panel = (label: string, lines: string[]) =>
+    `<div class="heistDemo"><strong>${label}</strong>${lines.map((line) => `<span>${line}</span>`).join("")}</div>`;
+  return [
+    {
+      title: "Your secret job and a hot bike",
+      picture: panel(icon("lock") + " Sam’s secret agenda", [
+        jobLabel(task, names),
+        "✓ Van with Bo · 1/1 · +5 at the end",
+        icon(1) +
+          " Dev’s bike · +5 now → +" +
+          rideValue(plan(2), 1, true, 1) +
+          " next time",
+      ]),
+      caption:
+        "Check your private agenda before making deals. Sam and Bo both scored in the van, so Sam’s task is done. Dev’s first bike escape flags the bike for Dev alone. It now pays 1, or 2 in the finale.",
+    },
+    {
+      title: "Round 2 · Double Cross",
+      picture: panel(icon(3) + " Three in the van", [
+        "Ari betrays · Ari +" + betrayal.points[0] + " · Bo 0 · Sam 0",
+        "Sam betrays too · Both 0 · Bo +" + collision.points[1],
+        "Van → Double Cross → Lock",
+      ]),
+      caption:
+        "Pick the van or sidecar and tap Double Cross before locking. In a full ride, one traitor takes the fare plus 3. Two or more traitors get zero and honest riders score. It costs your one use even if the ride fails.",
+    },
+    {
+      title: "Round 3 · Who’s lying?",
+      picture: panel("Dev’s private police tip", [
+        "Police on the " + plan(3).offers[raid - 1].name,
+        "Dev tells you “It’s the van. Trust me.”",
+        icon(2) + " Sam and Ari · 3 − 2 = " + police.points[2] + " each",
+      ]),
+      caption:
+        "From now on one player knows which ride loses 2 points and can bluff. Walking is safe. Check this round’s extra rule too. You might have to whisper, lose the bike or get 6 for walking alone.",
+    },
+    {
+      title: "Round 4 · Steal the diamond",
+      picture: panel("◆ " + names[theft.before] + " holds the diamond", [
+        icon(2) + " Bo + Sam · Exactly 2",
+        "Sam arms Double Cross · Bo stays loyal",
+        "Bo 0 → ◆ " + names[theft.holder] + " +" + theft.points[2],
+      ]),
+      caption:
+        "Join the holder’s van or sidecar. Fill every seat and be the only traitor. Now you hold the diamond. Watch the round banner for a free Double Cross or a list of who can still betray.",
+    },
+    {
+      title: "Round 5 · Keep it or lose it",
+      picture: panel("◆ Sam’s final score", [
+        "Van with no traitors · 4 × 2 = " + finale.points[2],
+        "Five rounds · " +
+          (total.total - total.bonus - total.gem) +
+          " ride points",
+        "Agenda +" +
+          total.bonus +
+          " · Diamond +" +
+          total.gem +
+          " · Total " +
+          total.total,
+      ]),
+      caption:
+        "Vehicles pay double. Walking stays at 1. You can steal the diamond again. If the holder times out or gets the headcount wrong, a random scorer gets it. Nobody scores? It’s lost. High score wins. Ties share the win.",
+    },
+  ];
+}
+
 function getawayGuide(): GuideStep[] {
   return [
     {
@@ -82,6 +175,7 @@ function getawayGuide(): GuideStep[] {
       caption:
         "Keep the deal and all four score. Switch to Dev’s bike and nobody scores. The van is one short and the bike has two riders. Walking always pays.",
     },
+    ...(portableGame ? [] : heistLessons()),
   ];
 }
 
@@ -127,6 +221,7 @@ function tutorial(game: number, steps: GuideStep[] = guideSteps(game)): string {
   const last = guidePage === steps.length - 1;
   return `<section class="guide g${game}" aria-label="How to play">
   <div class="guideHeading"><h2>How to play</h2><span>Step ${guidePage + 1} of ${steps.length}</span></div>
+  ${game === 0 && steps.length === 8 ? `<div class="lessonMenu">${["Deal", "Lock", "Seats", "Agenda + bike", "Double Cross", "Police", "Steal the diamond", "Finale"].map((name, i) => button("guide-" + i, name, "lessonTab", `aria-pressed="${guidePage === i}"`)).join("")}</div>` : ""}
   <div class="slide" aria-live="polite" aria-atomic="true">
     <div class="picture">${step.picture}</div>
     <h3>${step.title}</h3><p>${step.caption}</p>
@@ -140,15 +235,16 @@ function changeGuide(direction: string): void {
   if (!guide) return;
   const game = stage === "room" ? (table?.edition === 6 ? 1 : 0) : featured;
   const steps = guideSteps(game);
-  guidePage =
-    direction === "next"
+  guidePage = /^\d$/.test(direction)
+    ? Number(direction)
+    : direction === "next"
       ? (guidePage + 1) % steps.length
       : Math.max(0, guidePage - 1);
   guide.outerHTML = tutorial(game, steps);
   const moved = app.querySelector<HTMLElement>(".guide")!;
   moved
     .querySelector<HTMLButtonElement>(
-      `[data-do="guide-${guidePage === 0 ? "next" : direction}"]`,
+      `[data-do="guide-${/^\d$/.test(direction) ? direction : guidePage === 0 ? "next" : direction}"]`,
     )
     ?.focus({ preventScroll: true });
   if (

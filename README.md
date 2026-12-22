@@ -15,7 +15,7 @@ and the phones deal the secrets. The arguments happen in person.
 
 Choose a game and tap **Start game**. For Getaway or Damage Control, enter a nickname and tap **Create room & show QR**. Each friend scans with their phone or enters the code under **Join room**. Everyone taps **I’m ready** in the lobby. The host then starts the match.
 
-Each game has a visual **How to play** guide below the start button. Getaway shows a four-person deal and two possible endings in three panels. QR guests see the same guide. The game teaches Double Cross, police and the diamond as they appear.
+Each game has a visual **How to play** guide below the start button. Getaway covers all five rounds in eight illustrated steps. Jump straight to agendas, flagged bikes, Double Cross, police, stealing the diamond or the final score. QR guests see the same guide. The game teaches Double Cross, police and the diamond as they appear.
 
 Read the [Getaway balance results](games/getaway-balance.md). Use the [group playtest](games/playtest.md) for every new game. Watch what people choose to replay.
 

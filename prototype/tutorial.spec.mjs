@@ -57,7 +57,7 @@ test("the main action always starts setup, with an optional illustrated guide be
         d.defaultView.Node.DOCUMENT_POSITION_FOLLOWING,
     );
     assert.ok(d.querySelector('[data-do="guide-prev"]').disabled);
-    const pages = 3;
+    const pages = id === 0 ? 8 : 3;
     for (let i = 1; i <= pages; i++) {
       has("Step " + i + " of " + pages);
       assert.ok(d.querySelector(".picture > *"));
@@ -304,7 +304,7 @@ test("a reader controls their own readiness and can withdraw even after takeover
   run("room.uid='b';render(false)");
   click("lobbyReady");
   await new Promise((resolve) => setImmediate(resolve));
-  has("Step 2 of 3");
+  has("Step 2 of 8");
   has("4 / 4 ready");
   assert.ok(!d.querySelector('[data-do="launch"]').disabled);
   click("lobbyReady");
@@ -754,3 +754,25 @@ for (const size of [3, 8])
       assert.ok(!d.querySelector("#app").textContent.includes("-1 pts"));
     },
   );
+test("Getaway teaches the diamond, police, betrayal, agenda and finale on all entry paths", (t) => {
+  for (const seat of ["host", "guest", "shelf"]) {
+    const { run, click, has } = session(t, site);
+    if (seat === "shelf") click("open-0");
+    else
+      run(`room={uid:"${seat}",code:"FRESH234",now:()=>50};
+ table={created:1,size:2,edition:5,seats:{1:"host",2:"guest"},players:{host:"Ari",guest:"Sam"}};go("room")`);
+    has("Steal the diamond");
+    click("guide-6");
+    has("Bo 0 → ◆ Sam +6");
+    click("guide-next");
+    has("Agenda +5 · Diamond +5 · Total 29");
+    click("guide-3");
+    has("Dev’s bike · +5 now → +1 next time");
+    click("guide-next");
+    has("Ari +7");
+    has("Both 0 · Bo +4");
+    click("guide-next");
+    has("3 − 2 = 1 each");
+    assert.equal(run("votes.size"), 0);
+  }
+});
