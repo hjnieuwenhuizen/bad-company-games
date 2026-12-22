@@ -1,0 +1,27 @@
+# Local planning and credentials
+*.local.md
+.env
+.env.*
+!.env.example
+*.local
+*.key
+*.pem
+*.p12
+*.pfx
+*credentials*.json
+*serviceAccount*.json
+*service-account*.json
+*adminsdk*.json
+.npmrc
+.firebaserc
+.dev.vars*
+
+# Local tooling and generated output
+.DS_Store
+node_modules/
+dist/
+build/
+coverage/
+.firebase/
+.wrangler/
+*.log
