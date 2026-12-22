@@ -68,9 +68,7 @@ function exitRoom(forget = false, preserveHash = false): void {
   connected = false;
   pending = false;
   joining = false;
-  votes.clear();
-  loadingVotes.clear();
-  onlineChoice = null;
+  clearHeist();
   requestAfter = 0;
   if (forget) remember("");
   if (!preserveHash && onlineAvailable && location.hash.startsWith("#room="))
@@ -146,6 +144,7 @@ async function enterRoom(
           !table?.ends?.[value.turn];
         if (moved || revealed) {
           onlineChoice = null;
+          betray = false;
           roomError = "";
           requestAfter = 0;
         }
@@ -252,7 +251,7 @@ function liveResult(s: RoomSession, t: RoomTable, n: number): string {
       return `<h1>Opening the envelopes…</h1><p>Waiting for the server’s reveal.</p>`;
     delta = score(
       onlineTwist(t, i),
-      ids.map((id) => record[id] ?? null),
+      ids.map((id) => (record[id] as Route | undefined) ?? null),
     );
     delta.forEach((d, k) => (total[k] += d));
   }
@@ -293,9 +292,11 @@ function onlineRoom(): string {
   const n = table.turn;
   const body = !n
     ? liveLobby(room, table)
-    : table.ends?.[n]
-      ? liveResult(room, table, n)
-      : liveRound(room, table, n);
+    : table.edition === 4
+      ? heistView(table, room.uid, room.now())
+      : table.ends?.[n]
+        ? liveResult(room, table, n)
+        : liveRound(room, table, n);
   const canClose =
     room.uid === table.seats[1] && (!n || (n % 5 === 0 && table.ends?.[n]));
   return `<small>Getaway · ${room.code} · ${connected ? "Connected" : "Reconnecting…"}</small>
@@ -355,18 +356,11 @@ function syncRoom(): void {
     return;
   }
   const end = t.ends?.[n];
-  if (end) {
-    const advance = document.querySelector<HTMLButtonElement>(
-      '[data-do="advance"]',
-    );
-    if (advance && !pending) {
-      const wait = seconds(end + 5200 - now);
-      if (wait) advance.textContent = "Results · " + wait + "s";
-      else if (advance.disabled) render(false);
-    }
-    if (now < requestAfter) return;
+  if (now >= requestAfter) {
+    if (t.edition === 4) fetchDeals(s, t, n);
     for (let turn = n - roundNumber(n) + 1; turn <= n; turn++) {
-      if (votes.has(turn) || loadingVotes.has(turn)) continue;
+      if (!t.ends?.[turn] || votes.has(turn) || loadingVotes.has(turn))
+        continue;
       loadingVotes.add(turn);
       void s
         .read(turn)
@@ -385,6 +379,22 @@ function syncRoom(): void {
         .finally(() => {
           if (room === s) loadingVotes.delete(turn);
         });
+    }
+  }
+  if (end) {
+    const advance = document.querySelector<HTMLButtonElement>(
+      '[data-do="advance"]',
+    );
+    if (advance && !pending) {
+      const wait = seconds(end + 5200 - now);
+      if (wait) advance.textContent = "Results · " + wait + "s";
+      else if (advance.disabled) {
+        advance.disabled = false;
+        advance.textContent =
+          roundNumber(n) === 5
+            ? "Rematch"
+            : "Start round " + (roundNumber(n) + 1);
+      }
     }
     return;
   }
@@ -414,7 +424,7 @@ function syncRoom(): void {
   }
 }
 setInterval(syncRoom, 400);
-function onlineAction(action: string, argument: string): void {
+function onlineAction(action: string): void {
   const s = room,
     t = table;
   if (!s || !t) return;
@@ -442,15 +452,8 @@ function onlineAction(action: string, argument: string): void {
       if (confirm("Close this room for everyone and erase its scores?"))
         void roomCommand(() => eraseRoom(s), "Room could not be closed.");
       break;
-    case "ride":
-      onlineChoice = Number(argument) as Route;
-      render(false);
-      document
-        .querySelector<HTMLButtonElement>(`[data-do="ride-${argument}"]`)
-        ?.focus({ preventScroll: true });
-      break;
     case "commit": {
-      const pick = onlineChoice;
+      const pick = onlineChoice && lockedMove(onlineChoice);
       if (n && pick && !t.ends?.[n])
         void roomCommand(
           () => s.lock(n, pick),

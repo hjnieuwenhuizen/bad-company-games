@@ -203,3 +203,64 @@ test("rematches give every group fresh twists and honour the advertised payouts"
   assert.deepEqual([...run("score(8,[2,2,2,1])")], [6, 6, 6, 2]);
   assert.deepEqual([...run("score(5,[2,2,4,null])")], [6, 6, 3, 0]);
 });
+
+test("untimed heist teaches betrayal, police, diamond theft and final bonuses without sharing state", (t) => {
+  const { click, has, d, run } = session(t);
+  click("open-0");
+  click("rehearse");
+  const lock = (ride, cross = false) => {
+    click("ride-" + ride);
+    if (cross) click("betray");
+    click("commit");
+  };
+  has("Secret agenda");
+  has("Split the loot");
+  assert.equal(d.querySelector('[data-do="betray"]'), null);
+  lock(3);
+  has("Clean getaway");
+  click("advance");
+  has("Double Cross");
+  click("ride-2");
+  click("betray");
+  click("ride-1");
+  assert.equal(run("betray"), false);
+  lock(2, true);
+  has("sold out Ari");
+  click("advance");
+  has("Only you know");
+  has("Double Cross spent");
+  lock(1);
+  has("Police raided");
+  click("advance");
+  has("Free Double Cross");
+  has("Ari holds the diamond");
+  lock(3, true);
+  has("lost the diamond to Rookie");
+  click("advance");
+  has("Last Flight Out");
+  lock(4);
+  has("◆ +5");
+  has("Total includes");
+  click("advance");
+  has("Split the loot");
+  click("shelf");
+  assert.equal(run("deals.size + votes.size"), 0);
+});
+
+test("a reconnect reconstructs a spent cross, tip and holder from revealed information", async (t) => {
+  const { click, has, d, run } = session(t, true);
+  run(`room = {uid:"b", code:"FRESH234", now:()=>1000, ownDraws:async()=>({3:1,4:0,5:4}),
+    read:async n=>n===2?{a:2,b:6,c:4,d:4}:{a:1,b:4,c:2,d:2},
+    revealedDraw:async(id,n)=> {if(n>3)throw Error("unrevealed");return 1}};
+    table={created:104,edition:4,turn:4,starts:{1:10,2:20,3:30,4:40},ends:{1:19,2:29,3:39},size:4,players:{a:"A",b:"B",c:"C",d:"D"},seats:{1:"a",2:"b",3:"c",4:"d"}};
+    connected=true;render();syncRoom();`);
+  await new Promise((resolve) => setImmediate(resolve));
+  has("Internal Affairs");
+  has("Double Cross spent");
+  has("A holds the diamond");
+  has("Ask A");
+  assert.equal(run("deals.get('a')?.[5]"), undefined);
+  assert.equal(d.querySelector(".tip"), null);
+  click("ride-2");
+  has("Lock Sidecar");
+});

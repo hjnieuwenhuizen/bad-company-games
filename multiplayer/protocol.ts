@@ -1,9 +1,15 @@
 // Each command is an atomic multi-location update. Rules check all linked paths.
-export type Route = 1 | 2 | 3 | 4;
+import type { Move } from "./heist.ts";
+export type Route = Move;
+export type Draws = Record<number, number>;
+export const dealTurns = Array.from({ length: 50 }, (_, i) => i + 1).filter(
+  (t) => t % 5 === 0 || t % 5 >= 3,
+);
 export type Seats = Record<string, string>;
 export type Votes = Record<string, Route>;
 export type Table = {
   created: number;
+  edition?: number;
   size: number;
   players: Seats;
   seats: Seats;
@@ -21,9 +27,13 @@ export function admission(
   seat: number,
 ): Command {
   const path = "rooms/" + code + "/table/";
+  const numbers = crypto.getRandomValues(new Uint32Array(dealTurns.length));
   return {
+    ["rooms/" + code + "/deals/" + uid]: Object.fromEntries(
+      dealTurns.map((t, i) => [t, numbers[i]]),
+    ),
     ["admissions/" + uid]: { at: now, code },
-    ...(seat === 1 ? { [path + "created"]: now } : {}),
+    ...(seat === 1 ? { [path + "created"]: now, [path + "edition"]: 4 } : {}),
     [path + "size"]: seat,
     [path + "seats/" + seat]: uid,
     [path + "players/" + uid]: name,

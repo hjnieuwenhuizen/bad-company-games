@@ -16,7 +16,7 @@ function instructions(game: number): string {
   const steps =
     game === 0
       ? [
-          "You robbed a casino. Agree on an escape plan out loud. Lying is legal.",
+          "Rob a casino together. Agree on a ride out loud. You can lie.",
           live
             ? "Lock a secret ride within 60 seconds. Everyone reveals together. Miss the timer and score zero."
             : "Choose secretly, then reveal together. Fill a ride exactly or everyone on it gets zero.",
@@ -82,13 +82,27 @@ function sampleTurn(game: number): string {
 function tutorial(game: number): string {
   return `<section class="guide g${game}" aria-label="How to play">
     <h2>How to play</h2>${instructions(game)}
+    ${game === 0 && stage !== "lobby" ? '<p class="teaser">Full heist · Secret jobs, betrayals and a stolen diamond. Learn one round at a time.</p>' : ""}
     <div class="sample"><small>Practice · No points</small><div class="answer" aria-live="polite">${sampleTurn(game)}</div></div>
   </section>`;
 }
 
 function rulesHelp(): string {
+  const full = stage === "drill" || (stage === "room" && table?.edition === 4);
   return `<details class="help"><summary>How to play</summary>${instructions(0)}
     <p>Check the seats each round. “Exactly 2” means both riders score the listed points. One or three riders get zero.</p>
-    <p>${stage === "room" ? "You can change your mind until you lock. After that, your choice is final. The timer keeps running while you read." : "Show the route number with your fingers at the same time. One player records the picks clockwise."}</p>
+    ${
+      full
+        ? `<ul class="gloss">
+      <li><b>Secret agenda</b> · Finish your private task for +5 at the end. Never show your phone.</li>
+      <li><b>Motorbike</b> · Escape on it once and the cops flag your plates. Future bike rides pay 1, or 2 in the finale.</li>
+      <li><b>Double Cross</b> · From round 2, pick the van or sidecar and arm it before locking. Spend it once, even on a miss. One traitor takes the ride payout plus 3. Their partners score zero. If two or more betray, only honest passengers score.</li>
+      <li><b>Police</b> · From round 3, one person sees the raided ride. They can lie. A raid cuts payouts by 2, never below zero.</li>
+      <li><b>Diamond</b> · From round 4, betray its holder on the same ride to steal it. A wrong headcount or timeout passes it to a random scorer. If nobody scores it’s lost. Keep it for +5 at the finish.</li>
+      <li><b>Finale</b> · Vehicles pay double. Bonuses stay fixed. Ties share the win.</li>
+    </ul>`
+        : ""
+    }
+    <p>${stage === "drill" ? "Practice has no timer. Try a choice and see what happens." : stage === "room" ? "You can change your mind until you lock. After that, your choice is final. The timer keeps running while you read." : "Show the route number with your fingers at the same time. One player records the picks clockwise."}</p>
   </details>`;
 }

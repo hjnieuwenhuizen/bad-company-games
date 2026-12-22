@@ -26,14 +26,14 @@ Both forehead games share 160 cards mixed from animals, objects, characters and 
 
 ### Getaway · 4–8 players · multiplayer or hand signals
 
-On the [live site](https://bad-company-games.web.app/), choose Host a room. Each guest joins on a separate phone by scanning the QR code or entering the code. Each player locks privately within 60 seconds. Anyone can check **How to play** without leaving the round. The timer continues. See [room behaviour](../multiplayer/README.md).
+On the [live site](https://bad-company-games.web.app/), choose Host a room. Each guest joins on a separate phone by scanning the QR code or entering the code. Use **Practise all 5 rounds · Solo** to learn the [full heist](../games/getaway.md) at your own pace against three scripted players. QR rooms introduce agendas, Double Cross, police tips, diamond theft and a double-payout finale. Each player locks privately within 60 seconds. Anyone can check **How to play** without leaving the round. The timer continues. See [room behaviour](../multiplayer/README.md).
 
 #### Offline simulation only
 
 1. Filter to 5 players, Bluffing, ≤10 minutes. Open Getaway. Host as Cleo or try guest join as Ari with **HEIST5**. The QR encodes only those characters. The scan button simulates guest entry. The public lobby labels the four scripted seats.
 2. Start. Read the payouts aloud and make deals. The 45-second cue is skippable for review. Make a private choice as Cleo. Lock the bike. Switch to Ari before revealing and lock the van. An untouched seat follows its script.
 3. Reveal together. Ari and Bo are short one, Cleo and Eli are one over. Dev gets 1. Retry with Cleo in the van and Ari still there. The van earns 4 each, Eli earns 5 and Dev gets 1. Changing perspective never shows the previous seat’s lock.
-4. Continue through the five twists, including the empty-bike bonus, then rematch. Or choose **Play with hand signals** on the Getaway page to score an actual table of 4–8 using the published rules. Follow the same clockwise order throughout. The simulation shuffles the three middle twists. Live and hand-signal rematches rotate in [new twists](../games/getaway.md#app-rematches). The opener and the ferry stay in place.
+4. Continue through the five twists, including the empty-bike bonus, then rematch. Or choose **Play with hand signals** on the Getaway page to score an actual table of 4–8 using the published rules. Follow the same clockwise order throughout. The simulation shuffles the three middle twists. Classic hand-signal rematches rotate in [new twists](../games/getaway.md#classic-rematches). The opener and the ferry stay in place.
 
 The offline demo has fixed seats. The hand-signals path supports real groups. Returning to the shelf discards game scores. The other six titles open pitches. The earlier [architecture proposal](ARCHITECTURE.md) records alternatives.
 

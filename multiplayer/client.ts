@@ -26,6 +26,7 @@ import {
   randomCode,
   type Route,
   type Votes,
+  type Draws,
   type Table,
 } from "./protocol.ts";
 
@@ -120,6 +121,14 @@ export class Session {
   }
   async read(turn: number): Promise<Votes> {
     return (await get(this.path("/picks/" + turn))).val() ?? {};
+  }
+  async ownDraws(): Promise<Draws> {
+    return (await get(this.path("/deals/" + this.uid))).val();
+  }
+  async revealedDraw(uid: string, turn: number): Promise<number> {
+    const value = (await get(this.path("/deals/" + uid + "/" + turn))).val();
+    if (!Number.isInteger(value)) throw Error("Missing deal");
+    return value;
   }
   close(): Promise<void> {
     return remove(this.path());

@@ -1,5 +1,6 @@
 // Riot Club · live and shared-phone games
 type Stage =
+  | "drill"
   | "room"
   | "shelf"
   | "details"
@@ -216,12 +217,12 @@ function details(): string {
       : online
         ? button("onlineHost", "Host a room " + icon("right")) +
           button("onlineJoin", "Join with a code", "link") +
-          button("hands", "One shared phone · Hand signals", "link")
+          button("hands", "Classic · One phone and hand signals", "link")
         : button("hands", "Play with hand signals") +
           button("host", "Simulate a room", "link");
   return `<section class="details playable">
     <div class="gameIntro">${coverArt(featured)}<div><small>${online ? "Multiplayer · 1 phone each" : "1 shared phone"}</small><h1>${g.name}</h1>${meta(featured)}</div></div>
-    <div>${tutorial(featured)}${play}</div>
+    <div>${tutorial(featured)}${featured === 0 ? button("rehearse", "Practise all 5 rounds · Solo", "tryGame") : ""}${play}</div>
   </section>`;
 }
 const code = "HEIST5";
@@ -331,6 +332,7 @@ function render(focus = true): void {
     ready,
     card,
     recap,
+    drill,
     room: onlineRoom,
     shelf,
     details,
@@ -511,13 +513,31 @@ document.addEventListener("click", (event) => {
       showForm(false, rememberedCode());
       void enterRoom("", rememberedCode(), false);
       return;
-    case "launch":
-    case "advance":
+    case "rehearse":
+      return startRehearsal();
     case "ride":
+      if (onlineChoice !== Number(n)) betray = false;
+      onlineChoice = Number(n) as Route;
+      render(false);
+      document
+        .querySelector<HTMLButtonElement>(`[data-do="ride-${n}"]`)
+        ?.focus({ preventScroll: true });
+      return;
+    case "betray":
+      betray = !betray;
+      render(false);
+      document
+        .querySelector<HTMLButtonElement>('[data-do="betray"]')
+        ?.focus({ preventScroll: true });
+      return;
+    case "advance":
     case "commit":
+      if (stage === "drill") return drillAction(action);
+      return onlineAction(action);
+    case "launch":
     case "copy":
     case "close":
-      return onlineAction(action, n);
+      return onlineAction(action);
     case "again":
     case "demo": {
       const answer = el.closest<HTMLElement>(".answer");
@@ -561,10 +581,12 @@ document.addEventListener("click", (event) => {
       filters.fill("");
       return go("shelf");
     case "shelf":
+      if (stage === "drill") clearHeist();
       if (stage === "room") exitRoom();
       start();
       return go("shelf");
     case "open":
+      if (stage === "drill") clearHeist();
       example = "";
       featured = +n;
       return go("details");

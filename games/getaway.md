@@ -5,7 +5,33 @@
 You robbed a casino together. Now everyone needs a way out.
 Score the most points after five escapes. Tied winners share the glory.
 
-## Play it tonight
+## Full heist · QR rooms
+
+[Play online](https://bad-company-games.web.app/) with one phone each. Try **Getaway → Practise all 5 rounds · Solo** for an untimed rehearsal against three scripted players. The tutorial uses the same choices and scoring as a real match.
+
+One player hosts, the others scan or type the code. Read the round event aloud. Talk, promise, lie. Pick a ride and lock it privately within 60 seconds. Everyone reveals together. A timeout earns zero and takes no seat.
+
+| Round | New rule |
+| --- | --- |
+| 1 | Match the headcount. One bike rider earns 5, two in the sidecar earn 3 each, three in the van earn 4 each. Any number can walk for 1. Read your private agenda for a chance at 5 extra points. |
+| 2 | Pick the sidecar or van and optionally arm **Double Cross** before locking. It costs your one use even if the ride fails. |
+| 3 | One player gets a police tip each remaining round. Ask them which vehicle loses 2 points. They can lie. The event adds whispered deals, a missing bike or 6 for walking alone. |
+| 4 | A player gets the **diamond**. Steal it by successfully betraying that player. This round either reveals who can still betray or gives everyone a free use for this round only. |
+| 5 | Vehicle payouts double. Walking stays at 1. Reveal agendas. Holding the diamond and completing your agenda are worth 5 each. |
+
+**Example.** Three people fill the van in round two. If everyone plays straight, each gets 4. One traitor gets 7 and the other two score zero. Two traitors get zero each and the honest rider earns 4. Too many or too few passengers always means zero.
+
+Your first successful bike ride flags your plates. Later bike rides pay 1, or 2 in the finale. Double the vehicle value before adding the fixed betrayal bonus of 3 and subtracting a police penalty of 2. Scores stop at zero. Walking avoids the police.
+
+A holder who misses the deadline or gets the headcount wrong loses the diamond to a randomly selected scorer. If nobody scores, the diamond is lost. A successful betrayal takes it directly from the holder. Other outcomes leave it in place.
+
+**Secret agendas** can repeat across players. Bodyguard must score in the same vehicle as the named player once. Undercover needs one failed headcount together. Lone Wolf must score alone twice, including solo walks. Manipulator must successfully betray the named player. Opportunist needs to score on three distinct routes.
+
+[Simulation and playtest notes](getaway-balance.md)
+
+## Classic · Hand signals or paper
+
+This simpler version needs no private cards. Use it around one shared phone or play it without the app.
 
 Each person opens a blank note on their phone. One person keeps score.
 If you only have one phone, use it for the score and reveal with fingers instead.
@@ -38,9 +64,9 @@ Each twist lasts one round. All other rules stay the same.
 | 4 | **One of you is luggage** | The van needs exactly two people. Each gets 5 points. |
 | 5 | **The last ferry** | The sidecar pays 6 each. If nobody picks the motorbike, every walker earns 3 instead of 1. |
 
-## App rematches
+## Classic rematches
 
-Online play allows 60 seconds for negotiation and locking. A missed deadline scores zero. In both online and hand-signal rematches the first escape and final ferry stay fixed. The middle three rounds rotate through the original twists and these alternatives. Read the seats and points before making a deal.
+In hand-signal rematches the first escape and final ferry stay fixed. The middle three rounds rotate through the original twists and these alternatives. Read the seats and points before making a deal.
 
 | Twist | What changes |
 | --- | --- |

@@ -13,15 +13,15 @@ and the phones deal the secrets. The arguments happen in person.
 
 ## Learn by playing
 
-Every playable game opens with three steps and an interactive practice turn. Getaway guests can practise in the lobby while the crew joins. Practice never spends a card, starts the clock or locks a choice.
+Every playable game opens with three steps and an interactive practice turn. Getaway guests can practise in the lobby while the crew joins. Choose **Practise all 5 rounds · Solo** in Getaway for a guided heist. Practice uses no live seats and has no timer.
 
-Use the [group playtest](games/playtest.md) for every new game. Watch what people choose to replay.
+Read the [Getaway balance results](games/getaway-balance.md). Use the [group playtest](games/playtest.md) for every new game. Watch what people choose to replay.
 
 ## Play together
 
 | Game | Players | Phones | How to play |
 | --- | --- | --- | --- |
-| **Getaway · Multiplayer** | 4–8 | One per player | Host a room, scan the QR code or enter the eight-character code. Make deals, lock a route privately, then reveal together. |
+| **Getaway · Multiplayer** | 4–8 | One per player | Host a room, scan the QR code or enter the eight-character code. Make deals, betray partners and steal the diamond. |
 | **Getaway · Hand signals** | 4–8 | One shared | Reveal your escape route with fingers. One phone keeps score. |
 | **Loud & Wrong** | 4–10 | One shared | Two teams take turns helping a teammate guess the card on their forehead. |
 | **Am I a Bin?** | 2–10 | One shared | Ask up to eight yes/no questions to identify the card on your forehead. |

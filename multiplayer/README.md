@@ -4,7 +4,13 @@ Firebase Hosting serves the game. The online module loads only for Getaway room 
 
 ## Version compatibility
 
-Refresh all phones before hosting or joining a new game after an update. The first five turns retain their original payouts. From v0.3.0 onward, rematch twists are calculated from the immutable room creation timestamp and turn number. A tab still running v0.2.0 will show the old rematch rules. Practice answers never go to Firebase.
+Refresh all phones and create a new room for the v0.4.0 full heist. Existing legacy seats can finish a previous game with classic payouts. New admissions require edition 4 and a private deal. The standalone rehearsal runs without a database connection.
+
+## Private deals
+
+Each joining client commits 30 random 32-bit values in the same atomic update as its seat. This covers turns 3, 4 and 5 of each of ten matches. Rules enforce exact keys, range, owner and immutability. A player can read their own deal. Other members can only read a specific turn's value after the corresponding reveal. The fifth value combines with the first server start time to assign the agenda. It remains private until the finale. The designated informant's turn value and current start time determine the raid. Reconnects fetch the player's deal and the necessary revealed records.
+
+The action codes 6 and 7 mean sidecar and van betrayals. The database checks the event, the prior ballots in this match, and the free use in round four. Actions stay sealed until reveal. Apps compute scores and diamond transfers from the same history. The free-tier design assumes a friendly table. A modified client can influence its random inputs, and timing can influence draws. There is no independent dealer or protection against collusion. No stakes or prizes.
 
 ## Privacy and trust
 

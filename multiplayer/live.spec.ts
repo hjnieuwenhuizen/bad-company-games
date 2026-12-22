@@ -7,6 +7,14 @@ import {
   deleteUser,
 } from "firebase/auth";
 import { getDatabase, ref, get, goOffline, goOnline } from "firebase/database";
+import {
+  assignment,
+  escapePlan,
+  patrol,
+  payout,
+  resolveEscape,
+  type Outcome,
+} from "./heist.ts";
 import { Session } from "./client.ts";
 import { randomCode, type Table, type Route } from "./protocol.ts";
 import assert from "node:assert/strict";
@@ -66,11 +74,18 @@ try {
   await until(() => tables.filter((t) => t.size === 4).length === 4);
   console.log("Four unique anonymous clients see the same roster");
   const [host, other] = devices;
+  const results: Outcome[][] = devices.map(() => []);
+  const own = await Promise.all(devices.map((d) => d.session.ownDraws()));
+  assert(own.every((d) => Object.keys(d).length === 30));
+  await assert.rejects(
+    host.session.revealedDraw(other.session.uid, 5),
+    /permission.denied/i,
+  );
   const picks: Route[][] = [
     [3, 3, 3, 1],
-    [2, 2, 2, 2],
-    [4, 1, 2, 2],
-    [3, 3, 4, 1],
+    [6, 2, 3, 3],
+    [4, 6, 2, 2],
+    [3, 3, 7, 1],
     [2, 2, 4, 4],
   ];
   for (let n = 1; n <= 5; n++) {
@@ -78,6 +93,8 @@ try {
     if (n === 1) await host.session.start(n);
     else await other.session.start(n);
     await until(() => tables.every((t) => t.turn === n));
+    if (n === 3)
+      await assert.rejects(host.session.lock(3, 6), /permission.denied/i);
     for (const [i, d] of devices.entries()) {
       if (n === 3 && i === 3) break;
       await d.session.lock(n, picks[n - 1][i]);
@@ -111,12 +128,48 @@ try {
     }
     await other.session.finish(n);
     await until(() => tables.every((t) => !!t.ends?.[n]));
-    for (const d of devices) {
+    for (const [i, d] of devices.entries()) {
       const record = await d.session.read(n);
       assert.deepEqual(
         devices.map((p) => record[p.session.uid] ?? null),
-        n === 3 ? [4, 1, 2, null] : picks[n - 1],
+        n === 3 ? [4, 6, 2, null] : picks[n - 1],
       );
+      const plan = escapePlan(tables[i].created, n, 4);
+      const start = tables[i].starts![n];
+      const draw =
+        n < 3
+          ? 0
+          : await d.session.revealedDraw(
+              devices[plan.informant].session.uid,
+              n,
+            );
+      const outcomes = results[i];
+      outcomes.push(
+        resolveEscape(
+          plan,
+          devices.map((p) => record[p.session.uid] ?? null),
+          outcomes.at(-1),
+          patrol(plan, draw, start),
+          start,
+          draw,
+        ),
+      );
+      assert.deepEqual(outcomes, results[0]);
+      if (n === 5) {
+        for (const [seat, p] of devices.entries()) {
+          const draw = await d.session.revealedDraw(p.session.uid, 5);
+          assert.equal(draw, own[seat][5]);
+          const job = assignment(draw, tables[i].starts![1], seat, 4);
+          assert.deepEqual(
+            payout(outcomes, seat, job),
+            payout(
+              results[0],
+              seat,
+              assignment(own[seat][5], tables[0].starts![1], seat, 4),
+            ),
+          );
+        }
+      }
     }
     console.log("All seats agree on round", n);
   }

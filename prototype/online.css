@@ -101,3 +101,197 @@
     padding: 10px;
   }
 }
+
+.tryGame,
+.betray {
+  width: 100%;
+  border: 1.5px solid var(--pop);
+  color: var(--pop);
+  border-radius: var(--radius);
+  font-size: 16px;
+  padding: 8px;
+}
+.tryGame {
+  margin-bottom: 2px;
+}
+.guide .teaser {
+  font-size: 14px;
+  color: var(--muted);
+  margin: -3px 0 12px;
+}
+.heist,
+.report {
+  overflow-wrap: anywhere;
+}
+.heist h1 {
+  margin: 10px auto;
+  font-size: clamp(31px, 8.5vw, 43px);
+}
+.brief,
+.mission,
+.heist .coach {
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: left;
+}
+.brief b {
+  display: block;
+  margin-top: 6px;
+  color: #8de6ff;
+}
+.brief .gem {
+  color: var(--accent);
+}
+.brief .tip {
+  color: #69efcc;
+}
+.mission {
+  background: #292439;
+  border-radius: 10px;
+  border-left: 4px solid var(--pop);
+  padding: 9px 12px;
+  margin: 12px 0;
+}
+.mission small {
+  display: block;
+  color: var(--pop);
+  margin-bottom: 4px;
+}
+.heist .coach {
+  color: var(--accent);
+  font-weight: 700;
+  margin: 8px 0;
+}
+.A .heist .route {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 10px;
+  font-size: 16px;
+}
+.heist .route strong {
+  top: 11px;
+}
+.betray,
+.used {
+  display: flex;
+  margin-top: 10px;
+  font-size: 15px;
+  color: #ff9ec4;
+  border-color: #ff9ec4;
+  justify-content: center;
+}
+.betray:disabled {
+  color: var(--muted);
+  border-color: var(--line);
+  opacity: 1;
+}
+.betray[aria-pressed="true"] {
+  background: #ff9ec4;
+  color: var(--bg);
+}
+.heist .primary {
+  margin-top: 10px;
+}
+.gloss {
+  padding-left: 18px;
+}
+.gloss li {
+  margin: 10px 0;
+}
+.gloss b {
+  color: var(--accent);
+}
+.report .revealTitle {
+  margin: 15px 0;
+}
+.report h1 {
+  font-size: clamp(33px, 8vw, 45px);
+  margin-top: 0;
+}
+.beats div {
+  color: #8de6ff;
+  padding: 5px 0;
+  text-align: left;
+  font-weight: 700;
+  animation: slam 0.3s ease-out 0.3s backwards;
+}
+.beats div:nth-child(2) {
+  animation-delay: 0.8s;
+  color: #ff9ec4;
+}
+.beats div:nth-child(3) {
+  animation-delay: 1.3s;
+  color: var(--accent);
+}
+.beats div:nth-child(4) {
+  animation-delay: 1.7s;
+  color: var(--accent);
+}
+.report .outcome {
+  animation: none;
+  padding: 11px;
+  gap: 8px;
+}
+.report .results {
+  margin-top: 10px;
+  animation: slam 0.35s ease-out 0.4s backwards;
+}
+.beats:not(:empty) + .results {
+  animation-delay: 1.85s;
+}
+.report .job {
+  display: block;
+  padding: 5px 10px 6px;
+  text-align: left;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .A .heist .route {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    align-items: center;
+    gap: 7px;
+    min-height: 68px;
+    padding: 8px;
+    font-size: 15px;
+  }
+  .A .heist .symbol {
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
+  }
+  .A .heist .route strong {
+    top: 8px;
+    right: 7px;
+    font-size: 23px;
+  }
+  .heist .route b {
+    display: block;
+    padding-right: 29px;
+  }
+  .heist .route span span {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  .heist .primary {
+    font-size: 22px;
+  }
+  .heist .mission {
+    font-size: 14px;
+  }
+  .heist .brief,
+  .heist .coach {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .A .heist .route {
+    grid-template-columns: 1fr;
+  }
+  .A .heist .symbol {
+    display: none;
+  }
+}
