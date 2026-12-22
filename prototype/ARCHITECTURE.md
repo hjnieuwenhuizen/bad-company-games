@@ -1,4 +1,6 @@
-# Connected Getaway · Proposed first slice
+# Connected Getaway · Earlier proposal
+
+**Historical design only.** The released version uses [Firebase Realtime Database and anonymous authentication](../multiplayer/README.md) to stay on Spark.
 
 Assume a single group of 4–8 together in person, one guest seat per browser, public internet on potentially different networks and no permanent accounts. Low stakes, short games and no trusted host phone. The connected design below is a recommendation. The local preview implements none of its backend.
 

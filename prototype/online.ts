@@ -1,0 +1,468 @@
+// The portable HTML file and local design preview never open production rooms.
+type RoomClient = typeof import("../multiplayer/client.ts");
+type RoomSession = import("../multiplayer/client.ts").Session;
+type RoomTable = import("../multiplayer/protocol.ts").Table;
+type Revealed = import("../multiplayer/protocol.ts").Votes;
+const onlineAvailable =
+  location.protocol === "https:" &&
+  ["bad-company-games.web.app", "bad-company-games.firebaseapp.com"].includes(
+    location.hostname,
+  );
+const codeFormat = /^[A-HJ-NP-Z2-9]{8}$/;
+const nickname = /^[A-Za-z0-9][A-Za-z0-9 _-]{0,15}$/;
+let room: RoomSession | undefined;
+let closing: RoomSession | undefined;
+let table: RoomTable | undefined;
+let invitation = "",
+  roomError = "",
+  inviteQr = "";
+let isCreator = false,
+  joining = false,
+  connected = false,
+  pending = false;
+let onlineChoice: Route | null = null;
+let viewerGeneration = 0,
+  requestAfter = 0;
+let votes = new Map<number, Revealed>();
+const loadingVotes = new Set<number>();
+function rememberedCode(): string {
+  try {
+    const value = localStorage.getItem("getaway-code") || "";
+    return codeFormat.test(value) ? value : "";
+  } catch {
+    return "";
+  }
+}
+function remember(value: string): void {
+  try {
+    localStorage.setItem("getaway-code", value);
+  } catch {
+    /* The URL still works. */
+  }
+}
+function showForm(host: boolean, code = ""): void {
+  isCreator = host;
+  invitation = code;
+  roomError = "";
+  joining = false;
+  go("room");
+}
+function inviteUrl(code: string): string {
+  return location.origin + "/#room=" + code;
+}
+function roomForm(): string {
+  return `<small>Getaway · Online multiplayer</small><h1>${isCreator ? "Start a heist" : "Join the crew"}</h1>
+ <p>4–8 players. Everyone needs their own phone and an internet connection.</p>
+ <form id="room-form">${isCreator ? "" : `<label>Room code<input id="room-key" placeholder="8 characters" maxlength="9" autocapitalize="characters" autocomplete="off" value="${invitation}" required></label>`}
+ <label>Your nickname<input id="alias" placeholder="e.g. Pickles" maxlength="16" autocomplete="off" required></label>
+ <p class="hint">Use a nickname, not personal details. Room access expires after two hours.</p>
+ <button class="primary" ${joining ? "disabled" : ""}>${joining ? "Connecting…" : isCreator ? "Create room" : "Join room"}</button></form>
+ <p id="notice" role="alert">${roomError}</p>${!isCreator && rememberedCode() && !joining ? button("resume", "Resume " + rememberedCode(), "link") : ""}`;
+}
+function exitRoom(forget = false, preserveHash = false): void {
+  viewerGeneration++;
+  room?.disconnect();
+  room = undefined;
+  table = undefined;
+  connected = false;
+  pending = false;
+  joining = false;
+  votes.clear();
+  loadingVotes.clear();
+  onlineChoice = null;
+  requestAfter = 0;
+  if (forget) remember("");
+  if (!preserveHash && onlineAvailable && location.hash.startsWith("#room="))
+    history.replaceState(null, "", location.pathname);
+}
+function stopRoom(message: string): void {
+  exitRoom(true);
+  showForm(false);
+  notifyRoom(message);
+}
+function notifyRoom(message: string): void {
+  roomError = message;
+  const notice = document.getElementById("notice");
+  if (notice) notice.textContent = message;
+}
+async function enterRoom(
+  name: string,
+  code: string,
+  create: boolean,
+): Promise<void> {
+  if (joining || !onlineAvailable) return;
+  if (!create && !codeFormat.test(code))
+    return notifyRoom(
+      "Enter all eight letters or numbers from the host’s screen.",
+    );
+  if ((create || name) && !nickname.test(name))
+    return notifyRoom(
+      "Start with a letter or number. Use letters, numbers, spaces, dashes or underscores.",
+    );
+  const generation = ++viewerGeneration;
+  joining = true;
+  invitation = code;
+  notifyRoom("");
+  const submit = document.querySelector<HTMLButtonElement>("#room-form button");
+  if (submit) {
+    submit.disabled = true;
+    submit.textContent = "Connecting…";
+  }
+  const reminder = setTimeout(() => {
+    if (generation === viewerGeneration)
+      notifyRoom(
+        "Waiting for Firebase. Check your connection and reload to retry.",
+      );
+  }, 12000);
+  try {
+    const moduleUrl = "./rooms.js";
+    const api: RoomClient = await import(moduleUrl);
+    const session = await api.connect(name, code, create);
+    if (generation !== viewerGeneration) {
+      if (!room) session.disconnect();
+      return;
+    }
+    room = session;
+    inviteQr = api.qrCode(inviteUrl(session.code));
+    history.replaceState(null, "", inviteUrl(session.code));
+    remember(session.code);
+    notifyRoom("");
+    session.listen({
+      connection(value) {
+        if (room !== session) return;
+        connected = value;
+        if (table) render(false);
+      },
+      table(value) {
+        if (room !== session) return;
+        if (!value && closing === session) return;
+        if (!value || !value.players[session.uid])
+          return stopRoom("Room closed. Start another heist.");
+        const moved = table?.turn !== value.turn;
+        const revealed =
+          !!value.turn &&
+          !!value.ends?.[value.turn] &&
+          !table?.ends?.[value.turn];
+        if (moved || revealed) {
+          onlineChoice = null;
+          roomError = "";
+          requestAfter = 0;
+        }
+        table = value;
+        render(moved || revealed);
+        syncRoom();
+      },
+      error() {
+        if (room === session) stopRoom("This room has closed or expired.");
+      },
+    });
+  } catch {
+    if (generation !== viewerGeneration) return;
+    notifyRoom(
+      !navigator.onLine
+        ? "You’re offline. Reconnect or play with hand signals."
+        : create
+          ? "Couldn’t create a room. Check your connection and wait a few seconds before retrying."
+          : !name
+            ? "Couldn’t restore this seat. Use the same browser you first joined with."
+            : "Check the code and connection. Full, expired and started rooms can’t accept new players.",
+    );
+    if (submit) {
+      submit.disabled = false;
+      submit.textContent = "Try again";
+    }
+  } finally {
+    clearTimeout(reminder);
+    if (generation === viewerGeneration) joining = false;
+  }
+}
+function orderSeats(t: RoomTable): string[] {
+  return Array.from({ length: t.size }, (_, i) => t.seats[i + 1]);
+}
+function roundNumber(turn: number): number {
+  return ((turn - 1) % 5) + 1;
+}
+function locks(t: RoomTable): number {
+  return orderSeats(t).filter((uid) => t.locks?.[uid] === t.turn).length;
+}
+function seconds(ms: number): number {
+  return Math.max(0, Math.ceil(ms / 1000));
+}
+function liveLobby(s: RoomSession, t: RoomTable): string {
+  const host = t.seats[1] === s.uid,
+    canStart = host || s.now() >= t.created + 90000;
+  return `<h1>Assemble the crew</h1><p>Scan with your phone camera or enter the code under <b>Join room</b>.</p>
+ <div class="invite">${inviteQr}<strong>${s.code.slice(0, 4)} ${s.code.slice(4)}</strong>${button("copy", "Copy invite link", "link")}</div>
+ <div class="roll"><b>${t.size} / 8 seats</b>${orderSeats(t)
+   .map(
+     (id, i) =>
+       `<span>${i + 1}. ${t.players[id]}${id === s.uid ? " (you)" : ""}${i === 0 ? " · Host" : ""}</span>`,
+   )
+   .join("")}</div>
+ ${button("launch", t.size < 4 ? "Need " + (4 - t.size) + " more" : canStart ? "Start Getaway" : "Waiting for the host", "primary", t.size < 4 || !canStart || pending || !connected ? "disabled" : "")}
+ <p class="hint">${host ? "Start when everyone is in. The crew is fixed for all five rounds." : "If the host leaves, anyone can start after 90 seconds."}</p>`;
+}
+function liveRound(s: RoomSession, t: RoomTable, n: number): string {
+  const r = roundNumber(n),
+    locked = t.locks?.[s.uid] === n,
+    remaining = seconds(t.starts![n] + 60000 - s.now());
+  const options = offers(r)
+    .map((ride, i) =>
+      button(
+        "ride-" + (i + 1),
+        `<span class="symbol">${icon(i + 1)}</span><span><b>${ride.name}</b><span>${ride.seats ? "Exactly " + ride.seats : "Any number"}</span></span><strong>+${ride.points}${r === 5 && i === 3 ? " / 3" : ""}</strong>`,
+        "route",
+        `aria-pressed="${onlineChoice === i + 1}"`,
+      ),
+    )
+    .join("");
+  return `<div class="pulse"><b>Round ${r} / 5</b><strong id="remaining">${remaining}s</strong><span>${locks(t)}/${t.size} locked</span></div>
+ ${
+   locked || pending || !remaining
+     ? `<div class="sealed">${art(7)}<h1>${pending ? "Confirming…" : locked ? "Lips sealed." : "Time’s up!"}</h1><p>${pending ? "Waiting for server confirmation." : locked ? "Phone down. You can’t change your ride." : "Unsubmitted choices score zero."}</p></div>`
+     : `<h1>${twists[r - 1][0]}</h1><p>${twists[r - 1][1]}</p>
+ <p class="private">${icon("lock")} ${t.players[s.uid]} · Private choice</p>
+ <div class="routes">${options}</div>
+ <p class="hint">Make deals out loud. Fill each ride exactly. Lock one ride before time runs out. Most points after five rounds wins.</p>
+ ${button("commit", icon("lock") + " Lock " + (onlineChoice ? offers(r)[onlineChoice - 1].name : "choice"), "primary", !onlineChoice || !connected ? "disabled" : "")}`
+ }`;
+}
+function liveResult(s: RoomSession, t: RoomTable, n: number): string {
+  const ids = orderSeats(t),
+    r = roundNumber(n),
+    end = t.ends![n];
+  const total = ids.map(() => 0);
+  let delta: number[] = [];
+  for (let i = n - r + 1; i <= n; i++) {
+    const record = votes.get(i);
+    if (!record)
+      return `<h1>Opening the envelopes…</h1><p>Waiting for the server’s reveal.</p>`;
+    delta = score(
+      roundNumber(i),
+      ids.map((id) => record[id] ?? null),
+    );
+    delta.forEach((d, k) => (total[k] += d));
+  }
+  const leaders = ids.filter((_, i) => total[i] === Math.max(...total));
+  const title =
+    r === 5
+      ? leaders.length > 1
+        ? "Shared glory!"
+        : t.players[leaders[0]] + " wins!"
+      : "Who got away?";
+  const current = votes.get(n)!;
+  const rows = ids
+    .map((id, i) => ({ id, i }))
+    .sort((a, b) => total[b.i] - total[a.i])
+    .map(({ id, i }) => {
+      const choice = current[id];
+      const route = choice ? offers(r)[choice - 1] : null;
+      const riders = ids.filter((p) => current[p] === choice).length;
+      return `<div class="outcome">${choice ? icon(choice) : "–"}<div><b>${i + 1}. ${t.players[id]}${id === s.uid ? " (you)" : ""}</b><br>${route ? route.name + (route.seats ? " · " + riders + "/" + route.seats : "") : "Timed out"}</div><strong>+${delta[i]}</strong><b>${total[i]} pts</b></div>`;
+    })
+    .join("");
+  const wait = seconds(end + 5200 - s.now());
+  return `<div class="revealTitle">${art(8)}<div><small>Round ${r} / 5</small><h1>${title}</h1></div></div>
+ <div class="results">${rows}</div>
+ <p class="hint">${r === 5 ? "Rematch keeps this crew. Create a new room to change players." : "Wrong headcount pays zero. Any player can start the next round."}</p>
+ ${n < 50 ? button("advance", wait ? "Results · " + wait + "s" : r === 5 ? "Rematch" : "Start round " + (r + 1), "primary", wait || !connected || pending ? "disabled" : "") : "<p>Room limit reached. Create a new room.</p>"}`;
+}
+function onlineRoom(): string {
+  if (!room || !table) return room ? "<h1>Finding the crew…</h1>" : roomForm();
+  const n = table.turn;
+  const body = !n
+    ? liveLobby(room, table)
+    : table.ends?.[n]
+      ? liveResult(room, table, n)
+      : liveRound(room, table, n);
+  const canClose =
+    room.uid === table.seats[1] && (!n || (n % 5 === 0 && table.ends?.[n]));
+  return `<small>Getaway · ${room.code} · ${connected ? "Connected" : "Reconnecting…"}</small>
+ ${body}<p id="notice" role="alert">${roomError}</p>${canClose ? button("close", "Close room for everyone", "link") : ""}`;
+}
+async function roomCommand(
+  command: () => Promise<void>,
+  failure: string,
+): Promise<void> {
+  if (pending || !room || !connected) return;
+  const session = room;
+  pending = true;
+  roomError = "";
+  render(false);
+  try {
+    await command();
+  } catch {
+    if (room === session) roomError = failure;
+  } finally {
+    if (room === session) {
+      pending = false;
+      render(false);
+      syncRoom();
+    }
+  }
+}
+
+async function eraseRoom(s: RoomSession): Promise<void> {
+  // Local remove events are optimistic. Keep the socket until the server replies.
+  closing = s;
+  try {
+    await s.close();
+    if (room === s) stopRoom("Room closed. Start another heist.");
+  } finally {
+    if (closing === s) closing = undefined;
+  }
+}
+function syncRoom(): void {
+  const s = room,
+    t = table;
+  if (!s || !t || stage !== "room") return;
+  const now = s.now(),
+    n = t.turn;
+  if (now >= t.created + 7200000) {
+    if (closing !== s)
+      void eraseRoom(s).catch(() => {
+        if (room === s) stopRoom("Room expired after two hours.");
+      });
+    return;
+  }
+  if (!connected) return;
+  if (!n) {
+    const launch =
+      document.querySelector<HTMLButtonElement>('[data-do="launch"]');
+    if (!pending && launch?.disabled && t.size >= 4 && now >= t.created + 90000)
+      render(false);
+    return;
+  }
+  const end = t.ends?.[n];
+  if (end) {
+    const advance = document.querySelector<HTMLButtonElement>(
+      '[data-do="advance"]',
+    );
+    if (advance && !pending) {
+      const wait = seconds(end + 5200 - now);
+      if (wait) advance.textContent = "Results · " + wait + "s";
+      else if (advance.disabled) render(false);
+    }
+    if (now < requestAfter) return;
+    for (let turn = n - roundNumber(n) + 1; turn <= n; turn++) {
+      if (votes.has(turn) || loadingVotes.has(turn)) continue;
+      loadingVotes.add(turn);
+      void s
+        .read(turn)
+        .then((result) => {
+          if (room !== s) return;
+          votes.set(turn, result);
+          roomError = "";
+          render(false);
+        })
+        .catch(() => {
+          if (room === s) {
+            requestAfter = s.now() + 1500;
+            notifyRoom("Waiting for confirmed results…");
+          }
+        })
+        .finally(() => {
+          if (room === s) loadingVotes.delete(turn);
+        });
+    }
+    return;
+  }
+  const left = t.starts![n] + 60000 - now;
+  const timer = document.getElementById("remaining");
+  if (timer) timer.textContent = seconds(left) + "s";
+  if (left <= 0 && document.querySelector('[data-do="commit"]')) render(false);
+  // Stagger automatic requests. Any connected seat can complete a stalled reveal.
+  const all = locks(t) === t.size;
+  if ((left <= 0 || all) && !pending && now >= requestAfter) {
+    const rank = orderSeats(t).indexOf(s.uid);
+    requestAfter = now + 2200;
+    setTimeout(
+      () => {
+        if (
+          room !== s ||
+          !connected ||
+          table?.turn !== n ||
+          table?.ends?.[n] ||
+          pending
+        )
+          return;
+        void roomCommand(() => s.finish(n), "Confirming the reveal…");
+      },
+      rank * 135 + 80,
+    );
+  }
+}
+setInterval(syncRoom, 400);
+function onlineAction(action: string, argument: string): void {
+  const s = room,
+    t = table;
+  if (!s || !t) return;
+  const n = t.turn;
+  switch (action) {
+    case "copy":
+      if (!navigator.clipboard) {
+        notifyRoom("Share the eight-character code instead.");
+        break;
+      }
+      navigator.clipboard.writeText(inviteUrl(s.code)).then(
+        () => notifyRoom("Invite copied."),
+        () => notifyRoom("Share the eight-character code instead."),
+      );
+      break;
+    case "launch":
+    case "advance":
+      if (!n || t.ends?.[n])
+        void roomCommand(
+          () => s.start((n ?? 0) + 1),
+          "Couldn’t start. Check whether the round already changed.",
+        );
+      break;
+    case "close":
+      if (confirm("Close this room for everyone and erase its scores?"))
+        void roomCommand(() => eraseRoom(s), "Room could not be closed.");
+      break;
+    case "ride":
+      onlineChoice = Number(argument) as Route;
+      render(false);
+      document
+        .querySelector<HTMLButtonElement>(`[data-do="ride-${argument}"]`)
+        ?.focus({ preventScroll: true });
+      break;
+    case "commit": {
+      const pick = onlineChoice;
+      if (n && pick && !t.ends?.[n])
+        void roomCommand(
+          () => s.lock(n, pick),
+          "Choice not accepted. Check the timer and connection.",
+        );
+      break;
+    }
+  }
+}
+function bootRoom(): void {
+  if (!onlineAvailable) return;
+  const code = new URLSearchParams(location.hash.slice(1))
+    .get("room")
+    ?.toUpperCase();
+  if (!code || !codeFormat.test(code)) return;
+  showForm(false, code);
+  if (rememberedCode() === code) void enterRoom("", code, false);
+}
+window.addEventListener("hashchange", () => {
+  if (!onlineAvailable) return;
+  if (room || joining) exitRoom(false, true);
+  if (location.hash.startsWith("#room=")) bootRoom();
+  else go("shelf");
+});
+document.addEventListener("submit", (event) => {
+  if ((event.target as HTMLElement).id !== "room-form") return;
+  event.preventDefault();
+  const name = document.querySelector<HTMLInputElement>("#alias")!.value.trim();
+  const code =
+    document
+      .querySelector<HTMLInputElement>("#room-key")
+      ?.value.toUpperCase()
+      .replace(/\s/g, "") || "";
+  if (!name) return notifyRoom("Choose a nickname first.");
+  void enterRoom(name, code, isCreator);
+});

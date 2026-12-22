@@ -11,13 +11,16 @@ and the phones deal the secrets. The arguments happen in person.
 
 [**Play Riot Club**](https://bad-company-games.web.app/) · [Riot Club instructions](prototype/NOTES.md) · [Play Getaway without the app](games/getaway.md)
 
-For local development, run `node prototype/preview.mjs` with Node 24 and open [Riot Club](http://127.0.0.1:4377/). Three games have interactive practice turns and one-phone play. The connected room is a simulation.
+## Play together
 
-| One-phone games | Players | How to play |
-| --- | --- | --- |
-| **Getaway** | 4–8 | Make a deal and reveal your escape route with fingers. |
-| **Loud & Wrong** | 4–10 | Two teams take turns helping a teammate guess the card on their forehead. Describe it, act it out, then give one word at a time. |
-| **Am I a Bin?** | 2–10 | Ask eight yes/no questions to identify the card on your forehead. Pass the phone clockwise and aim for a perfect group score. |
+| Game | Players | Phones | How to play |
+| --- | --- | --- | --- |
+| **Getaway · Multiplayer** | 4–8 | One per player | Host a room, scan the QR code or enter the eight-character code. Make deals, lock a route privately, then reveal together. |
+| **Getaway · Hand signals** | 4–8 | One shared | Reveal your escape route with fingers. One phone keeps score. |
+| **Loud & Wrong** | 4–10 | One shared | Two teams take turns helping a teammate guess the card on their forehead. |
+| **Am I a Bin?** | 2–10 | One shared | Ask up to eight yes/no questions to identify the card on your forehead. |
+
+For multiplayer, use a different phone for each person. Open the invitation in your normal browser and keep using that browser to resume. Enter a nickname only. A room code is an invitation. Share it privately. The roster freezes at the start. A missing pick scores zero after 60 seconds. Any player can advance after the reveal. Use a new room to change the crew.
 
 ## The first game
 
@@ -55,16 +58,20 @@ If the wrong number of people show up for a vehicle, everyone on it gets caught.
 - Keep choices private until the reveal. Make it easy to rejoin after a dropped connection.
 - Offer a one-phone fallback for a patchy signal. Keep the camera optional.
 
-Connected rooms are planned. The first test is whether people ask for another round.
+## Development and release
 
-## Release the static playtest
-
-Use Node 24 and the Firebase CLI from a clean checkout. Only the dedicated Hosting directory is public. The standalone HTML file in `prototype/dist/Riot-Club.html` can be attached to the matching GitHub release.
+Use Node 24, npm and the Firebase CLI. The [multiplayer notes](multiplayer/README.md) explain access, expiry, limitations and the single rules test. The local preview and standalone HTML use one-phone play and a labelled simulation. Only the deployed origins connect to real rooms.
 
 ```sh
-node prototype/preview.mjs --files-only
-node prototype/release-check.mjs
-firebase deploy --only hosting --project bad-company-games
+npm ci
+npm run preview
 ```
 
-The current games run in memory. Production Hosting blocks outbound data connections and serves scripts, fonts and artwork from its own origin. No Firebase data services are needed. Firestore, Realtime Database and Storage rules deny all client access, including authenticated users. They are defensive configuration for future provisioning. [Hosting and data rules deploy separately](https://firebase.google.com/docs/rules/manage-deploy). Before enabling a data service, configure its locked mode, apply the corresponding rules explicitly and verify access against that specific resource. Never use the simulated room code to authorize data access.
+Before release, package the playtest and verify the allowlisted static files. Publish the database rules before the interface. Never deploy the repository root or the local study folder.
+
+```sh
+npm run package:playtest
+npm run check:release
+firebase deploy --only database --project bad-company-games
+firebase deploy --only hosting --project bad-company-games
+```

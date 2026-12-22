@@ -1,4 +1,5 @@
 // Package the one-phone playtest. Run "node prototype/preview.mjs" with Node 24.
+import { build } from "esbuild";
 import { stripTypeScriptTypes } from "node:module";
 import {
   readFileSync,
@@ -16,10 +17,17 @@ const read = (file) => readFileSync(file, "utf8");
 mkdirSync("dist", { recursive: true });
 cpSync("assets", "dist/assets", { recursive: true });
 const script = stripTypeScriptTypes(
-  read("forehead.ts") + "\n" + read("round.ts") + "\n" + read("preview.ts"),
+  read("forehead.ts") +
+    "\n" +
+    read("round.ts") +
+    "\n" +
+    read("online.ts") +
+    "\n" +
+    read("preview.ts"),
 );
 
-const css = read("style.css") + "\n" + read("practice.css");
+const css =
+  read("style.css") + "\n" + read("practice.css") + "\n" + read("online.css");
 const page = `<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
@@ -67,6 +75,7 @@ const allowed = [
   "index.html",
   "app.css",
   "app.js",
+  "rooms.js",
   "licenses.txt",
   ...assets.map((name) => "assets/" + name),
 ];
@@ -76,7 +85,25 @@ for (const file of readdirSync(output, { recursive: true })) {
     throw Error("Unexpected hosting file: " + file);
 }
 for (const name of assets) cpSync("assets/" + name, output + "/assets/" + name);
-writeFileSync(output + "/licenses.txt", licenses);
+await build({
+  absWorkingDir: process.cwd(),
+  entryPoints: ["../multiplayer/client.ts"],
+  outfile: output + "/rooms.js",
+  bundle: true,
+  format: "esm",
+  platform: "browser",
+  target: "es2022",
+  minify: true,
+  legalComments: "inline",
+});
+writeFileSync(
+  output + "/licenses.txt",
+  licenses +
+    "\n" +
+    read("../multiplayer/APACHE-LICENSE") +
+    "\n" +
+    read("../multiplayer/QR-LICENSE"),
+);
 writeFileSync(output + "/app.css", css);
 writeFileSync(output + "/app.js", script);
 writeFileSync(

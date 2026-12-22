@@ -44,9 +44,10 @@ function offers(round: number): Offer[] {
     { name: "Walk", seats: null, points: round === 3 ? 2 : 1 },
   ];
 }
-function score(round: number, picks: Route[]): number[] {
+function score(round: number, picks: (Route | null)[]): number[] {
   const routes = offers(round);
   return picks.map((pick) => {
+    if (pick === null) return 0;
     const { seats, points } = routes[pick - 1];
     if (seats !== null && picks.filter((v) => v === pick).length !== seats)
       return 0;

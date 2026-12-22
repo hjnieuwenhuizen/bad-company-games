@@ -1,5 +1,6 @@
-// Riot Club · one-phone playtest
+// Riot Club · live and shared-phone games
 type Stage =
+  | "room"
   | "shelf"
   | "details"
   | "join"
@@ -160,7 +161,7 @@ function header(): string {
     `${logo}<span>Bad Company <em>Games</em></span>`,
     "brand",
   );
-  return `<header>${brand}${stage === "shelf" ? button("join", icon("join") + " Join demo", "join") : button("shelf", icon("left") + " Shelf", "join")}</header>`;
+  return `<header>${brand}${stage === "shelf" ? (onlineAvailable ? button("onlineJoin", icon("join") + " Join room", "join") : button("join", icon("join") + " Join demo", "join")) : button("shelf", icon("left") + " Shelf", "join")}</header>`;
 }
 function meta(i: number): string {
   const g = games[i];
@@ -191,7 +192,7 @@ function visible(): number[] {
   );
 }
 function riot(ids: number[], live: boolean): string {
-  return `<section class="shelf">${ids.map((i) => button("open-" + i, `<span class="cover">${coverArt(i)}<span class="sticker">${games[i].mood}</span><strong>${games[i].name}</strong></span><span class="foot">${meta(i)}<span class="go">${icon("right")}</span></span>`, "box g" + i)).join("")}${live && ids.length > 1 ? button("random", icon("dice") + "Surprise me", "random") : ""}</section>`;
+  return `<section class="shelf">${ids.map((i) => button("open-" + i, `<span class="cover">${coverArt(i)}<span class="sticker">${games[i].mood}</span><strong>${games[i].name}</strong></span><span class="foot"><span>${meta(i)}${live ? `<span class="devices">${i === 0 && onlineAvailable ? "Multiplayer · 1 phone each" : "1 shared phone"}</span>` : ""}</span><span class="go">${icon("right")}</span></span>`, "box g" + i)).join("")}${live && ids.length > 1 ? button("random", icon("dice") + "Surprise me", "random") : ""}</section>`;
 }
 const playable = [0, 7, 8];
 function inPlay(): number[] {
@@ -201,19 +202,23 @@ function inPlay(): number[] {
 function shelf(): string {
   const live = inPlay(),
     later = visible().filter((id) => !playable.includes(id));
-  return `<section class="intro"><div><h1>Pick your <em>poison.</em></h1><p>Good friends. Terrible decisions. One phone each.</p></div>${filterBar()}</section>
- ${live.length ? `<h2 class="divider">Play now · One phone</h2>${riot(live, true)}` : `<div class="empty"><h2>No playable match.</h2>${button("clear", "Clear filters")}</div>`}
+  return `${onlineAvailable && rememberedCode() ? button("resume", "Resume Getaway · " + rememberedCode(), "link") : ""}<section class="intro"><div><h1>Pick your <em>poison.</em></h1><p>Good friends. Terrible decisions. Pick a game.</p></div>${filterBar()}</section>
+ ${live.length ? `<h2 class="divider">Play now</h2>${riot(live, true)}` : `<div class="empty"><h2>No playable match.</h2>${button("clear", "Clear filters")}</div>`}
  ${later.length ? `<h2 class="divider later">On the drawing board · Previews only</h2>${riot(later, false)}` : ""}`;
 }
 function details(): string {
   const g = games[featured];
   const live = playable.includes(featured);
+  if (featured === 0 && onlineAvailable)
+    return `<section class="details">${coverArt(0)}<div><small>Multiplayer · One phone per player</small><h1>Getaway</h1>${meta(0)}<p>${g.pitch}</p>
+  ${button("onlineHost", "Host a room " + icon("right"))}${button("onlineJoin", "Join with a code", "link")}
+  ${button("practice", "Try a practice turn", "link")}${button("hands", "One shared phone · Hand signals", "link")}</div></section>`;
   const quick =
     featured === 0
       ? button("hands", "Play with hand signals", "link") +
         button("host", "Simulate a room", "link")
       : button("ready", "Skip practice · Play now", "link");
-  return `<section class="details">${coverArt(featured)}<div><small>${g.mood} · ${live ? "One phone" : "Concept only"}</small><h1>${g.name}</h1>${meta(featured)}<p>${g.pitch}</p>${live ? button("practice", "Try a practice turn " + icon("right")) + quick : button("shelf", "Back to the shelf")}</div></section>`;
+  return `<section class="details">${coverArt(featured)}<div><small>${g.mood} · ${live ? "1 shared phone" : "Concept only"}</small><h1>${g.name}</h1>${meta(featured)}<p>${g.pitch}</p>${live ? button("practice", "Try a practice turn " + icon("right")) + quick : button("shelf", "Back to the shelf")}</div></section>`;
 }
 const code = "HEIST5";
 function join(): string {
@@ -322,6 +327,7 @@ function render(focus = true): void {
     ready,
     card,
     recap,
+    room: onlineRoom,
     shelf,
     details,
     join,
@@ -361,6 +367,7 @@ function start(asGuest = false): void {
   clearRound();
 }
 document.addEventListener("submit", (e) => {
+  if ((e.target as HTMLElement).id !== "code") return;
   e.preventDefault();
   if (
     document
@@ -399,8 +406,12 @@ function practice(): string {
   const title = `<small>${games[featured].name} · Practice · No points</small>`;
   const next =
     featured === 0
-      ? button("hands", "Play with hand signals") +
-        button("host", "Simulate a room", "link")
+      ? onlineAvailable
+        ? button("onlineHost", "Host a room") +
+          button("onlineJoin", "Join room", "link") +
+          button("hands", "One shared phone · Hand signals", "link")
+        : button("hands", "Play with hand signals") +
+          button("host", "Simulate a room", "link")
       : button("ready", "Play for real " + icon("right"));
   const options = (a: string, b: string) =>
     `<div class="choices">${button("demo-a", a, "tile")}${button("demo-b", b, "tile")}</div>`;
@@ -533,6 +544,21 @@ document.addEventListener("click", (event) => {
   if (!el) return;
   const [action, n] = el.dataset.do!.split("-");
   switch (action) {
+    case "onlineHost":
+      return showForm(true);
+    case "onlineJoin":
+      return showForm(false);
+    case "resume":
+      showForm(false, rememberedCode());
+      void enterRoom("", rememberedCode(), false);
+      return;
+    case "launch":
+    case "advance":
+    case "ride":
+    case "commit":
+    case "copy":
+    case "close":
+      return onlineAction(action, n);
     case "practice":
       practiceAnswer = "";
       return go("practice");
@@ -569,6 +595,7 @@ document.addEventListener("click", (event) => {
       filters.fill("");
       return go("shelf");
     case "shelf":
+      if (stage === "room") exitRoom();
       start();
       return go("shelf");
     case "open":
@@ -641,3 +668,4 @@ document.addEventListener("click", (event) => {
   }
 });
 render();
+bootRoom();

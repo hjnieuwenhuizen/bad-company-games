@@ -1,4 +1,5 @@
 // Only the static package and its security boundary. No cloud credentials required.
+import databaseRules from "../multiplayer/rules.ts";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 const read = (file) =>
@@ -6,9 +7,8 @@ const read = (file) =>
 const config = JSON.parse(read("firebase.json"));
 const root = "prototype/dist/hosting";
 assert.equal(config.hosting.public, root);
-assert.deepEqual(JSON.parse(read(config.database.rules)), {
-  rules: { ".read": false, ".write": false },
-});
+assert.equal(read(config.database.rules), databaseRules);
+assert.deepEqual(config.auth.providers, { anonymous: true });
 for (const [kind, service, scope] of [
   ["firestore", "cloud.firestore", "/databases/{database}/documents"],
   ["storage", "firebase.storage", "/b/{bucket}/o"],
@@ -22,14 +22,14 @@ for (const [kind, service, scope] of [
 }
 const headers = config.hosting.headers.find((h) => h.source === "**").headers;
 const policy = headers.find((h) => h.key === "Content-Security-Policy").value;
-for (const name of [
-  "default-src",
-  "connect-src",
-  "base-uri",
-  "frame-ancestors",
-])
+for (const name of ["default-src", "base-uri", "frame-ancestors"])
   assert(policy.includes(name + " 'none'"));
 assert(!policy.includes("unsafe-"));
+assert(
+  policy.includes(
+    "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss://*.europe-west1.firebasedatabase.app;",
+  ),
+);
 const files = readdirSync(new URL("../" + root, import.meta.url), {
   recursive: true,
 });
@@ -38,6 +38,7 @@ assert.deepEqual(
   [
     "app.css",
     "app.js",
+    "rooms.js",
     "index.html",
     "licenses.txt",
     "assets",
@@ -58,4 +59,4 @@ assert.doesNotMatch(
   html + read(root + "/app.js"),
   /<style>|<script>|\sstyle=|\son\w+=/i,
 );
-console.log("Static release boundary and deny-all rules passed.");
+console.log("Hosting boundary and rule source checks passed.");
