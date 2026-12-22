@@ -65,15 +65,9 @@ type HeistView = {
   tasks: Agenda[];
   tip: number;
   holder: number;
-  practice: boolean;
 };
 
-function heistView(
-  t: RoomTable,
-  uid: string,
-  now: number,
-  practice = false,
-): string {
+function heistView(t: RoomTable, uid: string, now: number): string {
   const n = t.turn!,
     ids = orderSeats(t),
     me = ids.indexOf(uid);
@@ -118,7 +112,6 @@ function heistView(
     task,
     tasks,
     history,
-    practice,
     tip: plan.informant === me ? patrol(plan, my[n], t.starts![n]) : 0,
     holder:
       plan.round === 4
@@ -126,15 +119,11 @@ function heistView(
         : (history.at(-1)?.holder ?? -1),
   };
   if (t.ends?.[n])
-    return escapeReveal(
-      view,
-      n,
-      practice ? 0 : seconds(t.ends[n] + 5200 - now),
-    );
+    return escapeReveal(view, n, seconds(t.ends[n] + 5200 - now));
   const remaining = seconds(t.starts![n] + 60000 - now);
   const locked = t.locks?.[uid] === n;
-  const bar = `<div class="pulse"><b>Round ${plan.round} / 5</b>${practice ? "<strong>Practice</strong>" : `<strong id="remaining">${remaining}s</strong><span>${locks(t)}/${t.size} locked</span>`}</div>`;
-  if (!practice && (locked || pending || !remaining))
+  const bar = `<div class="pulse"><b>Round ${plan.round} / 5</b><strong id="remaining">${remaining}s</strong><span>${locks(t)}/${t.size} locked</span></div>`;
+  if (locked || pending || !remaining)
     return (
       bar +
       `<div class="sealed">${art(7)}<h1>${pending ? "Confirming…" : locked ? "Lips sealed." : "Time’s up!"}</h1><p>${pending ? "Waiting for the server." : locked ? "Phone down. Keep bluffing." : "Unsubmitted choices score zero."}</p></div>${rulesHelp()}`
@@ -164,16 +153,21 @@ function briefing(v: HeistView): string {
       return "Last ride! Vehicle payouts double. The diamond and completed agendas pay 5 each.";
   }
 }
-const rehearsalLines = [
-  "Ari and Bo want you in the van. Eli calls the bike.",
-  "Ari offers you the sidecar. Pick it, then try Double Cross.",
-  "Ari whispers “No cops on the bike.” Check your tip. Bo and Eli take the sidecar.",
-  "Join Ari and Bo in the van. Try stealing the diamond.",
-  "Ari wants the sidecar with you. Remember what you did to Ari?",
-];
-
+function rideFace(plan: Escape, i: number, hot: boolean): string {
+  const offer = plan.offers[i];
+  const closed = offer.seats < 0;
+  const value = i === 0 && hot ? (plan.round === 5 ? 2 : 1) : offer.points;
+  const details = closed
+    ? "Closed"
+    : !i && hot
+      ? "1 · Flagged"
+      : offer.seats
+        ? "Exactly " + offer.seats
+        : "Any number";
+  return `<span class="symbol">${icon(i + 1)}</span><span><b>${offer.name}</b><span>${details}</span></span><strong>${closed ? "×" : "+" + value}</strong>`;
+}
 function heistChoice(v: HeistView): string {
-  const { plan, history, names, me, holder, practice } = v;
+  const { plan, history, names, me, holder } = v;
   const prev = history.at(-1);
   const hasCross = canCross(plan, !!prev?.spent[me]);
   const shared = onlineChoice === 2 || onlineChoice === 3;
@@ -181,18 +175,9 @@ function heistChoice(v: HeistView): string {
   const options = plan.offers
     .map((offer, i) => {
       const closed = offer.seats < 0;
-      const value =
-        i === 0 && prev?.hot[me] ? (plan.round === 5 ? 2 : 1) : offer.points;
-      const details = closed
-        ? "Closed"
-        : !i && prev?.hot[me]
-          ? "1 · Flagged"
-          : offer.seats
-            ? "Exactly " + offer.seats
-            : "Any number";
       return button(
         "ride-" + (i + 1),
-        `<span class="symbol">${icon(i + 1)}</span><span><b>${offer.name}</b><span>${details}</span></span><strong>${closed ? "×" : "+" + value}</strong>`,
+        rideFace(plan, i, !!prev?.hot[me]),
         "route",
         `aria-pressed="${onlineChoice === i + 1}" ${closed ? "disabled" : ""}`,
       );
@@ -229,17 +214,16 @@ function heistChoice(v: HeistView): string {
   return `<section class="heist">
     <h1>${plan.event}</h1>
     <div class="brief">${briefing(v)}${tip}${gem}</div>
-    ${practice ? `<p class="coach">${rehearsalLines[plan.round - 1]}</p>` : ""}
     <div class="mission"><small>${icon("lock")} ${names[me]} · Secret agenda +5 · ${Math.min(done, need)}/${need}</small>${jobLabel(v.task, names)}</div>
     <div class="routes">${options}</div>
     ${action}
-    ${button("commit", icon("lock") + " Lock " + name + (betray ? " + Double Cross" : ""), "primary", !onlineChoice || (!practice && !connected) ? "disabled" : "")}
+    ${button("commit", icon("lock") + " Lock " + name + (betray ? " + Double Cross" : ""), "primary", !onlineChoice || !connected ? "disabled" : "")}
     <p class="hint">${plan.round === 1 ? "Your first solo bike escape pays 5. After that, your plates are flagged and the bike pays 1." : "Only exact headcounts pay. A Double Cross is spent even if the ride fails."}</p>
   </section>`;
 }
 
 function escapeReveal(v: HeistView, n: number, wait: number): string {
-  const { plan, names, me, history, tasks, practice } = v;
+  const { plan, names, me, history, tasks } = v;
   const o = history.at(-1)!,
     final = plan.round === 5;
   const ranking = names
@@ -311,66 +295,14 @@ function escapeReveal(v: HeistView, n: number, wait: number): string {
       return `<div class="resultLine"><div class="outcome">${ride ? icon(ride) : "–"}<div><b>${name}${i === me ? " (you)" : ""}</b><br>${label}</div><strong>+${o.points[i]}</strong><b>${total} pts</b></div>${job}</div>`;
     })
     .join("");
-  const next = final
-    ? practice
-      ? "Practise again"
-      : "Rematch"
-    : "Start round " + (plan.round + 1);
+  const next = final ? "Rematch" : "Start round " + (plan.round + 1);
   return `<section class="report"><small>Round ${plan.round} / 5 · ${plan.event}</small>
   <div class="revealTitle">${art(8)}<h1>${headline}</h1></div>
   <div class="beats">${beats.map((line) => "<div>" + line + "</div>").join("")}</div>
   <div class="results">${results}</div>
   <p class="hint">${final ? "Total includes ◆ and agenda bonuses." : "Round points in yellow. Total in white. Anyone can advance."}</p>
-  ${n < 50 ? button("advance", wait ? "Results · " + wait + "s" : next, "primary", !practice && (wait || pending || !connected) ? "disabled" : "") : "<p>Room limit reached. Create a new room.</p>"}
-  ${practice ? button("open-0", "Back to Getaway", "link") : ""}</section>`;
-}
-
-// Untimed rehearsal shares the actual choice screen, agenda evaluator and scoreboard.
-let rehearsal: RoomTable;
-function startRehearsal(): void {
-  clearHeist();
-  rehearsal = {
-    edition: 4,
-    created: 105,
-    size: 4,
-    turn: 1,
-    players: { you: "Rookie", a: "Ari", b: "Bo", e: "Eli" },
-    seats: { 1: "you", 2: "a", 3: "b", 4: "e" },
-    starts: { 1: 100, 2: 200, 3: 300, 4: 401, 5: 500 },
-    ends: {},
-  };
-  deals.set("you", { 3: 0, 4: 3, 5: 4 });
-  deals.set("a", { 3: 1, 4: 1, 5: 5 });
-  deals.set("b", { 3: 2, 4: 2, 5: 7 });
-  deals.set("e", { 3: 3, 4: 3, 5: 9 });
-  go("drill");
-}
-function drill(): string {
-  return (
-    "<small>Getaway · Three simulated friends</small>" +
-    heistView(rehearsal, "you", 0, true)
-  );
-}
-function drillAction(action: string): void {
-  const n = rehearsal.turn!;
-  if (action === "advance") {
-    if (n === 5) return startRehearsal();
-    rehearsal.turn = n + 1;
-  } else if (action === "commit" && onlineChoice) {
-    const partners: Move[][] = [
-      [3, 3, 1],
-      [2, 1, 4],
-      [3, 2, 2],
-      [3, 3, 1],
-      [6, 3, 3],
-    ];
-    const [a, b, e] = partners[n - 1];
-    votes.set(n, { you: lockedMove(onlineChoice), a, b, e });
-    rehearsal.ends![n] = 1;
-  }
-  onlineChoice = null;
-  betray = false;
-  render();
+  ${n < 50 ? button("advance", wait ? "Results · " + wait + "s" : next, "primary", wait || pending || !connected ? "disabled" : "") : "<p>Room limit reached. Create a new room.</p>"}
+  </section>`;
 }
 function lockedMove(route: Route): Move {
   if (!betray) return route;

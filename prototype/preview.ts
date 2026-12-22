@@ -1,14 +1,8 @@
 // Riot Club · live and shared-phone games
 type Stage =
-  | "drill"
   | "room"
   | "shelf"
   | "details"
-  | "join"
-  | "lobby"
-  | "talk"
-  | "pick"
-  | "locked"
   | "reveal"
   | "scores"
   | "hands"
@@ -18,14 +12,9 @@ type Stage =
 const app = document.querySelector<HTMLElement>("#app")!;
 let stage: Stage = "shelf",
   featured = 0,
-  guest = false,
-  player = 2,
   round = 1;
-let selected: Route | null = null,
-  locked: Partial<Record<number, Route>> = {},
-  totals = crew.map(() => 0);
-let deadline = 0,
-  hands: Route[] = [],
+let totals: number[] = [];
+let hands: Route[] = [],
   handCount = 5;
 let picks: Route[] = [];
 let handMatch = 0;
@@ -161,7 +150,13 @@ function header(): string {
     `${logo}<span>Bad Company <em>Games</em></span>`,
     "brand",
   );
-  return `<header>${brand}${stage === "shelf" ? (onlineAvailable ? button("onlineJoin", icon("join") + " Join room", "join") : button("join", icon("join") + " Join demo", "join")) : button("shelf", icon("left") + " Shelf", "join")}</header>`;
+  const nav =
+    stage === "shelf"
+      ? portableGame
+        ? ""
+        : roomLink(false, icon("join") + " Join room", "join")
+      : button("shelf", icon("left") + " Shelf", "join");
+  return `<header>${brand}${nav}</header>`;
 }
 function meta(i: number): string {
   const g = games[i];
@@ -192,7 +187,7 @@ function visible(): number[] {
   );
 }
 function riot(ids: number[], live: boolean): string {
-  return `<section class="shelf">${ids.map((i) => button("open-" + i, `<span class="cover">${coverArt(i)}<span class="sticker">${games[i].mood}</span><strong>${games[i].name}</strong></span><span class="foot"><span>${meta(i)}${live ? `<span class="devices">${i === 0 && onlineAvailable ? "Multiplayer · 1 phone each" : "1 shared phone"}</span>` : ""}</span><span class="go">${icon("right")}</span></span>`, "box g" + i)).join("")}${live && ids.length > 1 ? button("random", icon("dice") + "Surprise me", "random") : ""}</section>`;
+  return `<section class="shelf">${ids.map((i) => button("open-" + i, `<span class="cover">${coverArt(i)}<span class="sticker">${games[i].mood}</span><strong>${games[i].name}</strong></span><span class="foot"><span>${meta(i)}${live ? `<span class="devices">${i === 0 && !portableGame ? "Multiplayer · 1 phone each" : "1 shared phone"}</span>` : ""}</span><span class="go">${icon("right")}</span></span>`, "box g" + i)).join("")}${live && ids.length > 1 ? button("random", icon("dice") + "Surprise me", "random") : ""}</section>`;
 }
 const playable = [0, 7, 8];
 function inPlay(): number[] {
@@ -210,89 +205,59 @@ function details(): string {
   const g = games[featured];
   if (!playable.includes(featured))
     return `<section class="details">${coverArt(featured)}<div><small>${g.mood} · Concept only</small><h1>${g.name}</h1>${meta(featured)}<p>${g.pitch}</p>${button("shelf", "Back to the shelf")}</div></section>`;
-  const online = featured === 0 && onlineAvailable;
-  const play =
-    featured !== 0
-      ? button("ready", "Set up game " + icon("right"))
-      : online
-        ? button("onlineHost", "Host a room " + icon("right")) +
-          button("onlineJoin", "Join with a code", "link") +
-          button("hands", "Classic · One phone and hand signals", "link")
-        : button("hands", "Play with hand signals") +
-          button("host", "Simulate a room", "link");
+  const online = featured === 0 && !portableGame;
+  const startLabel = "Start game " + icon("right");
+  const play = online
+    ? roomLink(true, startLabel, "primary startGame") +
+      roomLink(false, "Join room", "link enterCode")
+    : button(
+        featured === 0 ? "hands" : "ready",
+        startLabel,
+        "primary startGame",
+      );
+  const intro = online
+    ? "Host a room. Friends scan your QR code to join."
+    : featured === 0
+      ? "Everyone shows their choice with fingers. One phone keeps score."
+      : featured === 7
+        ? "Two teams. Help your teammate guess the card on their forehead."
+        : "Ask yes or no questions to guess the card on your forehead.";
   return `<section class="details playable">
     <div class="gameIntro">${coverArt(featured)}<div><small>${online ? "Multiplayer · 1 phone each" : "1 shared phone"}</small><h1>${g.name}</h1>${meta(featured)}</div></div>
-    <div>${tutorial(featured)}${featured === 0 ? button("rehearse", "Practise all 5 rounds · Solo", "tryGame") : ""}${play}</div>
+    <div class="gameBody"><p class="introLine">${intro}</p>${play}${tutorial(featured)}</div>
   </section>`;
-}
-const code = "HEIST5";
-function join(): string {
-  return `<small>Getaway · Guest</small><h1>Join a room</h1><p>Try the sample code <b>${code}</b> or simulate a scan.</p><form id="code"><input id="pin" aria-label="Room code" placeholder="Room code" maxlength="6" autocomplete="off" autocapitalize="characters"><p role="alert" id="error"></p><button class="primary">Join as Ari ${icon("right")}</button></form>${button("scan", "Simulate QR scan", "link")}`;
-}
-function lobby(): string {
-  return `<small>Getaway · Room ${code}</small><h1>The usual suspects</h1><div class="lobby"><div class="ticket"><img src="assets/room.svg" alt="Sample QR code containing HEIST5"><strong>${code}</strong>${button("join", "Try guest join", "link")}</div><div class="crew">${crew.map((name, i) => `<div><span class="avatar a${i}">${name[0]}</span>${name}<small>${i === player ? "You" : "Sim"}${i === 2 ? " · Host" : ""}</small></div>`).join("")}</div></div><p>QR contains the code only. Four simulated players, one local preview.</p>${tutorial(0)}${button("talk", guest ? "Simulate host starting" : "Start the heist " + icon("right"))}`;
 }
 const roundTag = (): string =>
   `<small>Getaway &nbsp; / &nbsp; Round ${round} of 5</small>`;
-function routes(interactive: boolean): string {
+function routes(): string {
   return `<div class="routes">${offers(twistId())
     .map((r, i) => {
-      const text = `<span class="symbol">${stage === "hands" ? i + 1 : icon(i + 1)}</span><span><b>${r.name}</b><span>${r.seats ? "Exactly " + r.seats : "Any number"}</span></span><strong>+${r.points}${i === 3 && round === 5 ? " / 3" : ""}</strong>`;
-      return interactive
-        ? button(
-            "route-" + (i + 1),
-            text,
-            "route",
-            `aria-pressed="${selected === i + 1}"`,
-          )
-        : `<div class="route">${text}</div>`;
+      const text = `<span class="symbol">${i + 1}</span><span><b>${r.name}</b><span>${r.seats ? "Exactly " + r.seats : "Any number"}</span></span><strong>+${r.points}${i === 3 && round === 5 ? " / 3" : ""}</strong>`;
+      return `<div class="route">${text}</div>`;
     })
     .join("")}</div>`;
 }
-function talk(): string {
-  return `${roundTag()}<h1>${twists[twistId() - 1][0]}</h1><p>${twists[twistId() - 1][1]} ${round === 1 ? "Most points after five escapes wins." : ""}</p>${routes(false)}<div class="prompt"><strong id="time">${timeLabel()}</strong><div><b>Make a deal out loud.</b><br>${plans[twistId() - 1]}</div></div>${button("pick", "Choose in secret " + icon("lock"))}`;
-}
-function privateView(): string {
-  const other = player === 2 ? 0 : 2;
-  const swap = button(
-    "swap",
-    "View as " + crew[other] + " · simulation",
-    "link",
-  );
-  const tag =
-    roundTag() +
-    `<p class="private">${icon("lock")} ${crew[player]}’s phone · Private</p>`;
-  if (locked[player])
-    return `${tag}<div class="sealed">${art(7)}<h1>Lips sealed.</h1><p>Phone down. Give them your most trustworthy face.</p></div>${button("reveal", "Reveal together " + icon("right"))}${swap}`;
-  return `${tag}<h1>What’s the real plan?</h1><p>${round === 1 ? (player === 2 ? "You promised Ari and Bo the van. Pick the bike to betray them." : "Bo and Cleo promised to join you in the van. Do you trust them?") : twists[twistId() - 1][1]}</p>${routes(true)}<p class="hint">Points per person. Wrong headcount pays zero.</p>${button("lock", icon("lock") + " Lock " + (selected ? offers(twistId())[selected - 1].name : "choice"), "primary", selected ? "" : "disabled")}${swap}`;
-}
 function result(): string {
   const points = score(twistId(), picks);
-  const original = !hands.length && round === 1 && picks.join() === "3,3,1,4,1";
-  const title = original
-    ? "Dev walks away."
-    : points.every((p) => p === 0)
-      ? "Nobody got away."
+  const title = points.every((p) => p === 0)
+    ? "Nobody got away."
+    : points.every(Boolean)
+      ? "A clean getaway!"
+      : "Collateral damage.";
+  const story =
+    picks.filter((p) => p === 1).length > offers(twistId())[0].seats!
+      ? "One bike. Several owners. A brief but passionate custody battle."
       : points.every(Boolean)
-        ? "A clean getaway!"
-        : "Collateral damage.";
-  const story = original
-    ? "Cleo ditched the van. Eli brought one helmet. Dev brought sensible shoes."
-    : !hands.length && round === 1 && picks[2] === 3 && picks[0] === 3
-      ? "Cleo kept the promise. The van scores 4 each. Eli gets the bike."
-      : picks.filter((p) => p === 1).length > offers(twistId())[0].seats!
-        ? "One bike. Several owners. A brief but passionate custody battle."
-        : points.every(Boolean)
-          ? "Everyone made it. This is highly suspicious."
-          : picks.includes(4)
-            ? "The walkers have requested a moment of smug silence."
-            : "Those who got caught can split the cab fare.";
+        ? "Everyone made it. This is highly suspicious."
+        : picks.includes(4)
+          ? "The walkers have requested a moment of smug silence."
+          : "Those who got caught can split the cab fare.";
   return `<div class="revealTitle">${art(8)}<div>${roundTag()}<h1>${title}</h1></div></div><p>${story}</p><div class="results">${offers(
     twistId(),
   )
     .map((r, i) => {
       const names = picks.flatMap((p, j) =>
-        p === i + 1 ? [hands.length ? "P" + (j + 1) : crew[j]] : [],
+        p === i + 1 ? ["P" + (j + 1)] : [],
       );
       if (!names.length) return "";
       const n = points[picks.indexOf((i + 1) as Route)];
@@ -300,13 +265,13 @@ function result(): string {
     })
     .join(
       "",
-    )}</div><p class="hint">Points each · ${hands.length ? "Hand signals" : crew[player] + " scored " + points[player]}</p>${button("scores", "See scores " + icon("right"))}${button("retry", hands.length ? "Correct signals" : "Try another choice", "link")}`;
+    )}</div><p class="hint">Points per player</p>${button("scores", "See scores " + icon("right"))}${button("retry", "Correct choices", "link")}`;
 }
 function scores(): string {
   const points = score(twistId(), picks);
   const ranking = points
     .map((n, i) => ({
-      name: hands.length ? "Player " + (i + 1) : crew[i],
+      name: "Player " + (i + 1),
       n,
       total: totals[i] + n,
     }))
@@ -315,16 +280,8 @@ function scores(): string {
   return `${roundTag()}<h1>${round === 5 ? (leaders.length > 1 ? "Shared glory!" : leaders[0].name + " wins!") : "The loot"}</h1><div class="ranking">${ranking.map((r) => `<div><b>${r.name}</b><span>+${r.n}</span><strong>${r.total} pts</strong></div>`).join("")}</div>${round < 5 ? button("next", "Round " + (round + 1) + " " + icon("right")) : ""}${button("rematch", "Rematch · Shuffle twists", round === 5 ? "primary" : "link")}`;
 }
 function onePhone(): string {
-  return `${roundTag()}<h1>${twists[twistId() - 1][0]}</h1>${round === 1 ? `<label>Players <select id="count">${[4, 5, 6, 7, 8].map((n) => `<option ${handCount === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<p>${twists[twistId() - 1][1]} Make deals for 45 seconds. On three, all show 1–4 fingers together.</p><p class="dare">${icebreaker(twistId(), "P" + (((handMatch * 5 + round - 1) % handCount) + 1))}</p>${routes(false)}<p>Each number picks a route, even when seats change. Enter fingers clockwise from the same seat.</p><div class="signals">${Array.from({ length: handCount }, (_, i) => `<label>P${i + 1} <select data-hand="${i}"><option value="">–</option>${[1, 2, 3, 4].map((n) => `<option ${hands[i] === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>`).join("")}</div>${button("count", "Score signals", "primary", hands.filter(Boolean).length === handCount ? "" : "disabled")}${rulesHelp()}`;
+  return `${roundTag()}<h1>${twists[twistId() - 1][0]}</h1>${round === 1 ? `<label>Players <select id="count">${[4, 5, 6, 7, 8].map((n) => `<option ${handCount === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<p>${twists[twistId() - 1][1]} Make deals for 45 seconds. On three, all show 1–4 fingers together.</p><p class="dare">${icebreaker(twistId(), "P" + (((handMatch * 5 + round - 1) % handCount) + 1))}</p>${routes()}<p>One person enters each player’s number below. Go clockwise, starting with the same person every round.</p><div class="signals">${Array.from({ length: handCount }, (_, i) => `<label>P${i + 1} <select data-hand="${i}"><option value="">–</option>${[1, 2, 3, 4].map((n) => `<option ${hands[i] === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>`).join("")}</div>${button("count", "Score round", "primary", hands.filter(Boolean).length === handCount ? "" : "disabled")}${rulesHelp()}`;
 }
-function timeLabel(): string {
-  const s = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-  return s ? "0:" + String(s).padStart(2, "0") : "Pick!";
-}
-setInterval(() => {
-  const timer = document.getElementById("time");
-  if (timer) timer.textContent = timeLabel();
-}, 500);
 function render(focus = true): void {
   const keepHelp = !focus && app.querySelector(".help[open]");
   document.body.classList.toggle("playing", stage === "card");
@@ -332,15 +289,9 @@ function render(focus = true): void {
     ready,
     card,
     recap,
-    drill,
     room: onlineRoom,
     shelf,
     details,
-    join,
-    lobby,
-    talk,
-    pick: privateView,
-    locked: privateView,
     reveal: result,
     scores,
     hands: onePhone,
@@ -356,38 +307,19 @@ function render(focus = true): void {
 }
 function go(page: Stage): void {
   stage = page;
-  if (stage === "talk") deadline = Date.now() + 45000;
+  guidePage = 0;
   render();
 }
 function clearRound(): void {
-  locked = {};
-  selected = null;
   picks = [];
   hands = [];
 }
-function start(asGuest = false): void {
-  order = heistOrder(0, 0);
-  guest = asGuest;
-  player = guest ? 0 : 2;
+function resetClassic(): void {
+  order = heistOrder(handMatch, 0);
   round = 1;
   totals = Array(8).fill(0);
   clearRound();
 }
-document.addEventListener("submit", (e) => {
-  if ((e.target as HTMLElement).id !== "code") return;
-  e.preventDefault();
-  if (
-    document
-      .querySelector<HTMLInputElement>("#pin")!
-      .value.trim()
-      .toUpperCase() !== code
-  ) {
-    document.getElementById("error")!.textContent = "Unknown room. Use HEIST5.";
-    return;
-  }
-  start(true);
-  go("lobby");
-});
 document.addEventListener("change", (e) => {
   const target = e.target as HTMLSelectElement;
   if (target.id === "guessers") {
@@ -513,8 +445,6 @@ document.addEventListener("click", (event) => {
       showForm(false, rememberedCode());
       void enterRoom("", rememberedCode(), false);
       return;
-    case "rehearse":
-      return startRehearsal();
     case "ride":
       if (onlineChoice !== Number(n)) betray = false;
       onlineChoice = Number(n) as Route;
@@ -532,21 +462,12 @@ document.addEventListener("click", (event) => {
       return;
     case "advance":
     case "commit":
-      if (stage === "drill") return drillAction(action);
-      return onlineAction(action);
     case "launch":
     case "copy":
     case "close":
       return onlineAction(action);
-    case "again":
-    case "demo": {
-      const answer = el.closest<HTMLElement>(".answer");
-      if (!answer) return;
-      example = action === "again" ? "" : (n as LessonAnswer);
-      answer.innerHTML = sampleTurn(stage === "details" ? featured : 0);
-      if (event.detail === 0) answer.querySelector("button")?.focus();
-      return;
-    }
+    case "guide":
+      return changeGuide(n);
     case "ready":
       match = newMatch(
         featured === 7 ? "loud" : "bin",
@@ -581,84 +502,34 @@ document.addEventListener("click", (event) => {
       filters.fill("");
       return go("shelf");
     case "shelf":
-      if (stage === "drill") clearHeist();
       if (stage === "room") exitRoom();
-      start();
       return go("shelf");
     case "open":
-      if (stage === "drill") clearHeist();
-      example = "";
       featured = +n;
       return go("details");
     case "random": {
-      example = "";
       const ids = inPlay();
       featured = ids[Math.floor(Math.random() * ids.length)];
       return go("details");
     }
-    case "host":
-      start();
-      return go("lobby");
-    case "scan":
-      start(true);
-      return go("lobby");
     case "hands":
       handMatch = 0;
-      start();
+      resetClassic();
       return go("hands");
-    case "route":
-      selected = +n as Route;
-      document
-        .querySelectorAll(".routes button")
-        .forEach((b) => b.setAttribute("aria-pressed", String(b === el)));
-      const submit =
-        document.querySelector<HTMLButtonElement>('[data-do="lock"]')!;
-      submit.disabled = false;
-      submit.innerHTML =
-        icon("lock") + " Lock " + offers(twistId())[selected - 1].name;
-      return;
-    case "swap":
-      player = player === 2 ? 0 : 2;
-      selected = null;
-      return go(locked[player] ? "locked" : "pick");
-    case "lock":
-      if (selected) locked[player] = selected;
-      selected = null;
-      return go("locked");
-    case "reveal":
-      picks = scripted[twistId() - 1].map((p, i) => locked[i] ?? p);
-      return go("reveal");
     case "count":
       picks = [...hands];
       return go("reveal");
     case "retry":
-      if (hands.length) return go("hands");
-      clearRound();
-      return go("pick");
-    case "next": {
-      const offline = hands.length > 0;
+      return go("hands");
+    case "next":
       score(twistId(), picks).forEach((value, i) => (totals[i] += value));
       round++;
       clearRound();
-      return go(offline ? "hands" : "talk");
-    }
-    case "rematch": {
-      const offline = hands.length > 0;
-      const previous = order;
-      start(guest);
-      if (offline) {
-        handMatch++;
-        order = heistOrder(handMatch, 0);
-        return go("hands");
-      }
-      const middle = shuffled([2, 3, 4]);
-      if (middle[0] === previous[1]) middle.push(middle.shift()!);
-      order = [1, ...middle, 5];
-      return go("talk");
-    }
-    case "talk":
-    case "join":
-    case "pick":
+      return go("hands");
+    case "rematch":
+      handMatch++;
+      resetClassic();
+      return go("hands");
     case "scores":
       return go(action);
   }

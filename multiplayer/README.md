@@ -1,10 +1,10 @@
 # Getaway rooms
 
-Firebase Hosting serves the game. The online module loads only for Getaway room requests on the two production origins. The standalone file and local preview remain offline simulations. For real play, use [the hosted game](https://bad-company-games.web.app/). The other two games use one shared phone.
+Firebase Hosting serves the game. The online module loads only for Getaway room requests on the two production origins. The local preview links to [the hosted game](https://bad-company-games.web.app/) with `#host` and `#join` for setup. The downloadable HTML runs a shared-phone version offline. The other two games use one shared phone.
 
 ## Version compatibility
 
-Refresh all phones and create a new room for the v0.4.0 full heist. Existing legacy seats can finish a previous game with classic payouts. New admissions require edition 4 and a private deal. The standalone rehearsal runs without a database connection.
+Refresh all phones and create a new room for the v0.4.0 full heist. Existing legacy seats can finish a previous game with classic payouts. New admissions require edition 4 and a private deal. The visual guide uses fixed examples and never submits a move.
 
 ## Private deals
 

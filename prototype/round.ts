@@ -1,7 +1,6 @@
 // Round numbers track progress. Twist IDs determine vehicles and payouts.
 type Route = 1 | 2 | 3 | 4;
 type Offer = { name: string; seats: number | null; points: number };
-const crew = ["Ari", "Bo", "Cleo", "Dev", "Eli"];
 const twists = [
   [
     "The usual suspects",
@@ -52,20 +51,6 @@ function icebreaker(twist: number, name: string): string {
   return name + ", " + prompts[twist - 1];
 }
 
-const plans = [
-  "Ari, Bo and Cleo agree on the van. Dev promises to walk. Eli called the bike.",
-  "Ari wants four in the sidecar. Bo is asking who gets to breathe.",
-  "Eli wants the bike again. Everyone suddenly loves a long walk.",
-  "Ari offers Bo the front seat. Cleo says there’s room in the boot.",
-  "Dev wants everyone off the bike. Eli is suspiciously quiet.",
-];
-const scripted: Route[][] = [
-  [3, 3, 1, 4, 1],
-  [2, 2, 2, 2, 1],
-  [3, 3, 3, 4, 1],
-  [3, 3, 1, 2, 2],
-  [2, 2, 4, 4, 4],
-];
 function offers(twist: number): Offer[] {
   const bike: Offer = { name: "Motorbike", seats: 1, points: 5 };
   const sidecar: Offer = { name: "Sidecar", seats: 2, points: 3 };

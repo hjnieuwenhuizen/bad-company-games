@@ -1,4 +1,10 @@
-// The portable HTML file and local design preview never open production rooms.
+// Keep the offline file self-contained. Local previews hand room setup to the HTTPS site.
+const portableGame = location.protocol === "file:";
+function roomLink(host: boolean, label: string, cls: string): string {
+  if (onlineAvailable)
+    return button(host ? "onlineHost" : "onlineJoin", label, cls);
+  return `<a class="${cls}" href="https://bad-company-games.web.app/#${host ? "host" : "join"}">${label}</a>`;
+}
 type RoomClient = typeof import("../multiplayer/client.ts");
 type RoomSession = import("../multiplayer/client.ts").Session;
 type RoomTable = import("../multiplayer/protocol.ts").Table;
@@ -41,7 +47,6 @@ function remember(value: string): void {
   }
 }
 function showForm(host: boolean, code = ""): void {
-  example = "";
   isCreator = host;
   invitation = code;
   roomError = "";
@@ -52,12 +57,12 @@ function inviteUrl(code: string): string {
   return location.origin + "/#room=" + code;
 }
 function roomForm(): string {
-  return `<small>Getaway · Online multiplayer</small><h1>${isCreator ? "Start a heist" : "Join the crew"}</h1>
- <p>4–8 players. Everyone needs their own phone and an internet connection.</p>
+  return `<small>Getaway · Online multiplayer</small><h1>${isCreator ? "Host Getaway" : "Join the crew"}</h1>
+ <p>${isCreator ? "Choose a nickname to get your QR code. Have 3–7 friends scan it on their phones." : "Enter your nickname to join. Keep this phone with you for your secret choices."}</p>
  <form id="room-form">${isCreator ? "" : `<label>Room code<input id="room-key" placeholder="8 characters" maxlength="9" autocapitalize="characters" autocomplete="off" value="${invitation}" required></label>`}
  <label>Your nickname<input id="alias" placeholder="e.g. Pickles" maxlength="16" autocomplete="off" required></label>
  <p class="hint">Use a nickname, not personal details. Room access expires after two hours.</p>
- <button class="primary" ${joining ? "disabled" : ""}>${joining ? "Connecting…" : isCreator ? "Create room" : "Join room"}</button></form>
+ <button class="primary" ${joining ? "disabled" : ""}>${joining ? "Connecting…" : isCreator ? "Create room &amp; show QR" : "Join room"}</button></form>
  <p id="notice" role="alert">${roomError}</p>${!isCreator && rememberedCode() && !joining ? button("resume", "Resume " + rememberedCode(), "link") : ""}`;
 }
 function exitRoom(forget = false, preserveHash = false): void {
@@ -160,7 +165,7 @@ async function enterRoom(
     if (generation !== viewerGeneration) return;
     notifyRoom(
       !navigator.onLine
-        ? "You’re offline. Reconnect or play with hand signals."
+        ? "You’re offline. Reconnect to join a room."
         : create
           ? "Couldn’t create a room. Check your connection and wait a few seconds before retrying."
           : !name
@@ -465,6 +470,11 @@ function onlineAction(action: string): void {
 }
 function bootRoom(): void {
   if (!onlineAvailable) return;
+  if (location.hash === "#host" || location.hash === "#join") {
+    const host = location.hash === "#host";
+    history.replaceState(null, "", location.pathname);
+    return showForm(host);
+  }
   const code = new URLSearchParams(location.hash.slice(1))
     .get("room")
     ?.toUpperCase();
@@ -475,7 +485,12 @@ function bootRoom(): void {
 window.addEventListener("hashchange", () => {
   if (!onlineAvailable) return;
   if (room || joining) exitRoom(false, true);
-  if (location.hash.startsWith("#room=")) bootRoom();
+  if (
+    location.hash.startsWith("#room=") ||
+    location.hash === "#host" ||
+    location.hash === "#join"
+  )
+    bootRoom();
   else go("shelf");
 });
 document.addEventListener("submit", (event) => {

@@ -4,18 +4,24 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { JSDOM } from "jsdom";
 
-function session(t, invite = false) {
-  const file = invite ? "hosting/app.js" : "Riot-Club.html";
+const site = "https://bad-company-games.web.app/";
+function session(t, url = "file:///Riot-Club.html") {
+  const portable = url.startsWith("file:");
+  const file = portable
+    ? "Riot-Club.html"
+    : url.startsWith(site)
+      ? "hosting/app.js"
+      : "A.html";
   const source = readFileSync(
     new URL("./dist/" + file, import.meta.url),
     "utf8",
   );
   const dom = new JSDOM(
-    invite ? `<div id="app"></div><script>${source}</script>` : source,
+    file === "hosting/app.js"
+      ? `<div id="app"></div><script>${source}</script>`
+      : source,
     {
-      url: invite
-        ? "https://bad-company-games.web.app/#room=FRESH234"
-        : "file:///Riot-Club.html",
+      url,
       runScripts: "dangerously",
       beforeParse(window) {
         window.scrollTo = () => {};
@@ -35,58 +41,96 @@ function session(t, invite = false) {
   return { d, click, has, run: (code) => w.eval(code) };
 }
 
-test("every playable title teaches a turn before play without using a real card", (t) => {
-  const { d, click, has, run } = session(t);
+test("the main action always starts setup, with an optional illustrated guide below", (t) => {
+  const { d, click, has, run } = session(t, site);
   const count = run("deck.length");
   for (const id of run("Array.from(playable)")) {
     click("open-" + id);
-    assert.equal(d.querySelectorAll(".steps li").length, 3);
-    has("How to play");
-    has("Practice · No points");
-    if (id === 0) {
-      click("demo-bike");
-      has("Everyone gets zero");
-      click("again");
-      click("demo-van");
-      has("+4 each");
-    } else if (id === 7) {
-      click("demo-blender");
-      has("lawn mower");
-      click("again");
-      click("demo-mower");
-      has("Got it!");
-    } else {
-      assert.equal(id, 8, "Add a practice scenario for the new game");
-      click("demo-open");
-      has("yes or no");
-      click("demo-alive");
-      click("demo-sock");
-      has("Got it!");
+    assert.doesNotMatch(
+      d.querySelector("#app").textContent,
+      /simulate|practice|practise|hand signals|rehearse/i,
+    );
+    const start = d.querySelector(".gameBody .primary");
+    assert.equal(start.textContent.trim(), "Start game");
+    assert.ok(
+      start.compareDocumentPosition(d.querySelector(".guide")) &
+        d.defaultView.Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    assert.ok(d.querySelector('[data-do="guide-prev"]').disabled);
+    const pages = id === 0 ? 6 : 3;
+    for (let i = 1; i <= pages; i++) {
+      has("Step " + i + " of " + pages);
+      assert.ok(d.querySelector(".picture > *"));
+      assert.ok(d.querySelector(".slide p").textContent.length > 0);
+      assert.equal(d.querySelector(".slide button"), null);
+      if (i === pages) has("Read again");
+      click("guide-next");
     }
+    has("Step 1 of");
+    click("guide-next");
+    click("guide-prev");
+    has("Step 1 of");
+    assert.equal(run("deck.length"), count);
+    assert.equal(run("match.endAt"), 0);
+    start.click();
+    if (id === 0) {
+      has("Create room & show QR");
+      assert.equal(d.querySelector("#room-key"), null);
+    } else assert.ok(d.querySelector('[data-do="begin"]'));
     click("shelf");
   }
-  assert.equal(run("deck.length"), count);
-  assert.equal(run("match.endAt"), 0);
-  assert.equal(run("match.scores[0]"), 0);
+  click("onlineJoin");
+  assert.ok(d.querySelector("#room-key"));
 });
 
-test("QR guests practise in the lobby, keep their answer through updates and get real choices on start", (t) => {
-  const { d, click, has, run } = session(t, true);
+test("local preview opens real setup and preserves the distinction between host and guest", (t) => {
+  const { d, click, has } = session(t, "http://127.0.0.1:4377/?variant=A");
+  has("Multiplayer · 1 phone each");
+  click("open-0");
+  for (const [cls, hash] of [
+    ["startGame", "host"],
+    ["enterCode", "join"],
+  ]) {
+    const url = d.querySelector("." + cls).href;
+    assert.equal(url, site + "#" + hash);
+    const view = session(t, url);
+    assert.ok(view.d.querySelector("#alias"));
+    assert.equal(!!view.d.querySelector("#room-key"), hash === "join");
+  }
+});
+
+test("the offline download teaches the real shared-phone game", (t) => {
+  const { d, click, has } = session(t);
+  click("open-0");
+  has("1 shared phone");
+  assert.equal(d.querySelector(".enterCode"), null);
+  click("guide-next");
+  has("Hold up three for the van");
+  assert.equal(d.querySelectorAll(".fingerKey span").length, 4);
+  click("guide-next");
+  click("guide-next");
+  has("Step 4 of 4");
+  click("hands");
+  has("Score round");
+});
+
+test("QR guests keep their guide step on lobby updates and get real choices on start", (t) => {
+  const { d, click, has, run } = session(t, site + "#room=FRESH234");
   assert.equal(d.querySelector("#room-key").value, "FRESH234");
   run(`room = {uid:"b", code:"FRESH234", now:()=>1000};
        table = {created:100, size:4, players:{a:"A",b:"B",c:"C",d:"D"},seats:{1:"a",2:"b",3:"c",4:"d"}};
        connected = true; render();`);
   has("How to play");
+  click("guide-next");
   has("60 seconds");
-  click("demo-van");
   run("render(false)");
-  has("Perfect fit!");
+  has("Lock your ride in secret");
   assert.equal(run("onlineChoice"), null);
   run("room.uid='a'; render(false)");
   has("Assemble the crew");
   has("How to play");
   run("table.turn=1; table.starts={1:1000}; render()");
-  assert.equal(d.querySelector(".sample"), null);
+  assert.equal(d.querySelector(".guide"), null);
   assert.ok(d.querySelector('[data-do="commit"]').disabled);
   d.querySelector(".help").open = true;
   click("ride-3");
@@ -204,51 +248,32 @@ test("rematches give every group fresh twists and honour the advertised payouts"
   assert.deepEqual([...run("score(5,[2,2,4,null])")], [6, 6, 3, 0]);
 });
 
-test("untimed heist teaches betrayal, police, diamond theft and final bonuses without sharing state", (t) => {
-  const { click, has, d, run } = session(t);
+test("the Getaway examples show real choices and payouts without locking a ride", (t) => {
+  const { d, click, has, run } = session(t, site);
   click("open-0");
-  click("rehearse");
-  const lock = (ride, cross = false) => {
-    click("ride-" + ride);
-    if (cross) click("betray");
-    click("commit");
-  };
-  has("Secret agenda");
-  has("Split the loot");
-  assert.equal(d.querySelector('[data-do="betray"]'), null);
-  lock(3);
-  has("Clean getaway");
-  click("advance");
-  has("Double Cross");
-  click("ride-2");
-  click("betray");
-  click("ride-1");
-  assert.equal(run("betray"), false);
-  lock(2, true);
-  has("sold out Ari");
-  click("advance");
-  has("Only you know");
-  has("Double Cross spent");
-  lock(1);
-  has("Police raided");
-  click("advance");
-  has("Free Double Cross");
-  has("Ari holds the diamond");
-  lock(3, true);
-  has("lost the diamond to Rookie");
-  click("advance");
-  has("Last Flight Out");
-  lock(4);
-  has("◆ +5");
-  has("Total includes");
-  click("advance");
-  has("Split the loot");
-  click("shelf");
+  click("guide-next");
+  assert.equal(d.querySelectorAll(".screenCut .route").length, 4);
+  assert.equal(d.querySelector(".chosen b").textContent, "Van");
+  has("Lock Van");
+  const points = () =>
+    Array.from(d.querySelectorAll(".receipt .earned,.receipt .busted"), (el) =>
+      Number(el.textContent),
+    );
+  click("guide-next");
+  assert.deepEqual(points(), [4, 0, 0]);
+  click("guide-next");
+  assert.deepEqual(points(), [4, 4, 4, 0, 0, 7, 4, 0, 0]);
+  click("guide-next");
+  has("Police tip");
+  click("guide-next");
+  has("Steal the diamond");
+  assert.equal(run("onlineChoice"), null);
   assert.equal(run("deals.size + votes.size"), 0);
+  assert.equal(run("betray"), false);
 });
 
 test("a reconnect reconstructs a spent cross, tip and holder from revealed information", async (t) => {
-  const { click, has, d, run } = session(t, true);
+  const { click, has, d, run } = session(t, site + "#room=FRESH234");
   run(`room = {uid:"b", code:"FRESH234", now:()=>1000, ownDraws:async()=>({3:1,4:0,5:4}),
     read:async n=>n===2?{a:2,b:6,c:4,d:4}:{a:1,b:4,c:2,d:2},
     revealedDraw:async(id,n)=> {if(n>3)throw Error("unrevealed");return 1}};

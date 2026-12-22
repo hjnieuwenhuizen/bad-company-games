@@ -74,7 +74,6 @@ const assets = [
   "bangers.woff2",
   "dm-sans.woff2",
   "bold.woff2",
-  "room.svg",
   "riot.webp",
   "forehead.webp",
 ];
@@ -130,8 +129,11 @@ if (!process.argv.includes("--files-only")) {
     const url = new URL(req.url, "http://127.0.0.1");
     const path = url.pathname;
     if (path === "/" || path === "/A.html") {
-      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-      res.end(page);
+      res.writeHead(200, {
+        "Cache-Control": "no-store",
+        "Content-Type": "text/html; charset=utf-8",
+      });
+      res.end(read("dist/A.html"));
     } else if (/^\/assets\/[\w-]+\.(webp|woff2|svg)$/.test(path)) {
       try {
         const asset = readFileSync("." + path);

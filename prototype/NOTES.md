@@ -1,12 +1,12 @@
-# Riot Club · One-phone playtest
+# Riot Club · Playtest
 
-**Direction A selected.** Riot Club uses comic covers, large tap targets and short practice turns. The two other visual studies have been retired. The [art notes](ART.md) include the original prompts. Fonts and licenses live in assets.
+**Direction A selected.** Riot Club uses comic covers, large tap targets and illustrated guides. The two other visual studies have been retired. The [art notes](ART.md) include the original prompts. Fonts and licenses live in assets.
 
-Run `npm ci` and then `node prototype/preview.mjs` with Node 24, then open [the local shelf](http://127.0.0.1:4377/). The server listens on this computer only. For a single portable file, run `node prototype/preview.mjs --files-only` and copy `prototype/dist/Riot-Club.html` to a device that opens local HTML in a JavaScript-enabled browser. File preview apps may only display a static page. Playing requires no app install, camera, microphone or motion permission required.
+Run `npm ci` and then `node prototype/preview.mjs` with Node 24, then open [the local shelf](http://127.0.0.1:4377/). The server listens on this computer only. For a single portable file, run `node prototype/preview.mjs --files-only` and copy `prototype/dist/Riot-Club.html` to a device that opens local HTML in a JavaScript-enabled browser. File preview apps may only display a static page. Playing requires no app install, camera, microphone or motion permission.
 
 ## Tonight’s three games
 
-Each playable title opens with **How to play** and a practice turn. Tap a choice for immediate feedback. Getaway also teaches the game in the lobby, including when you enter by QR. Practice never scores or consumes a card. Returning groups can go straight to play. Surprise me chooses only from playable games matching the filters.
+Tap **Start game** to open setup. Use **Next** and **Back** in the illustrated guide below it to learn a turn. Surprise me chooses only from playable games matching the filters.
 
 ### Loud & Wrong · 4–10 players · two teams
 
@@ -24,18 +24,11 @@ Pick the player count. Hold the screen facing out and have a friend reveal the c
 
 Both forehead games share 160 cards mixed from animals, objects, characters and food. Every block of four includes one from each category. Passed cards stay out. After 160 draws the pack reshuffles. Switching games and rematching preserve the deck. Reloading starts a new session.
 
-### Getaway · 4–8 players · multiplayer or hand signals
+### Getaway · 4–8 players
 
-On the [live site](https://bad-company-games.web.app/), choose Host a room. Each guest joins on a separate phone by scanning the QR code or entering the code. Use **Practise all 5 rounds · Solo** to learn the [full heist](../games/getaway.md) at your own pace against three scripted players. QR rooms introduce agendas, Double Cross, police tips, diamond theft and a double-payout finale. Each player locks privately within 60 seconds. Anyone can check **How to play** without leaving the round. The timer continues. See [room behaviour](../multiplayer/README.md).
+**Online · one phone each.** Start game opens the host form on the [live site](https://bad-company-games.web.app/). Choose a nickname and tap **Create room & show QR**. Friends scan the QR or choose **Join room** and enter the code. Each player can read the visual guide in the lobby. Tap **Start Getaway** when everyone has joined. Each round gives you 60 seconds to agree out loud and lock a private pick. Read the [rules](../games/getaway.md) and [room behaviour](../multiplayer/README.md).
 
-#### Offline simulation only
-
-1. Filter to 5 players, Bluffing, ≤10 minutes. Open Getaway. Host as Cleo or try guest join as Ari with **HEIST5**. The QR encodes only those characters. The scan button simulates guest entry. The public lobby labels the four scripted seats.
-2. Start. Read the payouts aloud and make deals. The 45-second cue is skippable for review. Make a private choice as Cleo. Lock the bike. Switch to Ari before revealing and lock the van. An untouched seat follows its script.
-3. Reveal together. Ari and Bo are short one, Cleo and Eli are one over. Dev gets 1. Retry with Cleo in the van and Ari still there. The van earns 4 each, Eli earns 5 and Dev gets 1. Changing perspective never shows the previous seat’s lock.
-4. Continue through the five twists, including the empty-bike bonus, then rematch. Or choose **Play with hand signals** on the Getaway page to score an actual table of 4–8 using the published rules. Follow the same clockwise order throughout. The simulation shuffles the three middle twists. Classic hand-signal rematches rotate in [new twists](../games/getaway.md#classic-rematches). The opener and the ferry stay in place.
-
-The offline demo has fixed seats. The hand-signals path supports real groups. Returning to the shelf discards game scores. The other six titles open pitches. The earlier [architecture proposal](ARCHITECTURE.md) records alternatives.
+**Offline download · one shared phone.** Open Riot-Club.html from the release, choose Getaway and tap **Start game**. Read the twist, make deals, count down together and show 1–4 fingers for the route you chose. One player records everyone's number clockwise in the same order each round. The phone scores all five escapes. Rematches rotate the [middle rounds](../games/getaway.md#classic-rematches). Going back to the shelf discards scores.
 
 ## Which game earns a second round?
 

@@ -11,9 +11,11 @@ and the phones deal the secrets. The arguments happen in person.
 
 [**Play Riot Club**](https://bad-company-games.web.app/) · [Riot Club instructions](prototype/NOTES.md) · [Play Getaway without the app](games/getaway.md)
 
-## Learn by playing
+## How to start
 
-Every playable game opens with three steps and an interactive practice turn. Getaway guests can practise in the lobby while the crew joins. Choose **Practise all 5 rounds · Solo** in Getaway for a guided heist. Practice uses no live seats and has no timer.
+Choose a game and tap **Start game**. For Getaway, enter a nickname and tap **Create room & show QR**. Each friend scans with their phone or enters the code under **Join room**. Tap **Start Getaway** when everyone is in.
+
+Each game has a visual **How to play** guide below the start button. In Getaway the first three panels explain a turn. The remaining panels cover Double Cross, police and the diamond. The guide is also in the lobby.
 
 Read the [Getaway balance results](games/getaway-balance.md). Use the [group playtest](games/playtest.md) for every new game. Watch what people choose to replay.
 
@@ -22,7 +24,7 @@ Read the [Getaway balance results](games/getaway-balance.md). Use the [group pla
 | Game | Players | Phones | How to play |
 | --- | --- | --- | --- |
 | **Getaway · Multiplayer** | 4–8 | One per player | Host a room, scan the QR code or enter the eight-character code. Make deals, betray partners and steal the diamond. |
-| **Getaway · Hand signals** | 4–8 | One shared | Reveal your escape route with fingers. One phone keeps score. |
+| **Getaway · Offline download** | 4–8 | One shared | Reveal your escape route with fingers. One phone keeps score. |
 | **Loud & Wrong** | 4–10 | One shared | Two teams take turns helping a teammate guess the card on their forehead. |
 | **Am I a Bin?** | 2–10 | One shared | Ask up to eight yes/no questions to identify the card on your forehead. |
 
@@ -66,14 +68,14 @@ If the wrong number of people show up for a vehicle, everyone on it gets caught.
 
 ## Development and release
 
-Use Node 24, npm and the Firebase CLI. The [multiplayer notes](multiplayer/README.md) explain access, expiry, limitations and the single rules test. The local preview and standalone HTML use one-phone play and a labelled simulation. Only the deployed origins connect to real rooms.
+Use Node 24, npm and the Firebase CLI. The [multiplayer notes](multiplayer/README.md) explain access, expiry, limitations and the single rules test. The local preview opens the live site for Getaway room setup. The [standalone HTML download](https://github.com/hjnieuwenhuizen/bad-company-games/releases/latest/download/Riot-Club.html) has a shared-phone edition of Getaway. Only the deployed origins connect to real rooms.
 
 ```sh
 npm ci
 npm run preview
 ```
 
-Before release, package the playtest and verify the allowlisted static files. Publish the database rules before the interface. Never deploy the repository root or the local study folder.
+Before release, package the playtest and verify the allowlisted static files. When changing rules, publish them before the interface. Never deploy the repository root or the local study folder.
 
 ```sh
 npm run package:playtest

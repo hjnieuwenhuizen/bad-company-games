@@ -7,7 +7,7 @@ Score the most points after five escapes. Tied winners share the glory.
 
 ## Full heist · QR rooms
 
-[Play online](https://bad-company-games.web.app/) with one phone each. Try **Getaway → Practise all 5 rounds · Solo** for an untimed rehearsal against three scripted players. The tutorial uses the same choices and scoring as a real match.
+[Play online](https://bad-company-games.web.app/) with one phone each. Tap **Start game**, enter a nickname and show friends your QR code. Everyone can follow the illustrated example under **How to play** before the host starts the first round.
 
 One player hosts, the others scan or type the code. Read the round event aloud. Talk, promise, lie. Pick a ride and lock it privately within 60 seconds. Everyone reveals together. A timeout earns zero and takes no seat.
 
@@ -29,7 +29,7 @@ A holder who misses the deadline or gets the headcount wrong loses the diamond t
 
 [Simulation and playtest notes](getaway-balance.md)
 
-## Classic · Hand signals or paper
+## Classic · One shared phone or paper
 
 This simpler version needs no private cards. Use it around one shared phone or play it without the app.
 
@@ -66,7 +66,7 @@ Each twist lasts one round. All other rules stay the same.
 
 ## Classic rematches
 
-In hand-signal rematches the first escape and final ferry stay fixed. The middle three rounds rotate through the original twists and these alternatives. Read the seats and points before making a deal.
+In shared-phone rematches the first escape and final ferry stay fixed. The middle three rounds rotate through the original twists and these alternatives. Read the seats and points before making a deal.
 
 | Twist | What changes |
 | --- | --- |

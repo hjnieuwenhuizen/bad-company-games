@@ -273,68 +273,320 @@ body.playing {
   text-align: left;
   margin: 18px 0;
 }
-.guide h2 {
-  font: 30px/1 Bang;
-  letter-spacing: 0.035em;
-  color: var(--tag, var(--accent));
+a.join,
+a.startGame,
+a.enterCode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-decoration: none;
+  font-weight: 700;
+  min-height: 44px;
 }
-.steps {
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-  display: grid;
-  gap: 10px;
-  margin: 14px 0 18px;
+a.join {
+  color: inherit;
 }
-.steps li {
-  position: relative;
-  padding-left: 36px;
-  line-height: 1.35;
+.gameBody {
+  min-width: 0;
 }
-.steps li::before {
-  counter-increment: step;
-  content: counter(step);
-  position: absolute;
-  left: 0;
-  top: 0;
-  background: var(--tag, var(--accent));
-  color: var(--bg);
-  font: 19px/1 Bang;
-  width: 25px;
-  height: 25px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  transform: rotate(-7deg);
+.gameBody .introLine {
+  margin: 14px 0;
+  color: var(--fg);
+  text-wrap: balance;
 }
-.sample {
-  padding: 15px;
-  border-radius: var(--radius);
+.A .startGame {
+  display: flex;
+  margin: 0;
+  min-height: 64px;
+  font-size: 32px;
+}
+.gameBody .enterCode {
+  margin-top: 6px;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide {
+  margin-top: 24px;
+  container-type: inline-size;
+}
+.g0.guide {
+  --tag: var(--accent);
+}
+.enterCode + .guide {
+  margin-top: 10px;
+}
+.guideHeading,
+.guideNav,
+.guideDots,
+.receipt span,
+.fingerKey span,
+.loot,
+.sampleScore {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.guideHeading,
+.guideNav {
+  justify-content: space-between;
+}
+.guideHeading {
+  margin: 0 2px 10px;
+}
+.guideHeading h2 {
+  margin: 0;
+  font: 28px/1 Bang;
+  letter-spacing: 0.03em;
+}
+.guideHeading span {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.slide,
+.guideNav {
   background: var(--panel);
-  border: 1px dashed var(--tag, var(--accent));
+  border: 1px solid var(--line);
 }
-.sample small,
-.sample strong {
-  display: block;
-  color: var(--tag, var(--accent));
-  margin-bottom: 7px;
+.slide {
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  border-bottom: 0;
 }
-.sample strong {
+.slide h3 {
   font: 27px/1.1 Bang;
+  letter-spacing: 0.03em;
+  margin: 16px 16px 6px;
+  color: var(--tag);
+}
+.guide .slide p {
+  font: 16px/1.4 DM;
+  margin: 0 16px 16px;
   color: var(--fg);
 }
-.sample .tile {
+.guideNav {
+  padding: 7px 11px;
+  border-radius: 0 0 16px 16px;
+}
+.guideBtn {
+  font-size: 15px;
+  padding: 0 6px;
+  gap: 4px;
+}
+.guideBtn.forward {
+  color: var(--tag);
+  padding: 0 12px;
+  border-radius: 10px;
   background: var(--bg);
-  min-height: 52px;
-  padding: 8px;
-  font-size: 16px;
 }
-.guide + .primary,
-.guide .undo {
-  margin: 0;
+.guideDots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 6px;
+  background: #706b81;
 }
-.guide .undo {
-  display: block;
+.guideDots i.on {
+  width: 17px;
+  background: var(--tag);
+}
+.picture {
+  display: grid;
+  place-items: center;
+  min-height: 144px;
+  background:
+    radial-gradient(#20123940 1px, transparent 1.3px) 0 0/6px 6px,
+    repeating-conic-gradient(
+      from 15deg at 50% 70%,
+      #ffffff0d 0deg 9deg,
+      transparent 9deg 18deg
+    ),
+    linear-gradient(155deg, #9873e7, #6343ae);
+  padding: 10px;
+}
+.picture .vanArt {
+  width: 100%;
+  height: auto;
+  max-width: 320px;
+}
+.screenCut,
+.receipt,
+.fingerKey,
+.secrets,
+.sampleScore {
+  width: min(100%, 340px);
+  background: var(--bg);
+  padding: 9px 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #100b2499;
+}
+.screenCut .pulse {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+.screenCut .pulse strong {
+  font-size: 22px;
+}
+.rideGrid,
+.fingerKey {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.A .screenCut .route {
+  display: flex;
+  padding: 6px;
+  gap: 4px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.A .screenCut .route strong {
+  position: static;
+  font-size: 20px;
+}
+.screenCut .route span span {
+  font-size: 12px;
+}
+.screenCut .symbol {
+  font-size: 14px;
+  width: 24px;
+  height: 24px;
+}
+.lockSample {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--bg);
+  background: var(--tag);
+  font: 24px/1 Bang;
+  letter-spacing: 0.04em;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+.screenCut .lockSample {
+  margin-top: 7px;
+  font-size: 20px;
+  padding: 6px;
+}
+.receipt {
+  border-spacing: 0;
+  font-size: 15px;
+  text-align: center;
+}
+.receipt th,
+.receipt td {
+  height: 29px;
+  padding: 0;
+}
+.receipt th:first-child {
+  text-align: left;
+}
+.receipt tbody th {
+  font-weight: 400;
+}
+.receipt thead {
+  color: var(--accent);
+  font-size: 14px;
+}
+.receipt tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+.receipt td {
+  width: 17%;
+  font-weight: 700;
+}
+.receipt.trick td {
+  width: 15%;
+}
+.earned,
+.busted {
+  font-size: 17px;
+  color: #68efc2;
+}
+.busted {
+  color: #ff9ec4;
+}
+.secrets .mission {
+  margin: 0 0 6px;
+}
+.intercept {
+  color: #68efc2;
+  font-weight: 700;
+  font-size: 15px;
+}
+.loot {
+  gap: 16px;
+  font: 58px/1 Bang;
+  text-shadow: 3px 4px #171522;
+}
+.loot svg {
+  width: 90px;
+  height: 75px;
+  filter: drop-shadow(3px 4px #171522);
+}
+.fingerKey {
+  gap: 12px;
+  font-size: 15px;
+}
+.fingerKey b,
+.sampleScore {
+  color: var(--accent);
+}
+.sampleScore {
+  justify-content: space-around;
+  font-weight: 700;
+}
+.dialogue {
+  display: grid;
+  gap: 9px;
+  width: min(100%, 320px);
+}
+.dialogue b {
+  justify-self: start;
+  color: var(--bg);
+  background: var(--fg);
+  border: 2px solid var(--bg);
+  box-shadow: 2px 3px var(--bg);
+  padding: 8px 12px;
+  border-radius: 12px 12px 12px 0;
+}
+.dialogue b + b {
+  justify-self: end;
+  background: var(--tag);
+  border-radius: 12px 12px 0 12px;
+}
+@container (max-width: 345px) {
+  .screenCut .symbol {
+    display: none;
+  }
+  .receipt {
+    font-size: 14px;
+  }
+}
+@container (max-width: 310px) {
+  .guideDots {
+    gap: 4px;
+  }
+  .guideBtn,
+  .guideBtn.forward {
+    padding: 0 5px;
+  }
+  .screenCut,
+  .receipt,
+  .fingerKey {
+    padding: 7px;
+  }
+  .receipt,
+  .receipt thead,
+  .fingerKey,
+  .A .screenCut .route {
+    font-size: 13px;
+  }
+  .receipt svg {
+    display: none;
+  }
 }
 .help summary {
   padding: 12px 0;
