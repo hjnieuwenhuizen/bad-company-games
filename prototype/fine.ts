@@ -1,80 +1,120 @@
 let contractChoice: number | null = null;
+
 function fineGuide(): GuideStep[] {
   const roles = rosterFor(["Sam", "Jo", "Ari"], 1);
-  const scores = settle(
-    roles,
-    { Sam: 1, Jo: 2, Ari: 1 },
-    { Sam: 1, Jo: 1, Ari: 2 },
-  );
+  const first = { Sam: 1, Jo: 2, Ari: 1 };
+  const scores = settle(roles, first, { Sam: 1, Jo: 1, Ari: 2 });
+  const stayed = settle(roles, first, { Sam: 1, Jo: 1, Ari: 1 });
   return [
     {
-      title: "Two sellers. Everyone else buys.",
-      picture: `<div class="fpPair"><div>A · Sam<strong>Fly</strong>“Beat traffic.”</div><div>B · Jo<strong>Read minds</strong>“Win at poker.”</div></div>`,
+      title: "Two sellers compete for your vote",
+      picture: `<div class="fpPair"><div>A · Sam<strong>Fly</strong>“Never sit in traffic again.”</div><div>B · Jo<strong>Read minds</strong>“Never lose at poker again.”</div></div>`,
       caption:
-        "Sam pitches A aloud, then Jo pitches B. You’re Ari. Tap A or B, then Lock favourite before seeing the catches. You can change your mind later. Each person sells twice. Most points wins.",
+        "Two friends each get a superpower to sell. Everyone else is a buyer. Sam pitches A out loud, then Jo pitches B. Each has one sentence to make you want their power. There’s a catch to each deal, but nobody knows it yet.",
+      detail:
+        "Ari is buying. Ari taps A or B, then <b>Lock favourite</b>. That’s a first impression. Only the final purchase earns the seller a sale. Everyone sells twice, and the most points wins.",
       example: {
-        prompt: "Which power would you take first?",
+        prompt: "Which power sounds better so far?",
         options: [
           [
             "A · Fly",
-            "Tap A, then Lock favourite. Sam has your interest. You’ll see the catch before you commit.",
+            "Sam has your interest. But where are you allowed to fly?",
           ],
           [
             "B · Read minds",
-            "Tap B, then Lock favourite. Jo has your interest. The next vote is the one that counts.",
+            "Jo has your interest. Would you still take it if everyone could hear you?",
           ],
         ],
       },
     },
     {
-      title: "Sellers sabotage each other",
-      picture: `<div class="fpPaper"><b>Jo’s private choice</b><strong>Put a catch on Sam’s flight</strong>Sam can’t see your options.</div>`,
+      title: "Put a catch on the other power",
+      picture: `<div class="fpPaper"><b>Jo’s private screen</b><strong>Ruin Sam’s flight</strong>Only indoors　or　A very loud takeoff</div>`,
       caption:
-        "Each seller sees two secret side effects. Choose one for the OTHER power, then tap Lock catch. Buyers pick their favourite at the same time. Everyone has 40 seconds.",
+        "While buyers choose favourites, each seller sees two secret side effects. Jo wants to sell mind reading, so she chooses a catch for Sam’s flight. Sam chooses a catch for Jo’s mind reading.",
+      detail:
+        "Tap the side effect, then <b>Lock catch</b>. It goes on the OTHER power. Nobody sees your choices until everyone locks or 40 seconds run out.",
       example: {
-        prompt: "You’re Jo. Which catch ruins flying?",
+        prompt: "Which catch would you put on Sam’s flight?",
         options: [
           [
             "Only indoors",
-            "Sam could still sell it to a warehouse worker. Think about who’s buying.",
+            "That ruins Sam’s commute. Could Sam still sell it to someone who works in a warehouse?",
           ],
           [
             "Loud takeoff",
-            "Sam might argue the noise only lasts a second. Ask where they plan to land.",
+            "Sam might say the noise only lasts a second. Ask where they plan to land.",
           ],
         ],
       },
     },
     {
-      title: "Read the catch. Rescue the deal.",
+      title: "Read the bad news out loud",
       picture: `<div class="fpPair"><div>A · Fly<strong>Only indoors</strong></div><div>B · Read minds<strong>You bark out loud</strong></div></div>`,
       caption:
-        "Suppose Ari picked A and Jo chose Only indoors. Jo reads Sam’s catch aloud. Sam reads Jo’s. Both get the same twist. Today the first use is free. Jo says “One poker game. One big win. No barking.” After both pitches, tap Start final vote.",
+        "In this example Ari picked flight. Jo reads the catch she chose for Sam. “You can fly, but only indoors.” Sam reads Jo’s catch. “Everyone at the poker table hears you bark.”",
+      detail:
+        "Both sellers get the same twist. This time the first use is free of the catch. Sam says, “Fly to Paris once. Then enjoy every airport ceiling.” Jo says, “One poker game. One big win. No barking.” Once both have spoken, anyone can tap <b>Start final vote</b>.",
     },
     {
-      title: "Now it counts",
-      picture: `<div class="fpPaper"><b>Ari switches from A to B</b><strong>Jo +${scores[1].points} · Sam +${scores[0].points}</strong>1 per sale · +1 for any switches to you · +1 for an exact guess</div>`,
+      title: "Buyers decide. Sellers predict.",
+      picture: scene(
+        "The second vote",
+        "Ari liked A but now wants B.",
+        "Sam predicts 1 sale. Jo predicts 1 too.",
+        "Everyone locks in secret.",
+      ),
       caption:
-        "Tap A or B, then Lock purchase. Sellers tap a number and Lock prediction for their own sales. Both guessed 1. Jo sold to Ari, changed a mind and guessed right. Sam sold none. Only sellers score. Even a prediction of zero can earn 1 if someone bought the other deal.",
+        "Buyers have 40 seconds to pick the power they actually want, including its catch. Tap A or B and then <b>Lock purchase</b>. You can stick with your favourite or switch.",
+      detail:
+        "At the same time, each seller guesses how many people will buy their own power. Tap a number and then <b>Lock prediction</b>. Even a prediction of zero can earn a point if someone buys the other deal.",
+    },
+    {
+      title: "Why did Jo get three points?",
+      picture: `<div class="fpPaper"><b>Ari switches from A to B</b><strong>Jo +${scores[1].points} · Sam +${scores[0].points}</strong>1 sale + 1 switch bonus + 1 correct prediction</div>`,
+      caption:
+        "Only sellers score. Jo earns 1 point per sale, 1 extra for winning over a rival’s fan and 1 for predicting her sales exactly. Even if three buyers switch to Jo, the switch bonus is only 1.",
+      detail:
+        "Sam sold nothing and guessed one sale, so Sam earns zero. Ari’s vote decided the result. Ari gets to sell next.",
       example: {
-        prompt: "What if Ari stays with A?",
+        prompt: "What if Ari had stayed with Sam?",
         options: [
           [
-            "Sam gets 2",
-            "Yes. Sam gets 1 for selling and 1 for predicting it. Ari never switched.",
+            "Sam gets " + stayed[0].points,
+            "Yes. Sam gets 1 for selling and 1 for predicting it. Ari didn’t switch.",
           ],
           [
             "Sam gets 3",
-            "No switch bonus. Even if several buyers change to you, that bonus is only 1.",
+            "No switch bonus. Ari already liked Sam’s power, so Sam would only get 2.",
           ],
         ],
       },
     },
     {
-      title: "Rotate until everyone sells twice",
-      picture: `<div class="heistDemo"><strong>Three friends · Three duels</strong><span>Sam vs Jo · Ari buys</span><span>Jo vs Ari · Sam buys</span><span>Ari vs Sam · Jo buys</span></div>`,
+      title: "What if the clock runs out?",
+      picture: scene(
+        "Two votes, up to 40 seconds each",
+        "Miss your catch → Your rival gets a clean deal",
+        "Miss your prediction → No prediction bonus",
+        "Miss your purchase → Neither seller gets your vote",
+      ),
       caption:
-        "Each vote ends when everyone locks or 40 seconds run out. Miss your catch and your rival’s deal has no catch. You score zero. Miss your prediction and you can still earn sales and switches. A missed first vote can’t count as a switch. No final buyers means no points. Ties share the win.",
+        "If you’re selling, lock the catch first. If you miss it, you score zero for the whole duel. If you miss only the prediction, you can still earn points from sales and switches.",
+      detail:
+        "A buyer who missed the first vote can still buy, but that purchase can’t count as a switch. No final buyers means no points, even for someone who predicted zero.",
+    },
+    {
+      title: "Swap roles until everyone sells twice",
+      picture: scene(
+        "Three friends play three duels",
+        "Sam vs Jo · Ari buys",
+        "Jo vs Ari · Sam buys",
+        "Ari vs Sam · Jo buys",
+      ),
+      caption:
+        "Tap <b>Next duel</b>. Each phone shows the new role and two new powers. With more friends, there are more buyers. Four friends play four duels, five play five, and so on.",
+      detail:
+        "After each person has pitched once as A and once as B, compare total points. The highest score wins. If you tie for first, you share the win. A rematch starts with new powers and fresh catches.",
     },
   ];
 }

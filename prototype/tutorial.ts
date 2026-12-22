@@ -2,6 +2,7 @@
 type GuideStep = {
   title: string;
   caption: string;
+  detail?: string;
   picture: string;
   example?: Example;
 };
@@ -114,7 +115,7 @@ function heistLessons(): GuideStep[] {
     `<div class="heistDemo"><strong>${label}</strong>${lines.map((line) => `<span>${line}</span>`).join("")}</div>`;
   return [
     {
-      title: "Your secret job and a hot bike",
+      title: "Why you might change rides",
       picture: panel(icon("lock") + " Sam’s secret agenda", [
         jobLabel(task, names),
         "✓ Van with Bo · 1/1 · +5 at the end",
@@ -124,7 +125,9 @@ function heistLessons(): GuideStep[] {
           " next time",
       ]),
       caption:
-        "Check your private agenda before making deals. Sam and Bo both scored in the van, so Sam’s task is done. Dev’s first bike escape flags the bike for Dev alone. It now pays 1, or 2 in the finale.",
+        "Read your secret agenda before you make a promise. It’s a private task worth 5 extra points at the end. Yours is to score in the same vehicle as Bo. Since you both earned points in the van, you’ve already done it.",
+      detail:
+        "The police spotted Dev’s bike. From now on, it pays Dev only 1 point, or 2 in the finale. Your bike still pays 5 until you escape on it yourself. Now you have a reason to change your plan.",
     },
     {
       title: "Round 2 · Double Cross",
@@ -134,7 +137,9 @@ function heistLessons(): GuideStep[] {
         "Van → Double Cross → Lock",
       ]),
       caption:
-        "From round 2, tap Van or Sidecar, then Double Cross before locking. In a full ride, one traitor takes the fare plus 3. Two or more traitors get zero and honest riders score. It costs your one use even if the ride fails.",
+        "From round 2, you can betray the people sharing your ride. Tap Van or Sidecar, then <b>Double Cross</b> before locking. It costs your one use even if the ride fails.",
+      detail:
+        "Imagine the same three people fill the van again. If only Ari betrays, Ari takes the usual 4 plus 3 extra. You and Bo get zero. If you betray too, both traitors get zero and Bo still earns 4.",
       example: {
         prompt: "Ari already plans to betray you. What happens if you…",
         options: [
@@ -161,7 +166,9 @@ function heistLessons(): GuideStep[] {
         icon(2) + " Sam and Ari · 3 − 2 = " + police.points[2] + " each",
       ]),
       caption:
-        "Each round from now on, one player knows which ride loses 2 and can bluff. Scores stop at zero. Walking is safe. Check this round’s extra rule too. You might have to whisper, lose the bike or get 6 for walking alone.",
+        "From round 3 onwards, one player sees a private police tip each round and can bluff. Dev says to avoid the van, so you and Ari pick the sidecar. Dev lied. The police take 2 points from each of you, leaving 1 each.",
+      detail:
+        "A penalty can’t take you below zero. Walking avoids the police. Read the extra rule on the screen too. You may have to whisper your deals, play without the bike or get 6 for walking alone.",
     },
     {
       title: "Round 4 · Steal the diamond",
@@ -171,7 +178,9 @@ function heistLessons(): GuideStep[] {
         "Bo 0 → ◆ " + names[theft.holder] + " +" + theft.points[2],
       ]),
       caption:
-        "One player gets the diamond. It’s worth 5 at the finish. Get into their full sidecar or van and be the only person to use Double Cross. Round 4 either gives a free use just this round or shows who can still betray.",
+        "Bo has the diamond. Whoever holds it at the end earns 5 extra points. To steal it, join Bo in a van or sidecar, fill every seat exactly and be the only person to use Double Cross.",
+      detail:
+        "Suppose you saved your Double Cross in round 2. Tell Bo, “Let’s take the sidecar. Easy three points.” Check the rule first. It either shows who can still betray or gives everyone a free use just this round, even if they’ve already used theirs.",
       example: {
         prompt:
           "Bo has the diamond and locks Sidecar. Nobody else joins. You tap…",
@@ -204,7 +213,9 @@ function heistLessons(): GuideStep[] {
           total.total,
       ]),
       caption:
-        "Vehicles pay double. Bonuses stay fixed. Walk pays 1. You can steal the diamond again. In rounds 4 and 5, if the holder times out or gets the headcount wrong, a random scorer gets it. No scorers then? It’s lost. High score wins. Ties share the win.",
+        "Vehicles pay double in the last round. Walking still pays 1. The betrayal bonus stays at 3 and the police still take 2. You can steal the diamond again. In rounds 4 and 5, if its holder times out or gets the headcount wrong, a random scorer gets it. If nobody scored, it’s lost.",
+      detail:
+        "You kept your promise in round 1, lost to Ari, paid the police, stole the diamond and escaped in a full van. That’s 4 + 0 + 1 + 6 + 8 = 19. Add 5 for your agenda and 5 for keeping the diamond. The highest total wins. If you tie for first, you share the win.",
     },
   ];
 }
@@ -215,7 +226,9 @@ function getawayGuide(): GuideStep[] {
       title: "Make a deal out loud",
       picture: `<div class="planArt">${getawayVan()}<b>${icon(1)} Dev · “I call the bike!”</b></div>`,
       caption:
-        "You’re Sam. You need exactly three people in the van. Ask Ari and Bo to join you. Each person chooses in secret. You can lie. Most points after five rounds wins.",
+        "You robbed a casino together. Now each of you wants to get away with the most points. You have five rounds to do it. You can promise your friends a seat and then pick a different ride.",
+      detail:
+        "You’re Sam. The van needs exactly three people. Tell Ari and Bo, “Let’s take the van. That’s 4 points each.” Dev says he’s taking the bike alone for 5. Do you believe him?",
       example: {
         prompt: "Ari and Bo choose the van. Dev takes the bike. Your move?",
         options: [
@@ -243,19 +256,25 @@ function getawayGuide(): GuideStep[] {
             )
             .join("")}</div>`,
           caption:
-            "Everyone shows 1–4 fingers together. Hold up three for the van or one for the bike. One player enters each number clockwise.",
+            "Choose the number of players on the phone and agree who is Player 1. Take about 45 seconds to talk. Then count to three and all show your choices at the same time.",
+          detail:
+            "Hold up three for the van, two for the sidecar, one for the bike or four to walk. One person enters the numbers clockwise from Player 1 and taps <b>Score round</b>. Keep the same order each round.",
         }
       : {
           title: "Lock your ride in secret",
           picture: rideSnapshot(),
           caption:
-            "Tap Van, then Lock Van within 60 seconds. Or risk the bike for 5 points. Is Dev bluffing? Everyone reveals together. No lock means zero.",
+            "Everyone uses their own phone. Look at the seats and points on each ride. The bike needs one rider, the sidecar needs two and the van needs three. Any number can walk for 1 point.",
+          detail:
+            "To keep your promise, tap <b>Van</b>, then <b>Lock Van</b> within 60 seconds. You can change rides until you lock. Everyone reveals together when all players lock or time runs out. No lock means zero.",
         },
     {
       title: "Every ride needs an exact fit",
       picture: firstReveal(),
       caption:
-        "Keep the deal and all four score. Switch to Dev’s bike and nobody scores. The van is one short and the bike has two riders. Walking always pays.",
+        "Read the two columns as different endings. In the first, you kept your promise. The van has three riders and Dev gets the bike. All four of you score.",
+      detail:
+        "In the second, you tried to beat Dev to the bike. The van is one short and the bike has one rider too many. Everyone scores zero. If you’d walked instead, you’d have earned 1 and Dev would still get 5.",
     },
     ...(portableGame
       ? [
@@ -263,128 +282,212 @@ function getawayGuide(): GuideStep[] {
             title: "Check the new seats each round",
             picture: `<div class="heistDemo"><strong>Round 5 · Last ferry</strong><span>Two in the sidecar · +${score(5, [2, 2, 4, 4])[0]} each</span><span>Bike empty · Walk +${score(5, [2, 2, 4, 4])[2]}</span><span>Bike taken · Walk +${score(5, [2, 2, 1, 4])[3]}</span></div>`,
             caption:
-              "Announce the twist first. Seats and points change each round. In the finale any bike pick cancels the walking bonus. Recount a mistake before advancing. Highest total wins. Ties share the win.",
+              "Before each round, read the new rule out loud. It can change how many people fit in a vehicle or what it pays. If someone entered the wrong number, tap <b>Correct choices</b> before moving on to <b>See scores</b>.",
+            detail:
+              "In round 5, you and Bo take the sidecar for 6 each. If no one picks the bike, walkers get 3. Even one bike pick drops that to 1. Add all five rounds together. The highest total wins. If you tie for first, you share the win.",
           },
         ]
       : heistLessons()),
   ];
 }
 
-function foreheadGuide(loud: boolean): GuideStep[] {
-  const card = loud ? "Lawn mower" : "Sock";
-  const choice = loud ? ["Pass", "Got it! +1"] : ["Yes", "No"];
+function foreheadPicture(card: string): string {
+  return `<svg role="img" aria-label="Guesser holding the phone above their eyes, with the word facing the group" class="vanArt" viewBox="0 0 300 126"><g stroke="#100e18" stroke-width="5" stroke-linejoin="round"><path fill="#fcad75" d="M96 20H204V78Q150 160 96 78Z"/><path d="M114 73l16 3M186 73l-16 3M133 93Q150 110 167 93" fill="none"/><rect x="64" y="6" width="172" height="54" rx="9" fill="var(--tag)"/><path d="M27 135L47 57Q50 24 64 34L78 51L69 77L57 135M273 135L253 57Q250 24 236 34L222 51L231 77L243 135" fill="#fcad75"/></g><text x="150" y="44" font-family="Bang" font-size="${card.length > 12 ? 21 : 30}" fill="#100e18" text-anchor="middle">${card}</text></svg>`;
+}
+
+function scene(heading: string, ...lines: string[]): string {
+  return `<div class="heistDemo"><strong>${heading}</strong>${lines.map((line) => `<span>${line}</span>`).join("")}</div>`;
+}
+
+function binGuide(): GuideStep[] {
+  const sample = byWordId.get("sunflowerseeds")!;
   return [
     {
-      title: "Sam guesses. Jo taps.",
-      picture: `<svg role="img" aria-label="Guesser holding the phone above their eyes, with the word facing the group" class="vanArt" viewBox="0 0 300 126"><g stroke="#100e18" stroke-width="5" stroke-linejoin="round"><path fill="#fcad75" d="M96 20H204V78Q150 160 96 78Z"/><path d="M114 73l16 3M186 73l-16 3M133 93Q150 110 167 93" fill="none"/><rect x="64" y="6" width="172" height="54" rx="9" fill="var(--tag)"/><path d="M27 135L47 57Q50 24 64 34L78 51L69 77L57 135M273 135L253 57Q250 24 236 34L222 51L231 77L243 135" fill="#fcad75"/></g><text x="150" y="44" font-family="Bang" font-size="30" fill="#100e18" text-anchor="middle">${card}</text></svg>`,
-      caption: loud
-        ? "Split into two teams. Sam puts the phone against their forehead, screen facing Jo. Jo taps Start 45 seconds and gives clues. Sam guesses. Most points after three rounds wins."
-        : "Pick your group size. Sam holds the phone to their forehead, screen facing friends. Jo taps Show the secret card and says only the topic. Aim for 1 point per person as a group. An unknown card can be swapped once before question one.",
-      example: loud
-        ? {
-            prompt: "You’re Jo. Which clue would you give?",
-            options: [
-              [
-                "It cuts grass",
-                "Sam guesses lawn mower. Tap Got it! +1. Keep going until five cards or time runs out.",
-              ],
-              [
-                "It mows a lawn",
-                "You said “lawn”, part of the answer. Tap Pass for 0 and move on.",
-              ],
-            ],
-          }
-        : {
-            prompt: "The screen says Sock. What do you say?",
-            options: [
-              [
-                "Things you wear",
-                "Now Sam asks up to eight yes/no questions. Say each answer and tap Yes or No.",
-              ],
-              [
-                "Sock",
-                "That gives it away. Before question one, tap Swap once to get a new card.",
-              ],
-            ],
-          },
+      title: "Can you guess what’s on your forehead?",
+      picture: foreheadPicture(sample.word),
+      caption:
+        "You’re all on one team. Choose a category and the number of players. Everyone gets one turn to guess a secret answer. With four players, you need at least 4 points between you to win.",
+      detail: `Sam holds the phone against their forehead with the screen facing Jo. Jo taps <b>Show the secret card</b> and reads only the topic aloud. If nobody recognises the answer, tap <b>Swap once</b> before the first question.`,
+      example: {
+        prompt: "You’re Jo. What do you say to Sam?",
+        options: [
+          [
+            sample.topic,
+            "Exactly. Sam now has up to eight yes/no questions to figure out which one.",
+          ],
+          [
+            sample.word,
+            "That’s the answer! Tap Swap once and read just the new topic.",
+          ],
+        ],
+      },
     },
     {
-      title: loud ? "Describe it without naming it" : "Narrow it down",
-      picture: `<div class="exampleTurn"><div class="dialogue"><b>${loud ? "Jo · “It cuts the grass.”" : "Sam · “Do I go on a foot?”"}</b><b>${loud ? "Sam · “Lawn mower!”" : "Jo · “Yes!”"}</b></div><div class="sampleTaps"><span>${choice[0]}</span><span>${choice[1]}</span></div></div>`,
-      caption: loud
-        ? "Jo taps Got it for 1 point. Saying “lawn” breaks the rule. Tap Pass for zero. Try five cards in 45 seconds."
-        : "Jo says and taps Yes. Sam guesses “Shoe?” Jo taps No. That uses two of eight questions. A wrong guess uses a question. Tap Got it as soon as Sam solves it for 2. Otherwise Sam still gets a final guess.",
+      title: "Answer out loud, then tap",
+      picture: scene(
+        "Jo says “" + sample.topic + "”",
+        "Sam · “Am I a nut?”  →  No",
+        "Sam · “Do I grow on a tree?”  →  No",
+        "Sam · “Do I have a shell?”  →  Yes",
+      ),
+      caption:
+        "Sam can ask up to eight questions. Jo says the answer and taps <b>Yes</b> or <b>No</b> each time. There’s no timer. If Jo taps the wrong button, <b>Undo</b> removes the last answer.",
+      detail:
+        "Sam tries “Pumpkin seeds?” Jo taps <b>No</b>. A wrong guess uses a question too. That was the fourth, so Sam has four left. If Sam names the card correctly, tap <b>Got it! +2</b> straight away.",
     },
     {
-      title: loud
-        ? "Take turns and change the rules"
-        : "Choose help or go for two",
-      picture: `<div class="exampleScores"><span>${loud ? "4 right" : "Sock · No help"}<b>+${loud ? 4 : 2}</b></span><span>${loud ? "4 right with dare" : "Sock · With help"}<b>+${loud ? turnPoints(4, true) : 1}</b></span><span>${loud ? "3 right with dare" : "Missed it"}<b>${loud ? "+" + turnPoints(3, true) : "0"}</b></span></div>`,
-      caption: loud
-        ? "Switch guessers each round. Rivals check the clue rule. Each team may tap Take the dare once before a turn. Get 4 or 5 right for +2. Otherwise lose 1, minimum zero."
-        : "After four questions Jo can tap Offer help, say “Starts with S” and mime putting on a sock. A correct guess now earns 1 instead of 2. Miss the final guess for 0. Pass clockwise, one turn each.",
-      example: loud
-        ? {
-            prompt: "You got 3 right. Compare the scores.",
-            options: [
-              [
-                "No dare",
-                "Three correct cards earn " + turnPoints(3, false) + " points.",
-              ],
-              [
-                "Dare",
-                "Only three right, so lose 1. This turn earns " +
-                  turnPoints(3, true) +
-                  ". Tap a mistaken card in the recap to fix it.",
-              ],
-            ],
-          }
-        : {
-            prompt: "Sam guesses Sock after the mime. Jo taps…",
-            options: [
-              [
-                "Got it! +1",
-                "Yes. No more questions needed. With four players you now need 3 more points between the others.",
-              ],
-              [
-                "Yes",
-                "Yes records a question. Once they name the card, tap Got it to score.",
-              ],
-            ],
-          },
+      title: "Ask for a hint or play for two",
+      picture: hintList(sample),
+      caption:
+        "After four questions, Sam can ask for help. Jo taps <b>Show hints</b> and reads the first hint aloud. If Sam is still stuck, Jo can read the second one too. Neither hint uses a question.",
+      detail:
+        "Showing hints drops the reward from 2 points to 1 for this turn. That choice can’t be taken back. Sam hears “From a tall yellow flower” and guesses “Sunflower seeds!”",
+      example: {
+        prompt: "Which button should Jo tap now?",
+        options: [
+          [
+            "Got it! +1",
+            "Correct. Sam earns 1 instead of 2 because Jo opened the hints. The turn ends.",
+          ],
+          [
+            "Yes",
+            "Yes records a question. Tap Got it! to score a correct guess and finish the turn.",
+          ],
+        ],
+      },
+    },
+    {
+      title: "You get one last guess",
+      picture: scene(
+        "What if Sam needs all eight?",
+        "8 questions used · Final guess",
+        "Sam · “Sunflower seeds?”",
+        "Right without hints +2 · With hints +1",
+      ),
+      caption:
+        "After the eighth answer, Sam gets one last guess. Jo can still open the hints before Sam guesses. Tap <b>Got it!</b> if Sam gets it right or <b>Missed it</b> for zero.",
+      detail:
+        "If Sam wants to stop earlier, tap <b>Give up</b> for zero. Made a scoring mistake? Tap the card on the results screen to correct it before passing the phone.",
+    },
+    {
+      title: "Pass the phone clockwise",
+      picture: scene(
+        "Four friends need 4 points",
+        "Sam used hints +1 · Jo solved it alone +2",
+        "Ari missed +0 · Dev used hints +1",
+        "Total 4 · Everyone wins!",
+      ),
+      caption:
+        "Now it’s Jo’s turn to hold the phone. Pick a new reader. Make sure the screen faces away from Jo before revealing the next card.",
+      detail:
+        "Keep going until everyone has guessed once. Add up your points and compare them with the number of players. You can still win together even if someone misses their card.",
     },
   ];
 }
 
-function recapLesson(game: number): GuideStep {
-  if (game === 1)
-    return {
-      title: "Pass the mic. Most stars plus bonuses wins.",
-      picture: `<div class="heistDemo"><strong>3 players · 3 scandals</strong><span>Sam defends → Jo → Ari</span><span>Everyone else gets fresh evidence.</span><span>Scores carry over · Ties share the win</span></div>`,
+function loudGuide(): GuideStep[] {
+  return [
+    {
+      title: "Who can guess the most cards?",
+      picture: foreheadPicture("Toaster"),
       caption:
-        "After 35 seconds of setup anyone can start for the speaker. Defend for 50–75 seconds. A lawyer helps and can still drop evidence. Unplayed evidence can’t win stars. A missed vote gives no star. Tap Next case to rotate.",
-    };
-  return game === 7
-    ? {
-        title: "Pass the phone to the other team",
-        picture: `<div class="heistDemo"><strong>Three rounds · Six turns</strong><span>1 · Both teams describe the word</span><span>2 · Act it out. Sounds allowed.</span><span>3 · One clue word per guess</span></div>`,
-        caption:
-          "Both teams get five cards or 45 seconds, whichever comes first. A pass, broken rule or unfinished card earns zero. Tap a card to correct the recap. Ties share the win. Rematches change the clues. For celebrities, a free topic and nicknames are allowed.",
-      }
-    : {
-        title: "Solve one each. Add your points.",
-        picture: `<div class="heistDemo"><strong>Four friends need 4 points</strong><span>Sam with help +1 · Jo alone +2</span><span>Ari missed +0 · Dev with help +1</span><span>Total 4 · You all win!</span></div>`,
-        caption:
-          "No timer. Give up scores 0. Tap Undo if you recorded the wrong answer. Help can’t be taken back. After eight questions make one last guess, then tap Got it or Missed it. Tap the recap card to fix a score.",
-      };
+        "Split into two teams, the Rats and the Pigeons. The Rats go first. Sam guesses and Jo gives clues. The other team listens for broken rules. The team with the most points after three rounds wins.",
+      detail:
+        "Sam holds the phone against their forehead so only the others see the screen. Jo taps <b>Start 45 seconds</b>. In round one, describe the card without saying any part of its name.",
+      example: {
+        prompt: "The card says Toaster. Which clue would you give?",
+        options: [
+          [
+            "Bread pops up",
+            "Sam shouts “Toaster!” Tap Got it! to score a point and see the next card.",
+          ],
+          [
+            "It makes toast",
+            "“Toast” gives away part of the answer. Tap Pass for 0 and keep going.",
+          ],
+        ],
+      },
+    },
+    {
+      title: "Keep guessing until the buzzer",
+      picture: scene(
+        "One turn for the Rats",
+        "Jo · “Bread goes in. Breakfast jumps out.”",
+        "Sam · “Toaster!”  →  Got it! +1",
+        "Next card · Umbrella",
+      ),
+      caption:
+        "Jo taps <b>Got it!</b> for each correct answer. There’s no limit on guesses per card. If you’re stuck or someone breaks the rule, tap <b>Pass</b>. That card scores zero.",
+      detail:
+        "The turn ends after five cards or 45 seconds, whichever comes first. An unfinished card earns zero. Pass the phone to the Pigeons. They play the same rule with fresh cards.",
+    },
+    {
+      title: "Would you risk the dare?",
+      picture: scene(
+        "Same five cards, different scores",
+        "4 right normally → 4 points",
+        "4 right with the dare → " + turnPoints(4, true) + " points",
+        "3 right with the dare → " + turnPoints(3, true) + " points",
+      ),
+      caption:
+        "Before the clock starts, each team can tap <b>Take the dare</b> once per match. Get four or five right and add 2 points. Get fewer and lose 1 point from this turn. The score can’t drop below zero.",
+      detail:
+        "Jo counted four right, but the other team heard “toast”. Tap that card on the results screen to correct the recap. The game recalculates the dare too.",
+      example: {
+        prompt: "What would three correct cards earn?",
+        options: [
+          ["No dare", "Three correct cards earn 3 points."],
+          [
+            "Dare",
+            "The team missed the target. This turn earns 2 points. That one broken rule cost the Rats four points.",
+          ],
+        ],
+      },
+    },
+    {
+      title: "The clue rule changes each round",
+      picture: scene(
+        "Imagine Toaster in every round",
+        "1 · “It makes bread jump.”",
+        "2 · Crouch down, then pop up with a ding.",
+        "3 · “Breakfast.” Wait for a guess. “Bread.”",
+      ),
+      caption:
+        "When both teams have played, switch guessers. In round two, act out the answer. Sounds are allowed, but words aren’t. In round three, give one clue word per guess. Wait for Sam to guess before giving the next word.",
+      detail:
+        "With a celebrity card you can always say the topic first, and nicknames count. On a rematch the clue rules change. Read the example on the handover screen together.",
+    },
+    {
+      title: "Play six turns in total",
+      picture: scene(
+        "Three rounds · Six turns",
+        "Rats · 2 + 4 + 3 = 9",
+        "Pigeons · 3 + 3 + 4 = 10",
+        "The Pigeons win by 1 point",
+      ),
+      caption:
+        "Each team gets one turn per round. After both teams finish round three, check the last cards for mistakes. The higher total wins. If you tie for first, you share the win.",
+      detail:
+        "You can change the category before a new match. Choose Objects for familiar things like a toaster, or Everything to include famous people too.",
+    },
+  ];
 }
+
 function guideSteps(game: number): GuideStep[] {
-  if (game === 2) return fineGuide();
-  return game === 1
-    ? [...newsGuide(), recapLesson(1)]
-    : game === 0
-      ? getawayGuide()
-      : [...foreheadGuide(game === 7), recapLesson(game)];
+  switch (game) {
+    case 0:
+      return getawayGuide();
+    case 1:
+      return newsGuide();
+    case 2:
+      return fineGuide();
+    case 7:
+      return loudGuide();
+    case 8:
+      return binGuide();
+    default:
+      throw Error("Missing tutorial");
+  }
 }
 function tutorial(game: number, steps: GuideStep[] = guideSteps(game)): string {
   const step = steps[guidePage];
@@ -394,7 +497,7 @@ function tutorial(game: number, steps: GuideStep[] = guideSteps(game)): string {
   ${game === 0 && steps.length === 8 ? `<div class="lessonMenu">${["Deal", "Lock", "Seats", "Agenda + bike", "Double Cross", "Police", "Steal the diamond", "Finale"].map((name, i) => button("guide-" + i, name, "lessonTab", `aria-pressed="${guidePage === i}"`)).join("")}</div>` : ""}
   <div class="slide" aria-live="polite" aria-atomic="true">
     <div class="picture">${step.picture}</div>
-    <h3>${step.title}</h3><p>${step.caption}</p>${decision(step.example)}
+    <h3>${step.title}</h3><p>${step.caption}</p>${step.detail ? `<p>${step.detail}</p>` : ""}${decision(step.example)}
   </div>
   <div class="guideNav">${button("guide-prev", icon("left") + " Back", "guideBtn", guidePage === 0 ? "disabled" : "")}
   <div class="guideDots" aria-hidden="true">${steps.map((_, i) => `<i class="${i === guidePage ? "on" : ""}"></i>`).join("")}</div>
@@ -422,7 +525,7 @@ function changeGuide(direction: string): void {
     moved.getBoundingClientRect().bottom > window.innerHeight ||
     moved.getBoundingClientRect().top < 0
   )
-    moved.scrollIntoView?.({ block: "nearest" });
+    moved.scrollIntoView?.({ block: "start" });
 }
 function rulesHelp(): string {
   const full = stage === "room" && (table?.edition ?? 0) >= 4;
@@ -436,7 +539,7 @@ function rulesHelp(): string {
       <li><b>Double Cross</b> · From round 2, pick the van or sidecar and arm it before locking. Spend it once, even on a miss. One traitor takes the ride payout plus 3. Their partners score zero. If two or more betray, only honest passengers score.</li>
       <li><b>Police</b> · From round 3, one person sees the raided ride. They can lie. A raid cuts payouts by 2, never below zero.</li>
       <li><b>Diamond</b> · From round 4, betray its holder on the same ride to steal it. A wrong headcount or timeout passes it to a random scorer. If nobody scores it’s lost. Keep it for +5 at the finish.</li>
-      <li><b>Finale</b> · Vehicles pay double. Bonuses stay fixed. Ties share the win.</li>
+      <li><b>Finale</b> · Vehicles pay double. Bonuses stay fixed. If you tie for first, you share the win.</li>
     </ul>`
         : ""
     }

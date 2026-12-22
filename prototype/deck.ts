@@ -2,6 +2,7 @@
 // by the packager so even the downloadable file needs no network connection.
 type WordCard = {
   word: string;
+  hints: readonly [string, string];
   topic: string;
   pack: string;
   id: string;
@@ -23,27 +24,31 @@ function parseWords(source: string): WordCard[] {
       topic = line.slice(3);
       continue;
     }
-    for (const word of line.split("|")) {
-      const id = word
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[^a-z0-9]/g, "");
-      if (
-        !id ||
-        ids.has(id) ||
-        !pack ||
-        !topic ||
-        /[<>]/.test(pack + topic + word)
-      )
-        throw Error("Invalid card: " + word);
-      ids.add(id);
-      const family = word
-        .toLowerCase()
-        .split(/[ -]/)
-        .filter((token) => token.length >= 4)
-        .map((token) => token.replace(/s$/, ""));
-      cards.push({ word, topic, pack, id, family });
-    }
+    const fields = line.split("|").map((value) => value.trim());
+    const [word, first, second] = fields;
+    const id = word
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[^a-z0-9]/g, "");
+    if (
+      fields.length !== 3 ||
+      !id ||
+      ids.has(id) ||
+      !pack ||
+      !topic ||
+      !first ||
+      !second ||
+      first === second ||
+      /[<>]/.test(pack + topic + line)
+    )
+      throw Error("Invalid card: " + word);
+    const family = word
+      .toLowerCase()
+      .split(/[ -]/)
+      .filter((token) => token.length >= 4)
+      .map((token) => token.replace(/s$/, ""));
+    ids.add(id);
+    cards.push({ word, topic, pack, id, family, hints: [first, second] });
   }
   return cards;
 }

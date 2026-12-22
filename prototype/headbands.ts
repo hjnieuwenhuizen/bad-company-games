@@ -34,7 +34,7 @@ function ready(): string {
     : "";
   const lesson = clue
     ? `<strong>${clue.title}</strong>${clue.rule}<p>${clue.example}</p>Five cards in 45 seconds. Got it earns 1. Pass earns 0.`
-    : `<strong>Eight yes/no questions</strong>A friend reads out the topic. Ask “Can I hold it?” or “Am I alive?” A wrong guess costs one question. After eight, make one last guess.<p>Solve for 2 points. After four questions, ask for a letter and a mime to play for 1 instead.</p>`;
+    : `<strong>Eight yes/no questions</strong>One friend answers and taps. They read the topic aloud and keep the answer secret. A wrong guess uses a question. After eight questions you get one last guess.<p>Solve it for 2 points. Stuck after four questions? Ask your friend to tap Show hints. They can read you two clues. Solving the card now earns 1 point.</p>`;
   return `<section class="setup g${featured}">
  <small>${games[featured].name} · ${loud ? "Round " + (1 + Math.floor(match.turn / 2)) + " of 3" : "One turn each"}</small>
  <h1>${loud ? teamNames[team] : "Player " + (match.turn + 1)}, you’re up!</h1>
@@ -62,6 +62,9 @@ function wordSize(word: string): string {
 function wordFace(word: string): string {
   return `<div class="word"><h1 class="${wordSize(word)}${word.length > 14 ? " phrase" : ""}">${word}</h1></div>`;
 }
+function hintList(card: WordCard): string {
+  return `<div class="spokenHints"><b>Read one aloud. Still stuck? Try the other.</b><ol>${card.hints.map((hint) => `<li>${hint}</li>`).join("")}</ol></div>`;
+}
 function binClues(current: WordCard, used: number): string {
   const last = used === 8;
   const undo =
@@ -70,12 +73,12 @@ function binClues(current: WordCard, used: number): string {
   const reminder = last
     ? "One final guess."
     : used
-      ? "Say and tap Yes or No. Wrong guess? Tap No."
-      : "Read the topic aloud. Say and tap Yes or No.";
+      ? "Wrong guess? Tap No. Right? Tap Got it!"
+      : "Read only the topic aloud. Say and tap Yes or No.";
   const help = match.rescued
-    ? `<b>Say “Starts with ${current.word[0]}” and mime one clue. Worth 1.</b>`
+    ? hintList(current)
     : used >= 4
-      ? button("rescue", "Offer help · Letter + mime for 1 pt", "aid")
+      ? button("rescue", "Show hints · Solve for 1 instead of 2", "aid")
       : !used && !match.swapped
         ? button("swap", "Unknown card? Swap once", "aid")
         : "";
@@ -144,7 +147,7 @@ function recap(): string {
         : " · Dare missed · minimum 0";
   const outcome = loud
     ? `${teamNames[turnTeam(match)]} · ${hits} right${dare}`
-    : `Player ${match.turn + 1} · ${match.rescued ? "Used help" : "No help"} · ${match.answers.length}/8 questions`;
+    : `Player ${match.turn + 1} · ${match.rescued ? "Used hints" : "No hints"} · ${match.answers.length}/8 questions`;
   const scores = loud
     ? `<span>The Rats <b>${a}</b></span><span>The Pigeons <b>${b}</b></span>`
     : `<span>Group <b>${a} ${a === 1 ? "pt" : "pts"}</b></span><span>Target <b>${match.turns}</b></span>`;

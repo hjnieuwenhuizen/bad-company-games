@@ -80,7 +80,7 @@ Filter the shelf by group size, mood or time. Each game has an illustrated **How
 | Game | What happens around the table |
 | --- | --- |
 | **[Loud & Wrong](prototype/NOTES.md#loud--wrong--410-players--two-teams)**<br>4–10 players · 6 min | Two teams. Five cards. 45 seconds per turn. How would you get a teammate to guess “vacuum cleaner” using only sound effects and gestures? |
-| **[Am I a Bin?](prototype/NOTES.md#am-i-a-bin--210-players--one-group)**<br>2–10 players · 10 min | Hold the answer against your forehead. Ask up to eight yes/no questions. Take a hint after four and a correct guess earns one point instead of two. |
+| **[Am I a Bin?](prototype/NOTES.md#am-i-a-bin--210-players--one-group)**<br>2–10 players · 10 min | Hold the answer against your forehead. Ask up to eight yes/no questions. After four questions a friend can reveal two hints to read aloud. A correct guess then earns one point instead of two. |
 | **[Getaway Classic](games/getaway.md#classic--one-shared-phone-or-paper)**<br>4–8 players · 10 min | Open the [offline download](https://github.com/hjnieuwenhuizen/bad-company-games/releases/latest/download/Riot-Club.html). Count down together, show one to four fingers for your route and let one phone keep score. |
 
 For either forehead game, pick a pack and tap **Start game**. Face the screen towards your friends and let one of them tap. Start with **Objects** (400 cards), skip celebrity trivia with **Party mix** (1,700) or play **Everything** (2,000). Both games share [six packs and a local draw history](prototype/NOTES.md#shared-phone-categories).

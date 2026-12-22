@@ -57,7 +57,7 @@ test("the main action always starts setup, with an optional illustrated guide be
         d.defaultView.Node.DOCUMENT_POSITION_FOLLOWING,
     );
     assert.ok(d.querySelector('[data-do="guide-prev"]').disabled);
-    const pages = id === 0 ? 8 : id === 2 ? 5 : 4;
+    const pages = id === 0 ? 8 : id === 2 ? 7 : 5;
     for (let i = 1; i <= pages; i++) {
       has("Step " + i + " of " + pages);
       assert.ok(d.querySelector(".picture > *"));
@@ -219,15 +219,15 @@ test("both teams get matching rules, different on replay, and no duplicate cards
   assert.equal(modes.size, 12);
 });
 
-test("a halfway mime leaves four questions and the final guess intact", (t) => {
+test("opening the hint list halfway leaves four questions and the final guess intact", (t) => {
   const { click, has } = session(t);
   click("open-8");
   click("ready");
   click("begin");
   for (let i = 0; i < 4; i++) click("answer-no");
-  has("Letter + mime");
+  has("Show hints");
   click("rescue");
-  has("mime one clue");
+  has("Read one aloud");
   has("4 questions left");
   for (let i = 0; i < 4; i++) click("answer-yes");
   has("Final guess");
@@ -497,7 +497,10 @@ test("all packs support ten full matches and cycle without immediate repeats", (
     "taylorswift,beyonce,taylorswift,beyonce,taylorswift,beyonce",
   );
   assert.throws(
-    () => run('parseWords("# Test\\n## Test\\nYo yo|Yo-yo")'),
+    () =>
+      run(
+        'parseWords("# Test\\n## Test\\nYo yo|Pull|String\\nYo-yo|Twist|Toy")',
+      ),
     /Invalid card/,
   );
 });
@@ -630,6 +633,8 @@ test("the press invitation, lobby and worked verdict teach the same actions as p
   click("guide-next");
   run("render(false)");
   has("Why VIP seats?");
+  click("guide-next");
+  has("checking tickets");
   click("guide-next");
   has("Jo ★ +3");
   assert.equal(run("sent.length"), 0);
@@ -810,14 +815,17 @@ test("interactive guide choices teach the consequences without starting play", (
       click("example-1");
       has("No stars would lose 1");
       click("guide-next");
+      has("Unplayed evidence");
+      click("guide-next");
       has("25 seconds");
       click("guide-next");
-      has("Unplayed evidence");
-      has("Ties share");
+      has("tie for first");
     } else {
       click("guide-next");
       click("example-1");
       has(game === 7 ? "This turn earns 2" : "Yes records a question");
+      click("guide-next");
+      has(game === 7 ? "one clue word per guess" : "one last guess");
       click("guide-next");
       has(game === 7 ? "Three rounds · Six turns" : "Total 4");
     }
@@ -860,9 +868,10 @@ test("Fine Print teaches a complete switch, costs, and vote timing on the shelf 
     click("guide-next");
     has("first use is free");
     click("guide-next");
-    has("Jo +3 · Sam +0");
     has("Lock purchase");
     has("Lock prediction");
+    click("guide-next");
+    has("Jo +3 · Sam +0");
     click("example-1");
     has("No switch bonus");
     click("example-0");
@@ -870,7 +879,8 @@ test("Fine Print teaches a complete switch, costs, and vote timing on the shelf 
     click("guide-next");
     has("40 seconds");
     has("No final buyers means no points");
-    has("Ties share");
+    click("guide-next");
+    has("tie for first");
     assert.equal(run("contractChoice"), null);
     assert.equal(run("votes.size+deals.size"), 0);
   }
@@ -1013,32 +1023,33 @@ const essentialLessons = new Map([
       "random scorer",
       "Vehicles pay double",
       "Agenda +5 · Diamond +5 · Total 29",
-      "Ties share",
+      "tie for first",
     ],
   ],
   [
     1,
     [
-      "Host goes first",
+      "Sam hosts, so Sam goes first",
       "Try the other scandal",
       "Bring a lawyer before",
       "Go live",
       "make up an excuse",
       "Drop evidence",
       "five seconds",
-      "four between interruptions",
-      "once per match for +2",
-      "−1 if you get none",
+      "wait four seconds",
+      "once per match",
+      "earn 2 extra points",
+      "lose 1 point",
       "halfway twist",
       "25 seconds",
-      "lock a star",
+      "Lock star",
       "can’t vote for yourself",
       "Jo ★ +3",
       "35 seconds",
       "50–75 seconds",
       "Unplayed evidence",
       "missed vote",
-      "Ties share",
+      "tie for first",
     ],
   ],
   [
@@ -1052,15 +1063,15 @@ const essentialLessons = new Map([
       "Start final vote",
       "Lock purchase",
       "Lock prediction",
-      "1 per sale",
+      "1 point per sale",
       "Jo +3 · Sam +0",
       "prediction of zero",
       "sells twice",
       "40 seconds",
-      "You score zero",
-      "A missed first vote",
+      "you score zero",
+      "missed the first vote",
       "No final buyers",
-      "Ties share",
+      "tie for first",
     ],
   ],
   [
@@ -1069,16 +1080,18 @@ const essentialLessons = new Map([
       "two teams",
       "forehead",
       "Start 45 seconds",
-      "Got it for 1 point",
-      "Tap Pass for zero",
+      "Got it! for each correct answer",
+      "tap Pass",
+      "card scores zero",
       "Take the dare once",
-      "4 or 5 right for +2",
-      "lose 1, minimum zero",
-      "Sounds allowed",
-      "One clue word per guess",
+      "four or five right and add 2 points",
+      "lose 1 point",
+      "can’t drop below zero",
+      "Sounds are allowed",
+      "one clue word per guess",
       "unfinished card earns zero",
       "correct the recap",
-      "Ties share",
+      "tie for first",
       "nicknames",
     ],
   ],
@@ -1087,18 +1100,19 @@ const essentialLessons = new Map([
     [
       "forehead",
       "only the topic",
-      "swapped once before question one",
-      "two of eight questions",
+      "Swap once before the first question",
+      "eight questions",
       "wrong guess uses a question",
       "After four questions",
-      "Offer help",
-      "mime",
-      "1 instead of 2",
-      "final guess for 0",
+      "Show hints",
+      "Often in bird feeders",
+      "From a tall yellow flower",
+      "2 points to 1",
+      "one last guess",
       "clockwise",
       "Total 4",
-      "No timer",
-      "Give up scores 0",
+      "no timer",
+      "Give up for zero",
       "Undo",
       "can’t be taken back",
       "Missed it",
@@ -1138,4 +1152,77 @@ test("Next alone teaches the rules on every shelf, host and guest path", (t) => 
       run('room=table=undefined;go("shelf")');
     }
   }
+});
+test("Every Bin answer has two short spoken clues and a topic that keeps the answer hidden", (t) => {
+  const { run } = session(t, site);
+  for (const { word, topic, hints } of run("deck")) {
+    assert.equal(hints.length, 2, word);
+    assert.notEqual(hints[0], hints[1], word);
+    for (const clue of [topic, ...hints]) {
+      assert.ok(clue.length > 2 && clue.length <= 48, word + " · " + clue);
+      assert.ok(
+        !clue.toLowerCase().includes(word.toLowerCase()),
+        word + " · " + clue,
+      );
+    }
+  }
+  for (const [id, topic] of [
+    ["sunflowerseeds", "Nuts and seeds"],
+    ["pumpkinseeds", "Nuts and seeds"],
+    ["pinenuts", "Nuts and seeds"],
+    ["telescope", "Optical equipment"],
+    ["toaster", "Kitchen equipment"],
+  ]) {
+    assert.equal(run('byWordId.get("' + id + '").topic'), topic);
+  }
+  assert.throws(
+    () => run('parseWords("# Pack\\n## Topic\\nCard|Missing second clue")'),
+    /Invalid card/,
+  );
+});
+test("Sunflower seeds uses the live example and never reveals hints until requested", (t) => {
+  const { click, run, d, has } = session(t);
+  click("open-8");
+  click("guide-next");
+  click("guide-next");
+  const list = () =>
+    [...d.querySelectorAll(".spokenHints li")].map((e) => e.textContent);
+  const expected = ["Often in bird feeders", "From a tall yellow flower"];
+  assert.deepEqual(list(), expected);
+  click("ready");
+  assert.doesNotMatch(
+    d.querySelector("#app").textContent,
+    /Sunflower seeds|mime|letter/i,
+  );
+  click("begin");
+  run('match.current=byWordId.get("sunflowerseeds");render(false)');
+  has("Nuts and seeds");
+  for (let i = 0; i < 4; i++) {
+    assert.equal(d.querySelector("[data-do=rescue]"), null);
+    click("answer-no");
+  }
+  assert.deepEqual(list(), []);
+  has("Solve for 1 instead of 2");
+  click("rescue");
+  assert.deepEqual(list(), expected);
+  has("4 questions left");
+  has("Got it! +1");
+  click("answer-yes");
+  click("undo");
+  assert.deepEqual(list(), expected);
+  click("got");
+  assert.equal(run("match.scores[0]"), 1);
+  click("correct-0");
+  assert.equal(run("match.scores[0]"), 0);
+  click("correct-0");
+  click("handoff");
+  click("begin");
+  assert.deepEqual(list(), []);
+  has("Got it! +2");
+  for (let i = 0; i < 8; i++) click("answer-yes");
+  click("rescue");
+  has("Final guess");
+  assert.equal(list().length, 2);
+  click("miss");
+  assert.equal(run("match.scores[0]"), 1);
 });

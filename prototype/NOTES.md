@@ -51,7 +51,9 @@ Pick the player count. The guesser holds the screen facing out. A friend taps **
 
 Ask up to eight yes/no questions. A friend says and taps the answer. A wrong guess uses one question, so tap **No**. Undo a mistaken answer. After eight questions, make one last guess.
 
-A correct guess earns two points. After four questions the guesser can ask for help. Tap **Offer help**, say the first letter and mime one clue. A solve now earns one point. Misses earn zero. Pass clockwise until everyone has had a turn. Aim for a group total equal to the player count or higher.
+A correct guess earns two points. After four questions the guesser can ask for help. Tap **Show hints** and read the first clue aloud. Read the second if the guesser is still stuck. Opening the hints makes this turn worth one point. It doesn’t use a question. Misses earn zero. Pass clockwise until everyone has had a turn. Aim for a group total equal to the player count or higher.
+
+For example, read **Nuts and seeds** aloud. Keep **Sunflower seeds** facing away from the guesser. If they ask for a hint after four questions, try “Often in bird feeders”, then “From a tall yellow flower”. A correct guess now earns one point. All 2,000 cards include two clues that work offline.
 
 ### Getaway · 4–8 players
 

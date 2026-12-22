@@ -6,7 +6,7 @@ Defend something absurd while your friends produce evidence you’ve never seen.
 
 ## Before the microphones go on
 
-One player taps **Start game**, chooses a nickname and shows the QR. Friends scan or enter the room code. Read the four illustrated panels and tap **I’m ready**. The host starts. Keep your phone to yourself.
+One player taps **Start game**, chooses a nickname and shows the QR. Friends scan or enter the room code. Read the five illustrated panels and tap **I’m ready**. The host starts. Keep your phone to yourself.
 
 ## One case
 
@@ -40,7 +40,7 @@ Sam gets two stars for two points. Jo gets one star and the two-point bonus for 
 
 ## First-time review for v0.8.0
 
-A walkthrough on a 360 × 720 viewport found that **Go live** was partly offscreen and the vote confirmation fell below a long list of reporters. Shorter setup copy and a pinned vote button fixed those two cases. The four tutorial panels cover the host, speaker, reporters and the handover. The score example uses the same bonus calculation as the live verdict.
+A walkthrough on a 360 × 720 viewport found that **Go live** was partly offscreen and the vote confirmation fell below a long list of reporters. Shorter setup copy and a pinned vote button fixed those two cases. The five tutorial panels cover the host, speaker, reporters and the handover. The score example uses the same bonus calculation as the live verdict.
 
 The packaged interface tests cover three and eight seats, a speaker handover, an empty vote, scoring and a rematch. The deck test checks every group size from three to eight over ten matches. The eight-person layout check used synthetic snapshots. The live check used three independent anonymous Firebase clients and a scripted disconnect. The speakers each gave their star to the next player, who had risked Front page. All three finished tied on five points. The first two matches exposed a race during teardown. Firebase removed the room but the host could disconnect before receiving confirmation. A separate two-client lobby test verified the closing fix and identity cleanup.
 

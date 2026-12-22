@@ -139,7 +139,8 @@ function replaceUnknown(game: ForeheadMatch): void {
   game.current = drawWord(game.theme);
 }
 function takeRescue(game: ForeheadMatch): void {
-  if (game.mode === "bin" && game.answers.length >= 4) game.rescued = true;
+  if (game.mode === "bin" && game.current && game.answers.length >= 4)
+    game.rescued = true;
 }
 function undoAnswer(game: ForeheadMatch): void {
   // Hints already spoken aloud cannot be taken back.

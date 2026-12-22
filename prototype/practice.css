@@ -938,3 +938,98 @@ a.join {
   font-size: 15px;
   margin: 10px 0 0;
 }
+.spokenHints {
+  color: var(--fg);
+  background: var(--panel);
+  border-radius: 12px;
+  text-align: left;
+  padding: 10px 12px;
+  margin: 6px auto 0;
+  font: 700 16px/1.3 DM;
+}
+.spokenHints b {
+  color: var(--tag);
+  font-size: 14px;
+}
+.spokenHints ol {
+  padding: 0;
+  margin: 6px 0 0;
+  list-style-position: inside;
+}
+.spokenHints li::marker {
+  color: var(--card, var(--tag));
+}
+.spokenHints li + li {
+  margin-top: 4px;
+}
+.binHints .aid {
+  min-height: 44px;
+}
+@media (orientation: landscape) and (max-height: 530px) {
+  .face.aqua:has(.spokenHints) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+  .face.aqua:has(.spokenHints) > :is(.status, div:last-child) {
+    grid-column: 1/-1;
+  }
+  .face.aqua:has(.spokenHints) {
+    grid-template-rows: auto 1fr auto;
+  }
+  .face.aqua:has(.spokenHints) .word h1 {
+    font-size: min(var(--fit), 6vw, 13svh);
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .face .spokenHints {
+    font-size: 14px;
+    margin-top: 3px;
+    padding: 5px 9px;
+  }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .face.aqua {
+    gap: 7px;
+    padding-block: 9px;
+  }
+  .face.aqua .tile {
+    min-height: 48px;
+  }
+  .face.aqua .word {
+    min-height: 80px;
+  }
+}
+.guide .slide p + p {
+  margin-top: -5px;
+}
+.guide .slide p b {
+  color: var(--tag);
+}
+.guide .spokenHints {
+  margin: 0;
+  width: 100%;
+  max-width: 370px;
+}
+.guide .slide h3,
+.guide .slide > p {
+  text-align: left;
+}
+.guide .slide > p {
+  line-height: 1.48;
+}
+.guide .slide h3 {
+  text-wrap: balance;
+}
+.guide .spokenHints li {
+  padding-block: 3px;
+}
+@container (max-width:350px) {
+  .guideDots {
+    gap: 3px;
+  }
+  .guideDots i {
+    width: 5px;
+  }
+  .guideDots i.on {
+    width: 9px;
+  }
+}

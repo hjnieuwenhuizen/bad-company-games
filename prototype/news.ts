@@ -8,55 +8,88 @@ function resetNews(): void {
   useBet = false;
   star = -1;
 }
+
 function newsGuide(): GuideStep[] {
   return [
     {
       title: "Sam defends the scandal",
-      picture: `<div class="dcDemo"><div class="dcLine">${art(1)} ● Live · Sam</div><b>You sold tickets to your own funeral.</b><span>“I wanted to meet my fans.”</span></div>`,
+      picture: `<div class="dcDemo"><div class="dcLine">${art(1)} Sam’s scandal</div><b>You sold tickets to your own funeral.</b><span>“It was the only way to get my family here on time.”</span></div>`,
       caption:
-        "Host goes first. Keep the scandal or tap Try the other scandal. Need help? Bring a lawyer before you tap Go live. Read it aloud and make up an excuse. Defend once each. Most points wins.",
+        "One person has to explain a ridiculous scandal. Everyone else plays a reporter trying to poke holes in the story. The funniest answers and interruptions earn votes. Everyone gets one turn to defend themselves.",
+      detail:
+        "Sam hosts, so Sam goes first. Keep the scandal or tap <b>Try the other scandal</b>. For backup, tap <b>Bring a lawyer</b> before going live. The next player helps Sam make up an excuse and can still play their evidence.",
       example: {
         prompt: "How would you start?",
         options: [
           [
             "Go live solo",
-            "You get five seconds to start talking before friends can interrupt. Keep explaining until voting starts.",
+            "Read the scandal aloud. You get five seconds to start your story before reporters can interrupt.",
           ],
           [
             "Bring a lawyer",
-            "The next player helps you improvise and can still drop evidence. Now tap Go live. It costs nothing.",
+            "It costs nothing. Ask your friend, “Can you explain our very reasonable funeral booking fee?” Then tap Go live.",
           ],
         ],
       },
     },
     {
-      title: "Jo interrupts. Sam keeps talking.",
-      picture: `<div class="dcDemo"><div class="dcLine">Jo · Private evidence</div><b>A seating plan with a VIP section</b><span class="dcTap">Drop evidence</span></div>`,
+      title: "Interrupt with your evidence",
+      picture: `<div class="dcDemo"><div class="dcLine">Jo’s private evidence</div><b>A seating plan with a VIP section</b><span>Jo · “Why VIP seats?”</span><span>Sam · “Better view of the coffin.”</span></div>`,
       caption:
-        "You’re a reporter. Wait for a gap, then tap Drop evidence and read your card. Jo asks “Why VIP seats?” Sam says “Better view of the coffin.” One card each. Wait five seconds at the start and four between interruptions. Before dropping, risk Front page once per match for +2 if you get any stars, or −1 if you get none.",
+        "Sam taps <b>Go live</b>, reads the scandal aloud and starts talking. Each reporter gets one private piece of evidence. After five seconds, Jo can tap <b>Drop evidence</b>, read the card aloud and ask a question. Give Sam time to answer. The next reporter must wait four seconds.",
+      detail:
+        "Before dropping a card, a reporter can tap <b>Risk front page</b> once per match. Get at least one star and earn 2 extra points. Get none and lose 1 point, even if that takes you below zero.",
       example: {
-        prompt: "Jo earns one star. What if she chose…",
+        prompt: "Jo earns one star. What did her choice change?",
         options: [
           [
             "Drop evidence",
-            "One star earns " +
+            "Jo earns " +
               pressScore(1, false) +
-              " point. You can save Front page for another turn.",
+              " point. She can still risk Front page on a later turn.",
           ],
           [
             "Risk front page",
-            "Before dropping, Jo risks her one Front page. One star earns " +
+            "Jo earns " +
               pressScore(1, true) +
-              " points. No stars would lose 1.",
+              " points. No stars would lose 1 point.",
           ],
         ],
       },
     },
     {
-      title: "Explain the twist. Vote in secret.",
-      picture: `<div class="dcDemo"><div class="dcLine">Breaking · You arrived late.</div><b>“I got stuck in my own traffic.”</b><span>Sam ★★ +2　 Jo ★ +${pressScore(1, true)}</span></div>`,
+      title: "Talk your way out of the twist",
+      picture: `<div class="dcDemo"><div class="dcLine">Breaking news</div><b>You arrived late to your own funeral.</b><span>Sam · “I was outside checking tickets. Half of you were on the guest list twice.”</span></div>`,
       caption:
-        "Sam has to explain the halfway twist too. At the buzzer everyone has 25 seconds to tap a name and lock a star. Vote for the speaker or a reporter who dropped evidence. Each star is 1 point. You can’t vote for yourself. Jo’s Front page beats Sam by 1.",
+        "The defence lasts 50–75 seconds, depending on the group size. At the halfway twist, everyone sees a new detail. Sam has to explain it without contradicting the story so far.",
+      detail:
+        "Reporters can keep interrupting until the buzzer. Jo has already used her card, so it’s Ari’s chance. If Ari would rather sit this one out, just keep the card private. Unplayed evidence can’t earn stars.",
+    },
+    {
+      title: "Vote for the funniest moment",
+      picture: scene(
+        "Three players, three votes",
+        "Jo and Ari vote for Sam → 2 stars",
+        "Sam votes for Jo → 1 star",
+        "Sam ★★ +2 · Jo ★ +" + pressScore(1, true),
+      ),
+      caption:
+        "Everyone has 25 seconds to vote privately. Tap a name, then <b>Lock star</b>. Choose the speaker or a reporter who actually dropped evidence. You can’t vote for yourself. If nobody is eligible, tap <b>Sit out this vote</b> and confirm. A missed vote gives no star.",
+      detail:
+        "Each star is worth 1 point. Sam got two stars, but Jo risked Front page. Her one star plus the two bonus points puts her ahead. Ari kept quiet and scores zero.",
+    },
+    {
+      title: "Now it’s Jo’s turn to explain",
+      picture: scene(
+        "A new scandal for each speaker",
+        "Sam defends → Jo → Ari",
+        "Jo starts the next case with 3 points.",
+        "Sam has 2. Ari still has a turn to come.",
+      ),
+      caption:
+        "Tap <b>Next case</b>. Jo now gets two scandals to choose from. Sam and Ari get fresh evidence. If the speaker hasn’t started after 35 seconds of setup, anyone can start the case for them.",
+      detail:
+        "You keep your points when you change roles. When everyone has defended once, the highest total wins. If you tie for first, you share the win. In a rematch, scores reset and everyone can risk Front page again.",
     },
   ];
 }
@@ -65,7 +98,7 @@ function dcHelp(): string {
  <p>One defence each. Read your scandal aloud. Explain it, the evidence and the halfway twist without changing your story. A lawyer can help you speak.</p>
  <p>Reporters, interrupt one at a time. Tap Drop evidence, then read it aloud. A lawyer also has a card and should try to make it sound innocent. Skip by keeping quiet.</p>
  <p>Once per match, a reporter can risk Front page before publishing. Get any stars this turn for +2 extra. No stars costs 1. You can go below zero.</p>
- <p>Everyone has 25 seconds to vote for another player’s funniest defence or published interruption. One point per star. No vote gives no star. Highest total wins. Ties share the win.</p></details>`;
+ <p>Everyone has 25 seconds to vote for another player’s funniest defence or published interruption. One point per star. No vote gives no star. Highest total wins. If you tie for first, you share the win.</p></details>`;
 }
 function dcBtn(
   action: string,
@@ -230,7 +263,7 @@ function newsResults(
   const missing = ids.filter((id) => cast[id] === undefined).length,
     pass = ids.filter((id) => cast[id] === 0).length;
   return `<h1>${title}</h1><p class="hint">${missing} timed out · ${pass} skipped voting. One point per star.</p><div class="dcTable">${results}</div>
- <p>${final ? "Everyone’s had the mic. Ties share the win." : "Up next · " + newsName(t, ids[n % t.size])}</p>
+ <p>${final ? "Everyone’s had the mic. If you tie for first, you share the win." : "Up next · " + newsName(t, ids[n % t.size])}</p>
  ${n >= 10 * t.size ? "<p>Ten games done. Open a fresh room.</p>" : button("advance", wait ? "Results · " + wait + "s" : final ? "Rematch · Fresh scandals" : "Next case", "primary", wait || pending || !connected ? "disabled" : "")}`;
 }
 function newsAction(key: string): void {
