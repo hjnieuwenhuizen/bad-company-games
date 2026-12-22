@@ -4,7 +4,7 @@ Firebase Hosting serves the game. The online module loads only for Getaway room 
 
 ## Version compatibility
 
-Refresh all phones and create a new room for the v0.4.0 full heist. Existing legacy seats can finish a previous game with classic payouts. New admissions require edition 4 and a private deal. The visual guide uses fixed examples and never submits a move.
+Refresh all phones and create a new room for v0.6.0. Edition 5 adds readiness to the edition 4 heist. Existing seats can reconnect and finish older games. Only edition 5 accepts new seats. The visual guide uses fixed examples and never submits a move.
 
 ## Private deals
 
@@ -15,10 +15,10 @@ The action codes 6 and 7 mean sidecar and van betrayals. The database checks the
 ## Privacy and trust
 
 - [Anonymous Auth](https://firebase.google.com/docs/auth/web/anonymous-auth) provides a browser identity. Clearing browser data, switching browsers or using the other domain can lose the seat. Two tabs in one browser are the same player.
-- A locally generated QR code contains an HTTPS link with an eight-character, 40-bit random room code in the fragment. There is no credential in the invite. Anyone with the code can take an open seat before the game begins. Use a nickname. Peers see nicknames, seat numbers, UIDs and lock status. The host can close an unwanted lobby.
+- A locally generated QR code contains an HTTPS link with an eight-character, 40-bit random room code in the fragment. There is no credential in the invite. Anyone with the code can take an open seat before the game begins. Use a nickname. Peers see nicknames, seat numbers, UIDs, readiness and lock status. The host can close an unwanted lobby.
 - The client gets the web app configuration from [Firebase Hosting](https://firebase.google.com/docs/hosting/reserved-urls). Web app configuration is public. The database checks every operation using [Realtime Database rules](https://firebase.google.com/docs/database/security). No admin credentials or privileged API run in the browser.
 - A room has a member-readable `table` and separately protected `picks/{turn}/{uid}`. No parent read or list permission. Nonmembers who already know a code can check the lobby size and their own admission. Creating or joining pairs the seat, nickname and increasing size atomically. Admissions are limited to one per identity per three seconds. The roster freezes at 4–8 people.
-- The host starts. After 90 seconds a different member can take over starting. Members submit a route and matching lock atomically. There is no overwrite or unlock. Rules permit a reveal timestamp once everyone has locked or after 60 seconds of server time. Only then may members read that turn. A connected phone requests the transition, so when all phones sleep the next returning phone completes it. Animation timing depends on the network.
+- Each admission atomically sets the new member’s ready flag to false. Members can change only their own boolean while the lobby is open. The first start requires all occupied seats ready. The host starts, or any member after 90 seconds with the same requirement. A missing player must rejoin on the same browser or the group can create another room. The lobby check applies only to the first launch. Rematches use the existing crew. Members submit a route and matching lock atomically. There is no overwrite or unlock. Rules permit a reveal timestamp once everyone has locked or after 60 seconds of server time. Only then may members read that turn. A connected phone requests the transition, so when all phones sleep the next returning phone completes it. Animation timing depends on the network.
 - No shared score field can be forged. Phones calculate totals from the immutable history. A missing ballot scores zero and occupies no seat. A member can advance after five seconds. Rematches continue the turn counter, capped at 50 turns per room, so the first turn of a rematch cannot accept an old pick.
 - Access expires after two hours. Hosts can erase the room in the lobby or after a match. A connected client tries to delete the expired room. Abandoned rooms may remain stored but inaccessible. The last admission marker per UID and anonymous accounts persist separately. There is no scheduled cleanup service.
 

@@ -7,9 +7,11 @@ Score the most points after five escapes. Tied winners share the glory.
 
 ## Full heist · QR rooms
 
-[Play online](https://bad-company-games.web.app/) with one phone each. Tap **Start game**, enter a nickname and show friends your QR code. Everyone can follow the illustrated example under **How to play** before the host starts the first round.
+[Play online](https://bad-company-games.web.app/) with one phone each. Tap **Start game**, enter a nickname and show friends your QR code. Read the three illustrated steps, then tap **I’m ready**. Everyone, including the host, must be ready before the first 60-second timer starts. Tap **Undo** to take more time before launch.
 
-One player hosts, the others scan or type the code. Read the round event aloud. Talk, promise, lie. Pick a ride and lock it privately within 60 seconds. Everyone reveals together. A timeout earns zero and takes no seat.
+The host taps **Start Getaway** once the whole group has joined and is ready. Read the round event. Keep your agenda and any police tip private. The suggested line is optional. Talk, promise, lie. Pick a ride and lock it privately within 60 seconds. Everyone reveals together. A timeout earns zero and takes no seat.
+
+**First deal.** Ari, Bo and Sam agree to take the van. Dev calls the bike. Keep the deal and they earn 4, 4, 4 and 5. If Sam switches to the bike and Dev stays, both vehicles fail. All four earn zero. Each score tells you why.
 
 | Round | New rule |
 | --- | --- |

@@ -320,10 +320,7 @@ a.join {
 .guideHeading,
 .guideNav,
 .guideDots,
-.receipt span,
-.fingerKey span,
-.loot,
-.sampleScore {
+.fingerKey span {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -412,9 +409,7 @@ a.join {
 }
 .screenCut,
 .receipt,
-.fingerKey,
-.secrets,
-.sampleScore {
+.fingerKey {
   width: min(100%, 340px);
   background: var(--bg);
   padding: 9px 12px;
@@ -494,49 +489,40 @@ a.join {
   border-top: 1px solid var(--line);
 }
 .receipt td {
-  width: 17%;
+  width: 33%;
   font-weight: 700;
-}
-.receipt.trick td {
-  width: 15%;
 }
 .earned,
 .busted {
-  font-size: 17px;
   color: #68efc2;
 }
 .busted {
   color: #ff9ec4;
 }
-.secrets .mission {
-  margin: 0 0 6px;
+.planArt {
+  text-align: center;
 }
-.intercept {
-  color: #68efc2;
-  font-weight: 700;
+.planArt .vanArt {
+  display: block;
+  max-width: 280px;
+}
+.planArt b {
+  display: inline-block;
+  background: var(--bg);
+  padding: 5px 12px;
   font-size: 15px;
+  border-radius: 10px;
 }
-.loot {
-  gap: 16px;
-  font: 58px/1 Bang;
-  text-shadow: 3px 4px #171522;
-}
-.loot svg {
-  width: 90px;
-  height: 75px;
-  filter: drop-shadow(3px 4px #171522);
+.planArt b svg {
+  color: var(--accent);
+  margin-right: 5px;
 }
 .fingerKey {
   gap: 12px;
   font-size: 15px;
 }
-.fingerKey b,
-.sampleScore {
+.fingerKey b {
   color: var(--accent);
-}
-.sampleScore {
-  justify-content: space-around;
-  font-weight: 700;
 }
 .dialogue {
   display: grid;
@@ -583,9 +569,6 @@ a.join {
   .fingerKey,
   .A .screenCut .route {
     font-size: 13px;
-  }
-  .receipt svg {
-    display: none;
   }
 }
 .help summary {

@@ -99,3 +99,13 @@ function score(twist: number, picks: (Route | null)[]): number[] {
     return points;
   });
 }
+
+function classicReason(offer: Offer, riders: number, points: number): string {
+  if (!offer.seats) return points === 3 ? "Empty bike bonus" : "Safe walk";
+  if (offer.seats === riders) return "Exact fit";
+  return (
+    (riders > offer.seats ? "Too many riders" : "Too few riders") +
+    " · needed " +
+    offer.seats
+  );
+}

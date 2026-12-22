@@ -13,9 +13,9 @@ and the phones deal the secrets. The arguments happen in person.
 
 ## How to start
 
-Choose a game and tap **Start game**. For Getaway, enter a nickname and tap **Create room & show QR**. Each friend scans with their phone or enters the code under **Join room**. Tap **Start Getaway** when everyone is in.
+Choose a game and tap **Start game**. For Getaway, enter a nickname and tap **Create room & show QR**. Each friend scans with their phone or enters the code under **Join room**. Everyone taps **I’m ready** in the lobby. The host then taps **Start Getaway**.
 
-Each game has a visual **How to play** guide below the start button. In Getaway the first three panels explain a turn. The remaining panels cover Double Cross, police and the diamond. The guide is also in the lobby.
+Each game has a visual **How to play** guide below the start button. Getaway shows a four-person deal and two possible endings in three panels. QR guests see the same guide. The game teaches Double Cross, police and the diamond as they appear.
 
 Read the [Getaway balance results](games/getaway-balance.md). Use the [group playtest](games/playtest.md) for every new game. Watch what people choose to replay.
 

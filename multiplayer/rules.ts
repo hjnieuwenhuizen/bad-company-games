@@ -37,6 +37,12 @@ const admission =
   "newData.parent().parent().parent().child('admissions').child(auth.uid)";
 const claim =
   "newData.child('seats').child(newData.child('size').val()+'').val() === auth.uid && newData.child('players').child(auth.uid).exists()";
+// A seat may only change its own flag before launch. Test all occupied seats
+// against the committed roster, including after host takeover.
+const allReady = Array.from({ length: 8 }, (_, i) => {
+  const seat = table + ".child('seats/" + (i + 1) + "')";
+  return `(!${seat}.exists() || ${table}.child('ready').child(${seat}.val()).val() === true)`;
+}).join(" && ");
 const allLocked = Array.from({ length: 8 }, (_, i) => {
   const seat = table + ".child('seats/" + (i + 1) + "')";
   return (
@@ -92,7 +98,7 @@ const spend =
   " || " +
   unused(4) +
   "))))";
-const modern = table + ".child('edition').val() === 4";
+const modern = table + ".child('edition').val() >= 4";
 const bike =
   "(newData.val() === 1 && (!(" +
   modern +
@@ -149,7 +155,7 @@ const rules = {
           joined +
           " && (data.child('size').val() === newData.child('size').val() || (" +
           claim +
-          " && newData.child('edition').val() === 4 && newData.parent().child('deals').child(auth.uid).hasChildren(" +
+          " && newData.child('edition').val() === 5 && newData.child('ready').child(auth.uid).val() === false && newData.parent().child('deals').child(auth.uid).hasChildren(" +
           drawKeys +
           ")" +
           " && " +
@@ -164,7 +170,19 @@ const rules = {
             table +
             ".exists() && " +
             fresh +
-            " && newData.val() === 4",
+            " && newData.val() === 5",
+        },
+        ready: {
+          $uid: {
+            ".write":
+              auth +
+              " && auth.uid === $uid && " +
+              safe +
+              " && newData.isBoolean() && !" +
+              table +
+              ".child('turn').exists() && !newData.parent().parent().child('turn').exists()" +
+              " && newData.parent().parent().child('edition').val() === 5 && newData.parent().parent().child('players').child(auth.uid).exists()",
+          },
         },
         created: { ".write": auth + " && " + nowStamp },
         size: {
@@ -202,6 +220,10 @@ const rules = {
             " && " +
             table +
             ".child('size').val() >= 4 && newData.val() <= 50 && newData.parent().child('starts').child(newData.val()+'').val() === now && ((!data.exists() && newData.val() === 1 && (" +
+            table +
+            ".child('edition').val() !== 5 || (" +
+            allReady +
+            ")) && (" +
             first +
             " || now >= " +
             table +

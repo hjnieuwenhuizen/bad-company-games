@@ -24,6 +24,8 @@ const script = stripTypeScriptTypes(
     // Keep the standalone HTML self-contained. The shared rules module has no imports.
     read("../multiplayer/heist.ts").replace(/^export /gm, "") +
     "\n" +
+    read("banter.ts") +
+    "\n" +
     read("heist.ts") +
     "\n" +
     read("online.ts") +

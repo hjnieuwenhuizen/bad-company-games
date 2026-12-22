@@ -110,6 +110,9 @@ export class Session {
   now(): number {
     return Date.now() + this.offset;
   }
+  setReady(value: boolean): Promise<void> {
+    return update(this.path(""), { ["table/ready/" + this.uid]: value });
+  }
   start(turn: number): Promise<void> {
     return update(this.path(), begin(turn));
   }

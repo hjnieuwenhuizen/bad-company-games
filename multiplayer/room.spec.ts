@@ -56,6 +56,9 @@ try {
   await deny(update(ref(clients[1]), malformed));
   delete slips["5"];
   await deny(update(ref(clients[1]), malformed));
+  const skip = admission(code, "user1", "Skip", 1);
+  skip[path + "/table/ready/user1"] = true;
+  await deny(update(ref(clients[1]), skip));
   await join(1);
   await deny(get(ref(clients[1], "rooms")));
   await deny(get(at(2, "/table")));
@@ -82,7 +85,46 @@ try {
   await deny(set(at(2, "/table/players/user1"), "Hijack"));
   await deny(update(at(2), begin(1)));
   await deny(update(at(1), begin(2)));
+  await deny(update(at(1), begin(1)));
+  // Use the emulator clock fixture to exercise expiry without making tests wait two hours.
+  const setTime = async (key: string, value: number) => {
+    const r = await fetch(
+      "http://" +
+        endpoint +
+        "/" +
+        path +
+        "/table/" +
+        key +
+        ".json?ns=" +
+        projectId +
+        "-default-rtdb",
+      {
+        method: "PUT",
+        headers: {
+          Authorization: "Bearer owner",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(value),
+      },
+    );
+    assert(r.ok);
+  };
+  const ready = (i: number) => at(i, "/table/ready/user" + i);
+  await deny(set(ready(9), true));
+  await deny(set(at(1, "/table/ready/user2"), true));
+  await deny(set(ready(2), 1));
+  await deny(remove(ready(2)));
+  for (let i = 1; i <= 8; i++) await set(ready(i), true);
+  await set(ready(8), false);
+  await deny(update(at(1), begin(1)));
+  await setTime("created", Date.now() - 95000);
+  await deny(update(at(2), begin(1)));
+  await setTime("created", Date.now() - 1000);
+  await set(ready(8), true);
+  await deny(update(at(1), { ...begin(1), "table/ready/user1": false }));
+  await deny(update(at(2), begin(1)));
   await update(at(1), begin(1));
+  await deny(set(ready(8), false));
   await deny(remove(at(1)));
   await deny(update(at(2), reveal(2)));
   await deny(update(at(1), ballot(2, "user1", 4)));
@@ -108,29 +150,6 @@ try {
   await deny(get(at(1, "/picks")));
   await deny(update(at(2), ballot(1, "user2", 2)));
   await deny(update(at(2), begin(2)));
-  // Use the emulator clock fixture to exercise expiry without making tests wait two hours.
-  const setTime = async (key: string, value: number) => {
-    const r = await fetch(
-      "http://" +
-        endpoint +
-        "/" +
-        path +
-        "/table/" +
-        key +
-        ".json?ns=" +
-        projectId +
-        "-default-rtdb",
-      {
-        method: "PUT",
-        headers: {
-          Authorization: "Bearer owner",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(value),
-      },
-    );
-    assert(r.ok);
-  };
   await setTime("ends/1", Date.now() - 10000);
   await update(at(3), begin(2));
   await deny(update(at(1), ballot(1, "user1", 3)));

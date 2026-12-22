@@ -13,6 +13,7 @@ export type Table = {
   size: number;
   players: Seats;
   seats: Seats;
+  ready?: Record<string, boolean>;
   turn?: number;
   starts?: Record<number, number>;
   ends?: Record<number, number>;
@@ -33,7 +34,8 @@ export function admission(
       dealTurns.map((t, i) => [t, numbers[i]]),
     ),
     ["admissions/" + uid]: { at: now, code },
-    ...(seat === 1 ? { [path + "created"]: now, [path + "edition"]: 4 } : {}),
+    ...(seat === 1 ? { [path + "created"]: now, [path + "edition"]: 5 } : {}),
+    [path + "ready/" + uid]: false,
     [path + "size"]: seat,
     [path + "seats/" + seat]: uid,
     [path + "players/" + uid]: name,

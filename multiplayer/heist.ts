@@ -1,4 +1,4 @@
-// Pure rules shared by the connected game, rehearsal and simulations.
+// Pure rules shared by the connected game, visual guide and simulations.
 // Actions 1..4 select a route. 6 and 7 spend a Double Cross in the sidecar or van.
 export type Move = 1 | 2 | 3 | 4 | 6 | 7;
 export type Agenda = { job: number; target: number };
@@ -8,7 +8,17 @@ export type Escape = {
   informant: number;
   offers: { name: string; seats: number; points: number }[];
 };
+export type Receipt =
+  | { reason: "timeout" | "headcount" | "betrayed" | "collision"; points: 0 }
+  | {
+      reason: "paid";
+      base: number;
+      extra: number;
+      penalty: number;
+      points: number;
+    };
 export type Outcome = {
+  receipts: Receipt[];
   routes: number[];
   points: number[];
   crossed: boolean[];
@@ -73,6 +83,18 @@ export function canCross(plan: Escape, spent: boolean): boolean {
     plan.round >= 2 && (!spent || plan.event === "No Honour Among Thieves")
   );
 }
+// The offer card and the receipt share the same base payout.
+export function rideValue(
+  plan: Escape,
+  ride: number,
+  flagged: boolean,
+  riders: number,
+): number {
+  if (ride === 1 && flagged) return plan.round === 5 ? 2 : 1;
+  if (ride === 4 && plan.event === "Witness Protection" && riders === 1)
+    return 6;
+  return plan.offers[ride - 1].points;
+}
 export function resolveEscape(
   plan: Escape,
   moves: (Move | null)[],
@@ -105,20 +127,25 @@ export function resolveEscape(
   const stolen = routes.map(
     (ride, i) => exact[i] && crossed[i] && thieves[ride] === 1,
   );
-  const points = routes.map((ride, i) => {
-    if (!exact[i]) return 0;
-    if (ride === 4)
-      return plan.event === "Witness Protection" && riders[4] === 1 ? 6 : 1;
-    if (thieves[ride] === 1 && !crossed[i]) return 0;
-    if (thieves[ride] > 1 && crossed[i]) return 0;
-    const pay =
-      ride === 1 && previous?.hot[i]
-        ? plan.round === 5
-          ? 2
-          : 1
-        : plan.offers[ride - 1].points;
-    return Math.max(0, pay + (stolen[i] ? 3 : 0) - (ride === raid ? 2 : 0));
+  const receipts = routes.map((ride, i): Receipt => {
+    if (!ride) return { reason: "timeout", points: 0 };
+    if (!exact[i]) return { reason: "headcount", points: 0 };
+    if (thieves[ride] === 1 && !crossed[i])
+      return { reason: "betrayed", points: 0 };
+    if (thieves[ride] > 1 && crossed[i])
+      return { reason: "collision", points: 0 };
+    const base = rideValue(plan, ride, !!previous?.hot[i], riders[ride]);
+    const extra = stolen[i] ? 3 : 0;
+    const penalty = ride === raid && ride !== 4 ? 2 : 0;
+    return {
+      reason: "paid",
+      base,
+      extra,
+      penalty,
+      points: Math.max(0, base + extra - penalty),
+    };
   });
+  const points = receipts.map((item) => item.points);
   const before =
     plan.round === 4 ? start % moves.length : (previous?.holder ?? -1);
   let holder = before;
@@ -139,6 +166,7 @@ export function resolveEscape(
   );
   return {
     routes,
+    receipts,
     hot,
     points,
     crossed,

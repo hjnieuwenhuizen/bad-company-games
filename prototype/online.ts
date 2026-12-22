@@ -170,7 +170,7 @@ async function enterRoom(
           ? "Couldn’t create a room. Check your connection and wait a few seconds before retrying."
           : !name
             ? "Couldn’t restore this seat. Use the same browser you first joined with."
-            : "Check the code and connection. Full, expired and started rooms can’t accept new players.",
+            : "Check the code and connection. Ask your host to refresh and create a new room if this one is old, full or already started.",
     );
     if (submit) {
       submit.disabled = false;
@@ -198,23 +198,59 @@ function onlineTwist(t: RoomTable, turn: number): number {
   return heistOrder(index, t.created)[roundNumber(turn) - 1];
 }
 
+function lobbyReady(t: RoomTable): boolean {
+  return t.edition !== 5 || orderSeats(t).every((id) => t.ready?.[id] === true);
+}
 function liveLobby(s: RoomSession, t: RoomTable): string {
-  const host = t.seats[1] === s.uid,
-    canStart = host || s.now() >= t.created + 90000;
-  const invite = `<p>Scan with your phone camera or enter the code under <b>Join room</b>.</p>
- <div class="invite">${inviteQr}<strong>${s.code.slice(0, 4)} ${s.code.slice(4)}</strong>${button("copy", "Copy invite link", "link")}</div>
- `;
+  const host = t.seats[1] === s.uid;
+  const canStart = host || s.now() >= t.created + 90000;
+  const needsReady = t.edition === 5;
+  const ready = t.ready?.[s.uid] === true;
+  const seats = orderSeats(t);
+  const total = seats.filter((id) => t.ready?.[id]).length;
+  const invite = `<p>Friends scan this QR code or enter the code under <b>Join room</b>.</p>
+  <div class="invite">${inviteQr}<strong>${s.code.slice(0, 4)} ${s.code.slice(4)}</strong>${button("copy", "Copy invite link", "link")}</div>`;
+  const roll = seats
+    .map(
+      (id, i) =>
+        `<span>${t.players[id]}${id === s.uid ? " (you)" : ""}${i === 0 ? " · Host" : ""}${needsReady ? `<small class="${t.ready?.[id] ? "ok" : ""}">${t.ready?.[id] ? "✓ Ready" : "Not ready"}</small>` : ""}</span>`,
+    )
+    .join("");
+  const toggle = needsReady
+    ? button(
+        "lobbyReady",
+        ready ? "✓ Ready · Undo" : "I’m ready",
+        ready ? "link" : "primary",
+        `aria-pressed="${ready}" ${pending || !connected ? "disabled" : ""}`,
+      )
+    : "";
+  const enough = t.size >= 4;
+  const label = !enough
+    ? "Need " + (4 - t.size) + " more"
+    : !lobbyReady(t)
+      ? "Waiting for " + (t.size - total)
+      : canStart
+        ? "Start Getaway"
+        : "Waiting for the host";
+  const launch =
+    !needsReady || ready
+      ? button(
+          "launch",
+          label,
+          "primary",
+          !enough || !lobbyReady(t) || !canStart || pending || !connected
+            ? "disabled"
+            : "",
+        )
+      : "";
+  const help = needsReady ? "All players must be ready. " : "";
   return `<h1>${host ? "Assemble the crew" : "You’re in!"}</h1>
- ${host ? invite : tutorial(0)}
- <div class="roll"><b>${t.size} / 8 seats</b>${orderSeats(t)
-   .map(
-     (id, i) =>
-       `<span>${i + 1}. ${t.players[id]}${id === s.uid ? " (you)" : ""}${i === 0 ? " · Host" : ""}</span>`,
-   )
-   .join("")}</div>
- ${button("launch", t.size < 4 ? "Need " + (4 - t.size) + " more" : canStart ? "Start Getaway" : "Waiting for the host", "primary", t.size < 4 || !canStart || pending || !connected ? "disabled" : "")}
- <p class="hint">${host ? "Start when everyone is in. The crew is fixed for all five rounds." : "Anyone can start after 90 seconds."}</p>
- ${host ? tutorial(0) : `<details class="help"><summary>Invite more friends</summary>${invite}</details>`}`;
+  ${host ? invite : tutorial(0)}
+  ${toggle}
+  <div class="roll"><b>${needsReady ? total + " / " + t.size + " ready · 4–8 players" : t.size + " / 8 seats"}</b>${roll}</div>
+  ${launch}
+  <p class="hint">${help}${host ? "Start once the whole crew is here. Missing someone? They can rejoin on the same phone or you can create a new room." : "The host starts the game. After 90 seconds anyone can start it."}</p>
+  ${host ? tutorial(0) : `<details class="help"><summary>Invite more friends</summary>${invite}</details>`}`;
 }
 function liveRound(s: RoomSession, t: RoomTable, n: number): string {
   const r = roundNumber(n),
@@ -275,7 +311,7 @@ function liveResult(s: RoomSession, t: RoomTable, n: number): string {
       const choice = current[id];
       const route = choice ? offers(onlineTwist(t, n))[choice - 1] : null;
       const riders = ids.filter((p) => current[p] === choice).length;
-      return `<div class="outcome">${choice ? icon(choice) : "–"}<div><b>${i + 1}. ${t.players[id]}${id === s.uid ? " (you)" : ""}</b><br>${route ? route.name + (route.seats ? " · " + riders + "/" + route.seats : "") : "Timed out"}</div><strong>+${delta[i]}</strong><b>${total[i]} pts</b></div>`;
+      return `<div class="outcome">${choice ? icon(choice) : "–"}<div><b>${i + 1}. ${t.players[id]}${id === s.uid ? " (you)" : ""}</b><br>${route ? route.name + (route.seats ? " · " + riders + "/" + route.seats : "") : "Timed out"}${route ? `<span class="reason">${classicReason(route, riders, delta[i])}</span>` : ""}</div><strong>+${delta[i]}</strong><b>${total[i]} pts</b></div>`;
     })
     .join("");
   const wait = seconds(end + 5200 - s.now());
@@ -297,7 +333,7 @@ function onlineRoom(): string {
   const n = table.turn;
   const body = !n
     ? liveLobby(room, table)
-    : table.edition === 4
+    : (table.edition ?? 0) >= 4
       ? heistView(table, room.uid, room.now())
       : table.ends?.[n]
         ? liveResult(room, table, n)
@@ -356,13 +392,19 @@ function syncRoom(): void {
   if (!n) {
     const launch =
       document.querySelector<HTMLButtonElement>('[data-do="launch"]');
-    if (!pending && launch?.disabled && t.size >= 4 && now >= t.created + 90000)
+    if (
+      !pending &&
+      launch?.disabled &&
+      t.size >= 4 &&
+      lobbyReady(t) &&
+      now >= t.created + 90000
+    )
       render(false);
     return;
   }
   const end = t.ends?.[n];
   if (now >= requestAfter) {
-    if (t.edition === 4) fetchDeals(s, t, n);
+    if ((t.edition ?? 0) >= 4) fetchDeals(s, t, n);
     for (let turn = n - roundNumber(n) + 1; turn <= n; turn++) {
       if (!t.ends?.[turn] || votes.has(turn) || loadingVotes.has(turn))
         continue;
@@ -445,11 +487,24 @@ function onlineAction(action: string): void {
         () => notifyRoom("Share the eight-character code instead."),
       );
       break;
-    case "launch":
-    case "advance":
-      if (!n || t.ends?.[n])
+    case "lobbyReady":
+      if (!n && t.edition === 5)
         void roomCommand(
-          () => s.start((n ?? 0) + 1),
+          () => s.setReady(!t.ready?.[s.uid]),
+          "Couldn’t update your ready status. Try again.",
+        );
+      break;
+    case "launch":
+      if (n || t.size < 4 || !lobbyReady(t)) return;
+      void roomCommand(
+        () => s.start(1),
+        "Check everyone is ready and try again.",
+      );
+      break;
+    case "advance":
+      if (n && t.ends?.[n])
+        void roomCommand(
+          () => s.start(n + 1),
           "Couldn’t start. Check whether the round already changed.",
         );
       break;

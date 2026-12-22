@@ -26,7 +26,7 @@ Both forehead games share 160 cards mixed from animals, objects, characters and 
 
 ### Getaway · 4–8 players
 
-**Online · one phone each.** Start game opens the host form on the [live site](https://bad-company-games.web.app/). Choose a nickname and tap **Create room & show QR**. Friends scan the QR or choose **Join room** and enter the code. Each player can read the visual guide in the lobby. Tap **Start Getaway** when everyone has joined. Each round gives you 60 seconds to agree out loud and lock a private pick. Read the [rules](../games/getaway.md) and [room behaviour](../multiplayer/README.md).
+**Online · one phone each.** Start game opens the host form on the [live site](https://bad-company-games.web.app/). Choose a nickname and tap **Create room & show QR**. Friends scan the QR or choose **Join room** and enter the code. Each player can read the visual guide in the lobby. Each player taps **I’m ready**. The host taps **Start Getaway** when everyone is ready. Each round gives you 60 seconds to agree out loud and lock a private pick. Read the [rules](../games/getaway.md) and [room behaviour](../multiplayer/README.md).
 
 **Offline download · one shared phone.** Open Riot-Club.html from the release, choose Getaway and tap **Start game**. Read the twist, make deals, count down together and show 1–4 fingers for the route you chose. One player records everyone's number clockwise in the same order each round. The phone scores all five escapes. Rematches rotate the [middle rounds](../games/getaway.md#classic-rematches). Going back to the shelf discards scores.
 
@@ -49,7 +49,7 @@ The other ideas have narrower jobs. **The Fine Print** repeats the performance p
 
 ## Getaway under pressure
 
-There is no universally winning route. In a base round, an empty bike pays 5 and a contested bike pays 0. Walking guarantees 1, yet loses to a successful pairing. With three others already fighting over the bike at four players, walking is the only profitable response. **The scripted betrayal is a bad bet if Eli is credible.** Assuming Ari and Bo keep their word, Cleo needs the bike empty more than 80% of the time to beat a certain 4 on expected points. The real hook is getting Eli to blink. Winning the standings can also justify taking fewer points.
+There is no universally winning route. In a base round, an empty bike pays 5 and a contested bike pays 0. Walking guarantees 1, yet loses to a successful pairing. With three others already fighting over the bike at four players, walking is the only profitable response. **Switching to the bike is a bad bet if Dev is credible.** Assuming Ari and Bo keep their word, Sam needs the bike empty more than 80% of the time to beat a certain 4 on expected points. The real hook is getting Dev to blink. Winning the standings can also justify taking fewer points.
 
 | At four | At eight |
 | --- | --- |

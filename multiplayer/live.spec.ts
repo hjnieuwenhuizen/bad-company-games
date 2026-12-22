@@ -74,6 +74,17 @@ try {
   await until(() => tables.filter((t) => t.size === 4).length === 4);
   console.log("Four unique anonymous clients see the same roster");
   const [host, other] = devices;
+  for (const d of devices.slice(0, 3)) await d.session.setReady(true);
+  await assert.rejects(host.session.start(1), /permission.denied/i);
+  await devices[3].session.setReady(true);
+  await until(() =>
+    tables.every((t) =>
+      devices.every((d) => t.ready?.[d.session.uid] === true),
+    ),
+  );
+  console.log(
+    "All clients see the ready gate and the host cannot skip a reader",
+  );
   const results: Outcome[][] = devices.map(() => []);
   const own = await Promise.all(devices.map((d) => d.session.ownDraws()));
   assert(own.every((d) => Object.keys(d).length === 30));

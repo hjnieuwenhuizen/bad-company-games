@@ -261,7 +261,7 @@ function result(): string {
       );
       if (!names.length) return "";
       const n = points[picks.indexOf((i + 1) as Route)];
-      return `<div class="outcome">${icon(i + 1)}<div><b>${r.name} · ${r.seats ? names.length + "/" + r.seats : "Safe"}</b><br>${names.join(", ")}</div><strong>${n ? "+" + n : "Caught · 0"}</strong></div>`;
+      return `<div class="outcome">${icon(i + 1)}<div><b>${r.name} · ${r.seats ? names.length + "/" + r.seats : "Safe"}</b><br>${names.join(", ")}<span class="reason">${classicReason(r, names.length, n)}</span></div><strong>${n ? "+" + n : "Caught · 0"}</strong></div>`;
     })
     .join(
       "",
@@ -462,6 +462,7 @@ document.addEventListener("click", (event) => {
       return;
     case "advance":
     case "commit":
+    case "lobbyReady":
     case "launch":
     case "copy":
     case "close":

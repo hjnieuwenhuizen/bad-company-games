@@ -9,7 +9,7 @@ Use this check for every game, starting with a single playable round. Try the sm
 
 | Game | Try to break it | Watch for |
 | --- | --- | --- |
-| Getaway | Ask one crew to agree on fixed seats for a whole match. | Does anyone have a reason to lie? Can players explain their zeroes and the last ferry? |
+| Getaway | Ask one crew to agree on fixed seats for a whole match. | Does anyone have a reason to lie? Can players explain their zeroes, the cost of a failed Double Cross and the diamond transfer? In the offline edition, check the last ferry. |
 | Loud & Wrong | Rotate guessers and play both sets of clue rules. | Are both teams contributing? Does a clue rule lead to long silences or instant passes? |
 | Am I a Bin? | Let a new player start and reach question four. | Does the mime help them ask a better question, or give away the answer? |
 

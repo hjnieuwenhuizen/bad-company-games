@@ -57,7 +57,7 @@ test("the main action always starts setup, with an optional illustrated guide be
         d.defaultView.Node.DOCUMENT_POSITION_FOLLOWING,
     );
     assert.ok(d.querySelector('[data-do="guide-prev"]').disabled);
-    const pages = id === 0 ? 6 : 3;
+    const pages = 3;
     for (let i = 1; i <= pages; i++) {
       has("Step " + i + " of " + pages);
       assert.ok(d.querySelector(".picture > *"));
@@ -108,8 +108,7 @@ test("the offline download teaches the real shared-phone game", (t) => {
   has("Hold up three for the van");
   assert.equal(d.querySelectorAll(".fingerKey span").length, 4);
   click("guide-next");
-  click("guide-next");
-  has("Step 4 of 4");
+  has("Step 3 of 3");
   click("hands");
   has("Score round");
 });
@@ -255,18 +254,19 @@ test("the Getaway examples show real choices and payouts without locking a ride"
   assert.equal(d.querySelectorAll(".screenCut .route").length, 4);
   assert.equal(d.querySelector(".chosen b").textContent, "Van");
   has("Lock Van");
-  const points = () =>
-    Array.from(d.querySelectorAll(".receipt .earned,.receipt .busted"), (el) =>
-      Number(el.textContent),
-    );
   click("guide-next");
-  assert.deepEqual(points(), [4, 0, 0]);
-  click("guide-next");
-  assert.deepEqual(points(), [4, 4, 4, 0, 0, 7, 4, 0, 0]);
-  click("guide-next");
-  has("Police tip");
-  click("guide-next");
-  has("Steal the diamond");
+  assert.deepEqual(
+    Array.from(d.querySelectorAll(".receipt tbody tr"), (row) =>
+      Array.from(row.cells, (el) => el.textContent),
+    ),
+    [
+      ["Ari", "Van +4", "Van 0"],
+      ["Bo", "Van +4", "Van 0"],
+      ["Sam (you)", "Van +4", "Bike 0"],
+      ["Dev", "Bike +5", "Bike 0"],
+    ],
+  );
+  has("The van is one short");
   assert.equal(run("onlineChoice"), null);
   assert.equal(run("deals.size + votes.size"), 0);
   assert.equal(run("betray"), false);
@@ -288,4 +288,154 @@ test("a reconnect reconstructs a spent cross, tip and holder from revealed infor
   assert.equal(d.querySelector(".tip"), null);
   click("ride-2");
   has("Lock Sidecar");
+});
+
+test("a reader controls their own readiness and can withdraw even after takeover", async (t) => {
+  const { d, click, has, run } = session(t, site + "#room=FRESH234");
+  run(`room={uid:"b",code:"FRESH234",now:()=>100000,setReady:async value=>{table.ready.b=value}};
+ table={created:1,size:4,edition:5,players:{a:"A",b:"B",c:"C",d:"D"},seats:{1:"a",2:"b",3:"c",4:"d"},ready:{a:true,b:false,c:true,d:true}};connected=true;render()`);
+  click("guide-next");
+  has("3 / 4 ready");
+  run("room.uid='a';render(false)");
+  assert.ok(d.querySelector('[data-do="launch"]').disabled);
+  run("room.uid='b';render(false)");
+  click("lobbyReady");
+  await new Promise((resolve) => setImmediate(resolve));
+  has("Step 2 of 3");
+  has("4 / 4 ready");
+  assert.ok(!d.querySelector('[data-do="launch"]').disabled);
+  click("lobbyReady");
+  await new Promise((resolve) => setImmediate(resolve));
+  has("3 / 4 ready");
+  assert.equal(d.querySelector('[data-do="launch"]'), null);
+});
+
+for (const size of [4, 8])
+  test(
+    size +
+      " players can follow all five rounds from the QR lobby through the finale",
+    async (t) => {
+      const { d, run, click, has } = session(t, site + "#room=FRESH234");
+      const names = [
+        "Ari",
+        "Bo",
+        "Sam",
+        "Dev",
+        "Eva",
+        "Flo",
+        "Gus",
+        "Han",
+      ].slice(0, size);
+      const seats = Object.fromEntries(names.map((name, i) => [i + 1, name]));
+      const players = Object.fromEntries(names.map((name) => [name, name]));
+      const four = size === 4;
+      const rounds = four
+        ? [
+            [3, 3, 1, 1],
+            [3, 3, 7, 1],
+            [4, 3, 3, 3],
+            [3, 3, 7, 1],
+            [3, 3, 3, 1],
+          ]
+        : [
+            [3, 3, 3, 1, 2, 2, 4, 4],
+            [3, 4, 7, 1, 2, 2, 4, 4],
+            [3, 3, 3, 1, 2, 2, 4, 4],
+            [3, 3, 3, 1, 2, 2, 4, 4],
+            [3, 3, 3, 1, 2, 2, 4, 4],
+          ];
+      // Replace Firebase transport and the clock. Use the actual rendered choices and lock handlers.
+      run(`room={uid:"Sam",code:"FRESH234",now:()=>window.clock,lock:async(n,m)=>{window.record[room.uid]=m;table.locks[room.uid]=n}};
+ connected=true;syncRoom=()=>{};
+ table=${JSON.stringify({ size, players, seats, edition: 5, created: four ? 101 : 102, starts: {}, ends: {}, locks: {}, ready: Object.fromEntries(names.map((n) => [n, true])) })};
+ render();`);
+      for (const [i, name] of names.entries())
+        run(`deals.set("${name}",{3:1,4:1,5:${i}})`);
+      for (const [idx, picks] of rounds.entries()) {
+        const turn = idx + 1;
+        run(
+          `window.clock=${turn}*80000;window.record={};table.turn=${turn};table.starts[table.turn]=window.clock`,
+        );
+        for (const [i, move] of picks.entries()) {
+          run(`room.uid="${names[i]}";onlineChoice=null;betray=false;render()`);
+          const prompt = d.querySelector(".say").textContent;
+          assert.ok(names.some((n, j) => i !== j && prompt.includes(n)));
+          if (turn === 1) has("Tap a ride, then Lock");
+          if (turn === 2) has("Optional on a full van or sidecar");
+          if (turn === 3 && four)
+            assert.match(
+              d.querySelector('[data-do="ride-4"]').textContent,
+              /Solo \+6 · Group \+1/,
+            );
+          if (turn === 3 && !four && i === 2) has("Double Cross spent");
+          if (turn === 4) has("Ari holds the diamond");
+          if (turn === 5) has("Vehicle payouts double");
+          click("ride-" + (move > 4 ? move - 4 : move));
+          if (move > 4) {
+            click("betray");
+            has(turn === 4 ? "Free this round" : "even on a miss");
+          }
+          click("commit");
+          await new Promise((resolve) => setImmediate(resolve));
+          assert.equal(run("window.record[room.uid]"), move);
+          has("Lips sealed");
+        }
+        run(
+          'window.clock+=35000;table.ends[table.turn]=window.clock;votes.set(table.turn,window.record);room.uid="Sam";render()',
+        );
+        const reasons = Array.from(
+          d.querySelectorAll(".resultLine .reason"),
+          (el) => el.textContent,
+        );
+        assert.equal(reasons.length, size);
+        assert.ok(reasons.every(Boolean));
+        if (four && turn === 1) {
+          has("Too few riders. Needed 3, got 2.");
+          has("Too many riders. Needed 1, got 2.");
+        }
+        if (four && turn === 2) {
+          has("Sam betrayed Ari");
+          has("Betrayal +3");
+        }
+        if (four && turn === 3) has("Walked alone +6");
+        if (!four && turn === 2) has("Cross spent");
+        if (four && turn === 4) {
+          has("Ari lost the diamond to Sam");
+          has("Flagged bike +1 · Police −2 (minimum 0)");
+        }
+        if (turn === 5) {
+          has("Double fare");
+          has("◆ +5");
+          has("wins!");
+        }
+      }
+    },
+  );
+
+test("timeouts and competing traitors explain zero independently", (t) => {
+  const { run } = session(t, site);
+  const reasons = run(`(()=>{
+ const plan=escapePlan(0,2,4);
+ const history=[resolveEscape(plan,[7,7,3,null],undefined,0,0,0)];
+ return [0,1,2,3].map(i=>scoreReason({plan,history,names:["A","B","C","D"],me:1},i))
+ })()`);
+  assert.match(reasons[0], /Multiple traitors/);
+  assert.match(reasons[1], /Multiple traitors/);
+  assert.match(reasons[2], /Exact fit \+4/);
+  assert.match(reasons[3], /No ride locked/);
+});
+
+test("each of eight people gets a different opening line, including on rematch", (t) => {
+  const { run } = session(t, site);
+  const lines = run(`(()=>{
+ const names=["A","B","C","D","E","F","G","H"];
+ const walkers=resolveEscape(escapePlan(0,1,8), Array(8).fill(4),undefined,0,0,0);
+ const prompt=(matchIndex,round,walking=false)=>names.map((_,me)=>tableTalk({names,me,matchIndex,plan:{round},history:walking?[walkers]:[]}).split(", ").slice(1).join(", "));
+ return [prompt(0,1),prompt(1,1),prompt(0,2,true),prompt(0,3,true)];
+ })()`);
+  for (const batch of lines) assert.equal(new Set(batch).size, 8);
+  for (let i = 0; i < 8; i++) {
+    assert.notEqual(lines[0][i], lines[1][i]);
+    assert.notEqual(lines[2][i], lines[3][i]);
+  }
 });

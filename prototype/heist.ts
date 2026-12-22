@@ -64,6 +64,7 @@ type HeistView = {
   task: Agenda;
   tasks: Agenda[];
   tip: number;
+  matchIndex: number;
   holder: number;
 };
 
@@ -113,6 +114,7 @@ function heistView(t: RoomTable, uid: string, now: number): string {
     tasks,
     history,
     tip: plan.informant === me ? patrol(plan, my[n], t.starts![n]) : 0,
+    matchIndex: Math.floor((n - 1) / 5),
     holder:
       plan.round === 4
         ? t.starts![n] % ids.length
@@ -136,9 +138,9 @@ function briefing(v: HeistView): string {
   const available = names.filter((_, i) => !history.at(-1)?.spent[i]);
   switch (plan.event) {
     case "Split the loot":
-      return "Talk first. Who’s in the van? Fill a ride exactly to score. You can lie.";
+      return "Most points after 5 rounds wins. Match the seat count exactly or score zero. Walk for a safe +1.";
     case "Double Cross":
-      return "Once per game, betray a full van or sidecar. One traitor gets +3 extra and the others get zero. Two or more traitors lose. Honest riders still score.";
+      return "Optional on a full van or sidecar. Betray alone for 3 extra and your partners get zero. Multiple traitors? Only honest riders score.";
     case "Loose Lips":
       return "Whisper your deals. No announcements.";
     case "Budget Cuts":
@@ -148,7 +150,7 @@ function briefing(v: HeistView): string {
     case "Internal Affairs":
       return "Can still betray · " + (available.join(", ") || "Nobody") + ".";
     case "No Honour Among Thieves":
-      return "Free Double Cross this round. Save your own.";
+      return "Free Double Cross this round, even if you used yours.";
     default:
       return "Last ride! Vehicle payouts double. The diamond and completed agendas pay 5 each.";
   }
@@ -156,15 +158,27 @@ function briefing(v: HeistView): string {
 function rideFace(plan: Escape, i: number, hot: boolean): string {
   const offer = plan.offers[i];
   const closed = offer.seats < 0;
-  const value = i === 0 && hot ? (plan.round === 5 ? 2 : 1) : offer.points;
+  const soloWalk = i === 3 && plan.event === "Witness Protection";
+  const value = rideValue(plan, i + 1, hot, 1);
+  const payout = soloWalk ? "" : "+" + value;
   const details = closed
     ? "Closed"
     : !i && hot
       ? "1 · Flagged"
       : offer.seats
         ? "Exactly " + offer.seats
-        : "Any number";
-  return `<span class="symbol">${icon(i + 1)}</span><span><b>${offer.name}</b><span>${details}</span></span><strong>${closed ? "×" : "+" + value}</strong>`;
+        : soloWalk
+          ? `Solo +${value} · Group +${rideValue(plan, 4, false, 2)}`
+          : "Any number";
+  return `<span class="symbol">${icon(i + 1)}</span><span><b>${offer.name}</b><span>${details}</span></span><strong>${closed ? "×" : payout}</strong>`;
+}
+function lockHint(plan: Escape, used: boolean): string {
+  if (plan.round === 1)
+    return "Tap a ride, then Lock within 60 seconds or score zero. After one bike escape, the bike pays 1 until the finale.";
+  if (plan.event === "No Honour Among Thieves")
+    return "This free betrayal won’t spend your regular one.";
+  if (used) return "Check the seats. One extra passenger can ruin a deal.";
+  return "One Double Cross per game. Locking it spends it even if the ride fails.";
 }
 function heistChoice(v: HeistView): string {
   const { plan, history, names, me, holder } = v;
@@ -194,7 +208,7 @@ function heistChoice(v: HeistView): string {
       ? ""
       : holder < 0
         ? "Diamond lost."
-        : `<b class="gem">◆ ${names[holder]} holds the diamond. ${plan.round === 4 ? "Betray the holder to steal it. A failed ride passes it to a random scorer." : "Keep it for +5."}</b>`;
+        : `<b class="gem">◆ ${names[holder]} holds the diamond. ${plan.round === 4 ? "Worth +5 at the finish. Be the only traitor in their full ride to steal it." : "Keep it or steal it with a successful Double Cross for +5."}</b>`;
   const action =
     plan.round === 1
       ? ""
@@ -214,14 +228,72 @@ function heistChoice(v: HeistView): string {
   return `<section class="heist">
     <h1>${plan.event}</h1>
     <div class="brief">${briefing(v)}${tip}${gem}</div>
+    <div class="say"><b>${plan.event === "Loose Lips" ? "Whisper" : "Try saying"}</b> ${tableTalk(v)}</div>
     <div class="mission"><small>${icon("lock")} ${names[me]} · Secret agenda +5 · ${Math.min(done, need)}/${need}</small>${jobLabel(v.task, names)}</div>
     <div class="routes">${options}</div>
     ${action}
+    ${betray ? `<div class="risk">${plan.event === "No Honour Among Thieves" ? "Free this round." : "This spends your only Double Cross, even on a miss."} Two traitors get zero.</div>` : ""}
     ${button("commit", icon("lock") + " Lock " + name + (betray ? " + Double Cross" : ""), "primary", !onlineChoice || !connected ? "disabled" : "")}
-    <p class="hint">${plan.round === 1 ? "Your first solo bike escape pays 5. After that, your plates are flagged and the bike pays 1." : "Only exact headcounts pay. A Double Cross is spent even if the ride fails."}</p>
+    ${betray ? "" : `<p class="hint">${lockHint(plan, !hasCross)}</p>`}
   </section>`;
 }
 
+function scoreReason(v: HeistView, i: number): string {
+  const { history, names, plan } = v;
+  const o = history.at(-1)!;
+  const item = o.receipts[i];
+  const ride = o.routes[i];
+  const count = o.routes.filter((r) => r === ride).length;
+  switch (item.reason) {
+    case "timeout":
+      return "No ride locked before time ran out.";
+    case "headcount": {
+      const seats = plan.offers[ride - 1].seats;
+      return (
+        (count < seats ? "Too few" : "Too many") +
+        " riders. Needed " +
+        seats +
+        ", got " +
+        count +
+        "."
+      );
+    }
+    case "betrayed":
+      return (
+        names[o.stolen.findIndex((won, j) => won && o.routes[j] === ride)] +
+        " betrayed " +
+        (i === v.me ? "you" : names[i]) +
+        "."
+      );
+    case "collision":
+      return "Multiple traitors. All traitors lose.";
+    case "paid": {
+      const why =
+        ride === 4
+          ? item.base === 6
+            ? "Walked alone"
+            : plan.event === "Witness Protection"
+              ? "Walked together"
+              : "Safe walk"
+          : ride === 1 && history.at(-2)?.hot[i]
+            ? "Flagged bike"
+            : plan.round === 5
+              ? "Double fare"
+              : "Exact fit";
+      return (
+        why +
+        " +" +
+        item.base +
+        (item.extra ? " · Betrayal +" + item.extra : "") +
+        (item.penalty
+          ? " · Police −" +
+            item.penalty +
+            (item.base < item.penalty ? " (minimum 0)" : "")
+          : "")
+      );
+    }
+  }
+}
 function escapeReveal(v: HeistView, n: number, wait: number): string {
   const { plan, names, me, history, tasks } = v;
   const o = history.at(-1)!,
@@ -237,9 +309,11 @@ function escapeReveal(v: HeistView, n: number, wait: number): string {
       ? "Sold out!"
       : o.crossed.some(Boolean)
         ? "Busted bluff!"
-        : o.exact.every(Boolean)
+        : o.points.every(Boolean)
           ? "Clean getaway!"
-          : "Who got away?";
+          : o.points.every((p) => p === 0)
+            ? "Nobody got away!"
+            : "Who got away?";
   const beats: string[] = [];
   if (o.raid)
     beats.push(
@@ -272,11 +346,17 @@ function escapeReveal(v: HeistView, n: number, wait: number): string {
         ? "◆ No escapees. The diamond is lost."
         : o.before === o.holder
           ? "◆ " + names[o.holder] + " kept the diamond."
-          : "◆ " +
-            names[o.before] +
-            " lost the diamond to " +
-            names[o.holder] +
-            "!",
+          : !o.exact[o.before]
+            ? "◆ " +
+              names[o.before] +
+              " failed to escape. " +
+              names[o.holder] +
+              " got the diamond at random."
+            : "◆ " +
+              names[o.before] +
+              " lost the diamond to " +
+              names[o.holder] +
+              "!",
     );
   const results = ranking
     .map(({ name, i, total, bonus, gem }) => {
@@ -289,10 +369,16 @@ function escapeReveal(v: HeistView, n: number, wait: number): string {
         : offer.name +
           (offer.seats ? " · " + count + "/" + offer.seats : "") +
           (o.crossed[i] ? " · Cross" : flagged ? " · Flagged" : "");
+      const spent = o.crossed[i]
+        ? plan.event === "No Honour Among Thieves"
+          ? " · Free Cross"
+          : " · Cross spent"
+        : "";
+      const reason = `<div class="reason">${scoreReason(v, i)}${spent}</div>`;
       const job = final
         ? `<span class="job">${bonus ? "+5" : "✗"} ${jobLabel(tasks[i], names)}${gem ? " · ◆ +5" : ""}</span>`
         : "";
-      return `<div class="resultLine"><div class="outcome">${ride ? icon(ride) : "–"}<div><b>${name}${i === me ? " (you)" : ""}</b><br>${label}</div><strong>+${o.points[i]}</strong><b>${total} pts</b></div>${job}</div>`;
+      return `<div class="resultLine"><div class="outcome">${ride ? icon(ride) : "–"}<div><b>${name}${i === me ? " (you)" : ""}</b><br>${label}</div><strong>+${o.points[i]}</strong><b>${total} pts</b></div>${reason}${job}</div>`;
     })
     .join("");
   const next = final ? "Rematch" : "Start round " + (plan.round + 1);

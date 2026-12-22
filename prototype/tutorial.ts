@@ -3,7 +3,7 @@ type GuideStep = { title: string; caption: string; picture: string };
 let guidePage = 0;
 
 function getawayVan(): string {
-  const windows = ["Ari", "Bo", "You"]
+  const windows = ["Ari", "Bo", "Sam"]
     .map(
       (name, i) => `
     <g transform="translate(${59 + i * 58} 22)">
@@ -19,7 +19,7 @@ function getawayVan(): string {
     </g>`,
     )
     .join("");
-  return `<svg class="vanArt" viewBox="0 0 320 124" role="img" aria-label="Ari, Bo and you fill the three seats in a van">
+  return `<svg class="vanArt" viewBox="0 0 320 124" role="img" aria-label="Ari, Bo and Sam plan to share the van">
     <ellipse cx="170" cy="110" rx="130" ry="6" fill="#110f18"/>
     <path d="M5 42h29M18 55h25M4 76h31M13 89h32" stroke="#fff8e9" stroke-width="4" stroke-linecap="round"/>
     <g transform="rotate(-3 165 62)" stroke="#100e18" stroke-width="4" stroke-linejoin="round">
@@ -32,28 +32,18 @@ function getawayVan(): string {
     </g></svg>`;
 }
 
-function escapeExample(cross: boolean): string {
-  const plan = escapePlan(0, 2, 4);
-  const cases: [string, Move[]][] = cross
-    ? [
-        ["Nobody betrays", [3, 3, 3, 1]],
-        ["You betray", [3, 3, 7, 1]],
-        ["You & Bo betray", [3, 7, 7, 1]],
-      ]
-    : [
-        ["Three in the van", [3, 3, 3, 1]],
-        ["Two in the van", [3, 3, 4, 1]],
-        ["Four in the van", [3, 3, 3, 3]],
-      ];
-  const rows = cases.map(([label, moves]) => {
-    const result = resolveEscape(plan, moves, undefined, 0, 0, 0);
-    const values = cross ? result.points.slice(0, 3) : [result.points[0]];
-    return `<tr><th scope="row">${label}</th>${values.map((n) => `<td class="${n ? "earned" : "busted"}">${n ? "+" + n : "0"}</td>`).join("")}</tr>`;
-  });
-  const labels = cross ? ["Ari", "Bo", "You"] : ["Each"];
-  return `<table class="receipt ${cross ? "trick" : ""}" aria-label="Van payouts in points">
-  <thead><tr><th><span>${icon(3)} Van · 3 seats</span></th>${labels.map((label) => `<th scope="col">${label}</th>`).join("")}</tr></thead>
-  <tbody>${rows.join("")}</tbody></table>`;
+function firstReveal(): string {
+  const plan = escapePlan(0, 1, 4);
+  const kept = resolveEscape(plan, [3, 3, 3, 1], undefined, 0, 0, 0);
+  const broken = resolveEscape(plan, [3, 3, 1, 1], undefined, 0, 0, 0);
+  const cell = (result: Outcome, i: number): string => {
+    const points = result.points[i];
+    const ride = result.routes[i];
+    return `<td class="${points ? "earned" : "busted"}">${ride === 1 ? "Bike" : "Van"} ${points ? "+" + points : "0"}</td>`;
+  };
+  return `<table class="receipt" aria-label="Compare two endings to round one">
+  <thead><tr><th>Player</th><th>You stick</th><th>You switch</th></tr></thead>
+  <tbody>${["Ari", "Bo", "Sam (you)", "Dev"].map((name, i) => `<tr><th scope="row">${name}</th>${cell(kept, i)}${cell(broken, i)}</tr>`).join("")}</tbody></table>`;
 }
 function rideSnapshot(): string {
   const plan = escapePlan(0, 1, 4);
@@ -62,12 +52,12 @@ function rideSnapshot(): string {
   <span class="lockSample">${icon("lock")} Lock Van</span></div>`;
 }
 function getawayGuide(): GuideStep[] {
-  const steps: GuideStep[] = [
+  return [
     {
       title: "Make a deal out loud",
-      picture: getawayVan(),
+      picture: `<div class="planArt">${getawayVan()}<b>${icon(1)} Dev · “I call the bike!”</b></div>`,
       caption:
-        "You robbed a casino together. Win by scoring the most points over five rounds. Ari and Bo need a third person for the van. Tell them “I’m in!”",
+        "You’re Sam. Tell Ari and Bo “I’ll join you in the van.” Dev wants the bike. You can lie. Score the most points over five rounds to win.",
     },
     portableGame
       ? {
@@ -78,50 +68,19 @@ function getawayGuide(): GuideStep[] {
             )
             .join("")}</div>`,
           caption:
-            "Everyone shows 1–4 fingers at the same time. Hold up three for the van. One person enters the numbers clockwise on the phone.",
+            "Everyone shows 1–4 fingers together. Hold up three for the van or one for the bike. One player enters each number clockwise.",
         }
       : {
           title: "Lock your ride in secret",
           picture: rideSnapshot(),
           caption:
-            "Tap Van, then Lock Van. Or lie and take the bike for 5 if you’re alone. Lock within 60 seconds or score zero. All picks appear together.",
+            "Tap Van, then Lock Van within 60 seconds. Or risk the bike for 5 points. Is Dev bluffing? Everyone reveals together. No lock means zero.",
         },
     {
-      title: "Fill every seat exactly",
-      picture: escapeExample(false),
+      title: "Every ride needs an exact fit",
+      picture: firstReveal(),
       caption:
-        "Three in the van? You each get 4 points. Leave Ari and Bo alone and they get zero. Four riders also get zero. Walking always scores.",
-    },
-  ];
-  if (portableGame)
-    return [
-      ...steps,
-      {
-        title: "Play five rounds",
-        picture: `<div class="sampleScore">${icon("users")} You +4 <span>Bo +4</span> Ari +4</div>`,
-        caption:
-          "Read the new rule aloud each round. The phone adds up the points. Highest total after five rounds wins.",
-      },
-    ];
-  return [
-    ...steps,
-    {
-      title: "Betray your passengers",
-      picture: escapeExample(true),
-      caption:
-        "You get one Double Cross from round 2. Tap it before locking a van or sidecar. Betray alone for 3 extra points. Two traitors? Only honest riders score.",
-    },
-    {
-      title: "Keep your secrets",
-      picture: `<div class="secrets"><div class="mission"><small>${icon("lock")} Your agenda · +5</small>Score on three different routes</div><div class="intercept">Police tip · Van −2</div></div>`,
-      caption:
-        "Finish your private task for 5 extra points. From round 3, one player knows which ride loses 2 points. Ask them. They can bluff.",
-    },
-    {
-      title: "Steal the diamond",
-      picture: `<div class="loot"><svg viewBox="0 0 96 76" aria-hidden="true"><path d="M3 26L22 4H74L93 26L48 72Z" fill="#70efdb"/><path d="M3 26H93M22 4L31 26L48 72L65 26L74 4M31 26L48 4L65 26" stroke="#173b4d" stroke-width="4" fill="none"/></svg><strong>+5</strong></div>`,
-      caption:
-        "In round 4, someone gets the diamond. Betray them in the same full ride to steal it. Keep it for 5 points. Vehicles pay double in round 5. Highest total wins.",
+        "Keep the deal and all four score. Switch to Dev’s bike and nobody scores. The van is one short and the bike has two riders. Walking always pays.",
     },
   ];
 }
@@ -192,8 +151,8 @@ function changeGuide(direction: string): void {
     moved.scrollIntoView?.({ block: "nearest" });
 }
 function rulesHelp(): string {
-  const full = stage === "room" && table?.edition === 4;
-  return `<details class="help"><summary>How to play</summary><p>Make deals out loud, then choose in secret. Walking always pays. Most points after five rounds wins.</p>
+  const full = stage === "room" && (table?.edition ?? 0) >= 4;
+  return `<details class="help"><summary>How to play</summary><p>Make deals out loud, then choose in secret. Walking always pays. Score the most points over five rounds to win.</p>
     <p>Check the seats each round. “Exactly 2” means both riders score the listed points. One or three riders get zero.</p>
     ${
       full
