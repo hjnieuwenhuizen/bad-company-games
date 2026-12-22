@@ -14,7 +14,7 @@ const clueRounds: ClueRound[] = [
   },
   {
     title: "One word at a time",
-    rule: "One clue word per guess. Never say the answer.",
+    rule: "One clue word per guess for the whole team. Take turns. Never say the answer.",
     example: "Kettle · Say “boil”. Wait for a guess, then try “tea”.",
   },
   {

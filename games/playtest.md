@@ -15,4 +15,16 @@ Use this check for every game, starting with a single playable round. Try the sm
 | Loud & Wrong | Start with Objects. Rotate guessers. Try a dare, correct a fourth hit and compare the four rule sets across rematches. | Can both teams explain the swing from 6 to 2? Does everyone take the dare in round one? Count silent turns and instant passes. |
 | Am I a Bin? | Let a newcomer start with Objects. Try an unknown celebrity on a rematch. Reach question four, read a hint, then reach eight. Check the topic for sunflower seeds. | Can friends read the topic without revealing the answer? Does each hint narrow the answer? Can players explain the one-point cost and how many guesses remain? |
 
+### Check the tutorial before a table plays
+
+Start from the shelf with no outside instructions. Let the player choose freely and ask what they expect before each reveal. Try these alternate paths separately so you don’t coach the first attempt.
+
+| Game | Choice to try | Expected consequence |
+| --- | --- | --- |
+| Getaway | Use Double Cross in the van in round two. Later try saving it for the sidecar instead. | In the first run it is spent. In the second, steal the diamond and protect it by walking. Explain the difference between the ride payout and the end bonus. |
+| Damage Control | Try the birthday case with a lawyer. Risk the front page and sit out the vote. | The defence and twist stay on the birthday story. The reporter loses a point. A card kept private cannot earn a vote or spend the risk. |
+| The Fine Print | Favour mind reading, pick a loud takeoff, predict zero sales and buy flight. | The loud takeoff is revealed. The prediction earns 1 and flight earns 3. |
+| Loud & Wrong | Take the dare, pass one card and correct Toaster from right to wrong. | Four correct becomes three. The score drops from 6 to 2 and the final team total changes. |
+| Am I a Bin? | Swap Elephant, answer four questions, open hints and score Giraffe. | Four questions remain until another answer. The hints describe Giraffe and the solved card stays worth 1. |
+
 Record group size, seconds to first action, people participating, repeated questions, next choice and one memorable moment. If people need coaching, revise the example. If they understand the game but stop engaging, change the decision or shorten the wait before adding more content. A voluntary rematch is encouraging evidence. Try another group before drawing conclusions.

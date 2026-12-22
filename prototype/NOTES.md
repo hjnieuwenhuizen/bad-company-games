@@ -35,11 +35,11 @@ Each row assumes an unused pack. Loud & Wrong deals at most 30 cards, including 
 
 ### Loud & Wrong · 4–10 players · two teams
 
-Split into the Rats and the Pigeons. Pick a guesser and a teammate to tap. The guesser holds the phone against their forehead with the screen facing teammates. The teammate starts the clock. Tap **Got it** for one point or **Pass** for zero. The turn ends after five cards or 45 seconds. The other team checks the clue rule. Breaking it costs the card. For a celebrity, you may always read the topic aloud, even in silent rounds.
+Split into the Rats and the Pigeons. Pick a guesser and one teammate to tap. Everyone else on the team, including the person tapping, can give clues. The guesser holds the phone against their forehead with the screen facing teammates. The teammate starts the clock. Tap **Got it** for one point or **Pass** for zero. The turn ends after five cards or 45 seconds. The other team checks the clue rule. Breaking it costs the card. For a celebrity, you may always read the topic aloud, even in silent rounds.
 
 1. Describe the card without using any part of its name. “It gives the garden a haircut” works for lawn mower.
 2. Switch guessers. Act it out. Sound effects are legal. Words cost you the card.
-3. Switch again. Give one clue word, wait for a guess, then offer another clue.
+3. Switch again. Your whole team shares one clue word per guess. Take turns giving that word and wait for a guess before anyone gives another.
 
 Once per team, **Take the dare** before the timer starts. Get four or five right for two bonus points. Otherwise lose one point from the turn, down to zero. Save it for your best guesser or risk it early. Tap a mistake in the recap to recalculate the score, including the dare.
 

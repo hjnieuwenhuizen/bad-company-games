@@ -38,7 +38,7 @@ function ready(): string {
  <div class="lesson">${lesson}</div>${risk}
  <div class="handoff">${coverArt(featured)}<div><b>${loud ? (match.turn < 2 ? "Pick your team’s guesser." : "Switch guessers.") : "Keep the word hidden."}</b> Hold the phone against your forehead with the screen facing your friends. Ask one of them to tap the button below.</div></div>
  ${button("begin", loud ? "Start 45 seconds" : "Show the secret card")}
- <p class="hint">${loud ? "Two teams alternate. Rivals check the clue rule. Most points after three rounds wins." : "Pass clockwise. Aim for " + match.turns + " points together."}</p>
+ <p class="hint">${loud ? "One teammate taps. All teammates except the guesser can give clues. Rivals check the rule. Most points after three rounds wins." : "Pass clockwise. Aim for " + match.turns + " points together."}</p>
  </section>`;
 }
 

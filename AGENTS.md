@@ -29,6 +29,15 @@ Build original party games people choose to play again. The phone deals secrets,
 
 The [NSW guide to cognitive load](https://education.nsw.gov.au/about-us/education-data-and-research/cese/publications/practical-guides-for-educators/cognitive-load-theory-in-practice) and [IES practice guide, recommendations 2 and 3](https://ies.ed.gov/ncee/wwc/PracticeGuide/1) inform our use of worked examples, relevant visuals and immediate practice.
 
+## Make each tutorial a playable turn
+
+- Keep one isolated practice match from opening the guide to closing it. Preserve choices across Next, Back, the step menu and lobby refreshes. A completed turn stays complete. Reset should clearly identify what it changes. Opening again starts fresh.
+- Let someone read straight through. Explain what will happen if they skip an action. Fill only unanswered decisions, identify example moves and never replace a choice they made. Make a clear distinction between advancing a practice example and locking a live vote.
+- Show private goals before the first decision they can influence. On shared phones explain who holds the phone, who can see it, who speaks, who taps and what everyone else does. On separate phones identify whose screen is shown and which actions happen at the same time. Keep secret information hidden until the relevant reveal.
+- Make the other players respond to the actual situation. Use the live scoring functions to calculate results. Derive narration, remaining actions, reveals and totals from the same choices. If a player changes an earlier decision, recalculate every affected consequence. Never restore a spent ability without a rule that grants it. Explain safe alternatives and why a risky move might pay off.
+- Every instruction to tap a practice control must have a matching usable control at that point. Distinguish instructions for the real match. A mistake deserves specific feedback and a way to recover. End with a fresh decision without telling the player the answer first. Explain each option after they choose.
+- Test a reader who skips everything, someone who follows the suggested moves and someone who deliberately does the opposite. Check early finishes, missed opportunities, ties, corrections, changed votes and going back to redo a choice. Enumerate small choice sets. Assert the next screen, spoken example and final arithmetic against independently expected outcomes. A passing default example cannot establish that another route works.
+
 ## Three tutorial checks before every release
 
 Every rule change includes its teaching change. A generic “How to play” link or a happy-path test that only counts slides is insufficient. Give players the essential information before starting. Use in-game reminders to reinforce it. Keep navigation clear of the final paragraph and examples.

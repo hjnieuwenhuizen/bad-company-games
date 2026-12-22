@@ -61,6 +61,8 @@ const script = stripTypeScriptTypes(
     "\n" +
     read("headbands.ts") +
     "\n" +
+    read("practice.ts") +
+    "\n" +
     read("walkthrough.ts") +
     "\n" +
     read("tutorial.ts") +

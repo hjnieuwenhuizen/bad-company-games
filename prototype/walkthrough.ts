@@ -1,86 +1,128 @@
-// A new, disposable scene for each lesson. The live session is never passed in.
+// Controls are isolated from the live room. Rebuild the view from the same practice match after each tap.
 type GuideScreen = {
+  pendingAction?: string;
   role: string;
   cue: string;
   draw(): string;
   tap(action: string): void;
+  reset(): void;
 };
+let rehearsal: Practice;
+function rideLesson(round: number): GuideScreen {
+  const i = round - 1;
+  const plan = escapePlan(0, round, 4);
+  const ride = rehearsal.rides[i];
+  const history = practiceEscape(rehearsal.rides).slice(0, round);
+  const result = history[i],
+    prev = history[i - 1];
+  const allowed = canCross(plan, prev?.spent[2] ?? false);
+  const holder = prev?.holder ?? -1;
 
-function rideLesson(plan: Escape, history: Outcome[]): GuideScreen {
-  const round = plan.round;
-  const names = ["Another passenger", "Your partner", "You", "The bike rider"];
-  let choice: Route | null = round === 1 ? null : round === 2 ? 3 : 2;
-  let armed = false;
-  let result: Outcome | undefined;
+  const finalDeal =
+    holder === 2
+      ? "You have the diamond. Two friends offer you the last van seat. The bike rider says they’ll walk. What will you do?"
+      : (holder === -1
+          ? "The diamond is gone."
+          : practiceNames[holder] + " has the diamond.") +
+        " Two friends offer you the last van seat. The bike rider says they’ll walk. What will you do?";
+  const prompts = [
+    "Try tapping Van, then Lock Van. Or break the deal. The clock is paused.",
+    "Your partner and the driver promise to take the van. The driver looks shifty. Would you risk your Double Cross?",
+    "The driver offers you a sidecar seat. The bike rider whispers, “Stay out of the van. It’s crawling with cops.”",
+    allowed
+      ? "Your partner has the diamond. They offer you the sidecar. Will you take it?"
+      : "Your partner has the diamond. They know you already spent your Double Cross. Do you trust their offer of a sidecar seat?",
+    finalDeal,
+  ];
+  let cue = prompts[i];
+  if (ride.locked) {
+    cue = scoreReason({ plan, history, me: 2, names: practiceNames }, 2);
+    if (ride.armed && !allowed)
+      cue +=
+        " You spent Double Cross in an earlier round, so this ride counts as an honest pick.";
+    if (round === 3)
+      cue += " The tip was a lie. The police watched the sidecar.";
+    if (round >= 4) cue += " " + diamondReport(result);
+  } else if (ride.armed && !allowed) {
+    cue = "You spent Double Cross earlier. You can only lock an honest ride.";
+  } else if (ride.choice) {
+    cue = ride.armed
+      ? "Lock to spend your Double Cross. Tap it again to undo."
+      : "Tap Lock " +
+        plan.offers[ride.choice - 1].name +
+        " to see your score, or change your ride.";
+  }
   return {
+    pendingAction: ride.choice && !ride.locked ? "commit" : undefined,
     role: "Your phone",
-    cue:
-      round === 1
-        ? "Try tapping Van, then Lock Van. The clock is paused."
-        : round === 2
-          ? "Another passenger plans to betray you. Try Double Cross, then lock the van."
-          : "Your partner has the diamond. Try Double Cross, then lock the sidecar.",
+    cue,
     draw() {
-      if (result)
-        return `<div class="dcRow"><b>You · ${plan.offers[result.routes[2] - 1].name}</b><strong>+${result.points[2]}</strong></div>`;
-      return `<section class="heist"><div class="pulse"><b>Round ${round} / 5</b><strong>32s</strong><span>2/4 locked</span></div>${rideControls(plan, false, round !== 1, choice, armed, true)}</section>`;
+      if (ride.locked) {
+        const lines = result.routes.map(
+          (r, j) =>
+            practiceNames[j] +
+            " · " +
+            plan.offers[r - 1].name +
+            (result.crossed[j] ? " (Double Cross)" : "") +
+            " +" +
+            result.points[j],
+        );
+        return scene(
+          "Round " + round + " · You earned " + result.points[2],
+          ...lines,
+        );
+      }
+      return (
+        `<section class="heist"><div class="pulse"><b>Round ${round} / 5</b><strong>Paused</strong></div>${rideControls(plan, prev?.hot[2] ?? false, allowed, ride.choice, allowed && ride.armed, true)}</section>` +
+        (round > 1 && allowed ? "<p>You still have your Double Cross.</p>" : "")
+      );
     },
     tap(action) {
       if (action.startsWith("ride-")) {
-        const next = +action.slice(5) as Route;
-        if (choice !== next) armed = false;
-        choice = next;
-      } else if (action === "betray") armed = !armed;
-      if (!choice) return;
-      if (action === "commit") {
-        const move = lockedMove(choice, armed);
-        const moves: Move[] =
-          round === 1
-            ? [3, 3, move, 1]
-            : round === 2
-              ? [7, 3, move, 4]
-              : [4, 2, move, 1];
-        result = resolveEscape(
-          plan,
-          moves,
-          history.at(-1),
-          round === 4 ? patrol(plan, 2, 1) : 0,
-          round === 4 ? 1 : 0,
-          2,
-        );
-        this.cue =
-          scoreReason(
-            { plan, history: [...history, result], me: 2, names },
-            2,
-          ) +
-          (round === 4
-            ? result.holder === 2
-              ? " · You stole the diamond!"
-              : result.holder < 0
-                ? " Diamond lost."
-                : " · " + names[result.holder] + " has the diamond."
-            : "");
-      } else
-        this.cue = armed
-          ? "Lock to spend your Double Cross. Tap it again to undo."
-          : "Tap Lock " +
-            plan.offers[choice - 1].name +
-            " to see your score, or change your ride.";
+        const next = Number(action.slice(5)) as Route;
+        if (ride.choice !== next) ride.armed = false;
+        ride.choice = next;
+      } else if (action === "betray" && allowed) ride.armed = !ride.armed;
+      else if (action === "commit" && ride.choice) ride.locked = true;
+    },
+    reset() {
+      rehearsal.rides[i] = practiceRide();
     },
   };
 }
+function diamondReport(result: Outcome): string {
+  if (result.before < 0) return "The diamond was already lost.";
+  if (result.holder < 0) return "Nobody scored, so the diamond is lost.";
+  if (!result.exact[result.before])
+    return (
+      "The holder missed their ride. " +
+      (result.holder === 2
+        ? "You got"
+        : practiceNames[result.holder] + " got") +
+      " the diamond at random."
+    );
+  if (result.holder === 2)
+    return result.before === 2
+      ? "You kept the diamond!"
+      : "You stole the diamond!";
+  return practiceNames[result.holder] + " has the diamond.";
+}
 
 function handLesson(): GuideScreen {
-  const picks: Route[] = [3, 3, 3, 1];
-  let points: number[] | undefined;
+  const picks = rehearsal.classic;
+  const points = rehearsal.counted ? score(1, picks) : null;
   return {
     role: "Shared phone",
-    cue: "You’re player 3. Tap Score round, then reset and try picking 1 for the bike.",
+    cue: points
+      ? "You earn " + points[2] + ". Check the seats before you move on."
+      : "You’re player 3. Try changing your number, then tap Score round.",
     draw() {
       return (
-        `<div class="fingerKey">${offers(1)
+        '<div class="fingerKey">' +
+        offers(1)
           .map((r, i) => `<span>${icon(i + 1)}<b>${i + 1}</b> ${r.name}</span>`)
-          .join("")}</div>` +
+          .join("") +
+        "</div>" +
         (points
           ? scene(
               "Round 1",
@@ -90,109 +132,150 @@ function handLesson(): GuideScreen {
       );
     },
     tap(action) {
-      if (action === "count") {
-        points = score(1, picks);
-        this.cue =
-          "You earn " + points[2] + ". Check the seats before you move on.";
-      } else {
+      if (action === "count") rehearsal.counted = true;
+      else {
         const [, i, n] = action.split("-");
         picks[+i] = +n as Route;
       }
     },
+    reset() {
+      rehearsal.classic = [3, 3, 3, 1];
+      rehearsal.counted = false;
+    },
   };
 }
 
-function cardLesson(mode: ForeheadMode, used = 0): GuideScreen {
-  const game = newMatch(mode, 4);
-  const loud = mode === "loud";
-  const cards = ["toaster", "umbrella", "elephant", "banana", "guitar"];
-  const sample = (id: string): WordCard => byWordId.get(id)!;
-  game.current = sample(loud ? cards[0] : "elephant");
-  game.answers = [true, false, true, false, false, true, false, true].slice(
-    0,
-    used,
-  );
-  game.endAt = loud ? 32000 : 0;
-  function question(): string {
-    const count = game.answers.length;
-    if (count === 8)
-      return `Your friend’s last guess is “${game.current!.word}!” Tap Got it! to score.`;
-    if (game.swapped)
-      return "The new answer is Giraffe. Read the topic again. You’ve used your swap.";
-    return (
-      [
-        "Say “Wild mammals”. Your friend asks, “Do I have four legs?” Say yes and tap Yes.",
-        "“Do I have stripes?” Say no and tap No.",
-        "“Do I eat plants?” Say yes and tap Yes.",
-        "Three questions down. Your friend guesses “Giraffe”. Say no and tap No.",
-        "Four questions left. Try Show hints and see how the points change.",
-      ][count] ??
-      "Keep answering questions. When they guess the word, tap Got it!"
-    );
-  }
+function binQuestion(game: ForeheadMatch): string {
+  const i = game.answers.length,
+    word = game.current!.word;
+  if (i === 8)
+    return `Your friend’s last guess is “${word}!” How do you score it?`;
+  if (game.rescued)
+    return `Read the first hint. Your friend guesses “${word}!” Tap Got it! for 1 point.`;
+  return [
+    `Say “${game.current!.topic}”. Your friend asks, “Do I have four legs?” Say yes and tap Yes.`,
+    "“Do I have stripes?” Say no and tap No.",
+    "“Do I eat plants?” Say yes and tap Yes.",
+    `Three questions down. Your friend guesses “${game.swapped ? "Elephant" : "Giraffe"}”. Say no and tap No.`,
+    "“Am I a pet?” You can answer, or show the hints if they want help.",
+    "“Could I reach leaves high up in a tree?”",
+    "“Do I have paws?”",
+    "“Am I taller than an adult?”",
+  ][i];
+}
+function cardLesson(): GuideScreen {
+  const game = rehearsal.cards;
+  const loud = game.mode === "loud";
+  const hits = game.cards.filter((c) => c.correct).length;
+  const clues = [
+    "“Bread pops up.” They shout “Toaster!”",
+    "“It keeps you dry.” They look blank. Pass or try another clue.",
+    "You say “It has a trunk.” They guess “Elephant!”",
+    "“Peel it.” They shout “Banana!”",
+    "“Six strings.” They shout “Guitar!”",
+  ];
+  const fallback = game.current
+    ? loud
+      ? clues[game.cards.length]
+      : binQuestion(game)
+    : "Tap a card to correct it before you pass the phone.";
   return {
     role: loud ? "Giving clues" : "What you see",
-    cue: loud
-      ? "You say “Bread pops up.” Your teammate shouts “Toaster!” Tap Got it! The clock is paused."
-      : question(),
+    cue: rehearsal.feedback || fallback,
     draw() {
-      return game.current
-        ? card(game, 32)
-        : `<div class="standings"><b>${loud ? "The Rats" : "Your group"}</b><b>+${resultPoints(game)} this turn</b></div><div class="review">${reviewCards(game)}</div>`;
+      if (game.current) return card(game, 45);
+      const cost = game.risk
+        ? hits >= 4
+          ? "You won the dare. Add 2 points."
+          : "You missed the dare. Lose 1 point, down to zero."
+        : "";
+      return `<div class="standings"><b>${loud ? "The Rats" : "Your group"}</b><b>+${resultPoints(game)} this turn</b></div>${cost}<div class="review">${reviewCards(game)}</div>`;
     },
     tap(action) {
+      rehearsal.feedback = "";
       if (action.startsWith("correct-")) {
+        const before = resultPoints(game);
         adjustCard(game, Number(action.split("-")[1]));
-        this.cue =
-          "The total changed. Tap the same card again to undo the correction.";
-      } else if (action === "rescue") {
-        takeRescue(game);
-        this.cue = `Read the first hint. Your friend guesses “${game.current!.word}!” Tap Got it! for 1 point.`;
-      } else if (action === "undo") {
-        undoAnswer(game);
-        this.cue = question();
-      } else if (action === "swap") {
-        game.current = sample("giraffe");
+        rehearsal.feedback = `Your turn went from ${before} to ${resultPoints(game)} points. Tap the same card to undo.`;
+      } else if (action === "rescue") takeRescue(game);
+      else if (action === "undo") undoAnswer(game);
+      else if (action === "swap") {
+        game.current = byWordId.get("giraffe")!;
         game.swapped = true;
-        this.cue = question();
       } else if (action.startsWith("answer-")) {
-        const i = game.answers.length;
-        const yes = action === "answer-yes";
+        const i = game.answers.length,
+          yes = action === "answer-yes";
         game.answers.push(yes);
-        if (!game.swapped && i < 4 && yes !== [true, false, true, false][i]) {
-          this.cue =
+        if (yes !== practiceAnswer(i)) {
+          rehearsal.feedback =
             i === 3
               ? "That was a wrong guess. Tap Undo, then No. Use Got it! when they guess correctly."
-              : "That answer would send them in the wrong direction. Tap Undo and try again.";
-        } else this.cue = question();
-      } else if (action === "got" || action === "miss") {
-        const scoredWrongGuess =
-          !loud &&
-          !game.swapped &&
-          game.answers.length === 3 &&
-          action === "got";
-        const done = finishCard(game, action === "got", 0, () =>
-          sample(cards[game.cards.length]),
-        );
-        if (scoredWrongGuess) {
-          this.cue =
-            "They guessed Giraffe, but the answer was Elephant. Tap Elephant below to take back the points. Next time, tap No so they can keep guessing.";
-          return;
+              : "That would mislead your friend. Tap Undo and try again.";
         }
-        this.cue = done
-          ? "Check the score before you pass the phone. Tap a card to correct it."
-          : (action === "got" ? "One point!" : "You passed for zero points.") +
-            " Now give a clue for the new card.";
+      } else if (action === "got" || action === "miss") {
+        const word = game.current!.word;
+        const wrong = !loud && game.answers.length === 3 && action === "got";
+        markPracticeCard(rehearsal, action === "got");
+        if (wrong)
+          rehearsal.feedback = `They guessed ${game.swapped ? "Elephant" : "Giraffe"}, but the answer was ${word}. Tap ${word} below to take back the points. Next time, tap No so they can keep guessing.`;
+        else if (
+          !loud &&
+          action === "miss" &&
+          (game.answers.length === 8 || game.rescued)
+        )
+          rehearsal.feedback = `They guessed ${word} correctly. Tap the card below to give them credit.`;
+        else if (
+          !loud &&
+          action === "got" &&
+          !game.rescued &&
+          game.answers.length < 8
+        )
+          rehearsal.feedback = `Only score when your friend says “${word}”. If they just asked a question, tap the card below to correct the score. Reset to try again.`;
+        else if (loud && game.current)
+          rehearsal.feedback =
+            (action === "got" ? "One point. " : "That pass earns zero. ") +
+            clues[game.cards.length];
       }
+    },
+    reset() {
+      if (loud && guidePage === 3) {
+        game.cards.forEach((card, i) => {
+          if (card.correct !== rehearsal.originalMarks[i]) adjustCard(game, i);
+        });
+        rehearsal.feedback =
+          "The original marks are back. You can try another correction.";
+        return;
+      }
+      const fresh = practiceCards(game.mode);
+      fresh.risk = game.risk;
+      rehearsal.cards = fresh;
+      rehearsal.feedback = "";
+      rehearsal.filled = 0;
+      rehearsal.furthest = 0;
+      advancePractice(
+        rehearsal,
+        loud ? 7 : 8,
+        loud ? 2 : Math.min(guidePage, 4),
+      );
     },
   };
 }
 function dareLesson(): GuideScreen {
-  const game = newMatch("loud", 4);
+  const game = rehearsal.cards;
+  const played = game.cards.length > 0;
   return {
     role: "The Rats",
-    cue: "Try the dare. Compare the scores for three and four correct cards.",
+    cue: played
+      ? "Your turn has started. Reset here to deal the five cards again."
+      : game.risk
+        ? "Four right earns 6. Three right earns just 2. Undo before starting to play it safe."
+        : "Play it safe or take the dare. Then tap Next for your five cards.",
     draw() {
+      if (played)
+        return scene(
+          game.risk ? "You took the dare" : "You played it safe",
+          game.cards.length + " of 5 cards played.",
+        );
       return (
         dareOption(game) +
         `<div class="standings"><span>3 right <b>+${turnPoints(3, game.risk)}</b></span><span>4 right <b>+${turnPoints(4, game.risk)}</b></span></div>`
@@ -200,214 +283,252 @@ function dareLesson(): GuideScreen {
     },
     tap() {
       toggleRisk(game);
-      this.cue = game.risk
-        ? "Four right earns 6. Three right earns just 2. Undo before starting to play it safe."
-        : "One point per correct answer. The dare is still available.";
+    },
+    reset() {
+      rehearsal.cards = practiceCards("loud");
+      rehearsal.furthest = 1;
+      rehearsal.filled = 0;
+      rehearsal.feedback = "";
     },
   };
 }
 const sampleHeadline = "You sold tickets to your own funeral.";
 const sampleEvidence = "A seating plan with a VIP section";
+function caseHeadline(story: PracticeCase): string {
+  return story.alternate
+    ? "You charged your guests to leave your birthday party."
+    : sampleHeadline;
+}
 function reporterLesson(phase: "prep" | "drop" | "vote"): GuideScreen {
-  let alternate = false,
-    lawyer = false,
-    bet = false,
-    starPick = -1;
-  let sealed = false;
-  const headline = () =>
-    alternate
-      ? "You charged your guests to leave your birthday party."
-      : sampleHeadline;
+  const s = rehearsal.news;
+  const played = s.published !== false;
   const option = (action: string, title: string, on: boolean) =>
     dcBtn(action, title, "dcOption", false, on, true);
   const submit = (action: string, title: string, disabled = false) =>
     dcBtn(action, title, "primary", disabled, undefined, true);
+  const prep = s.air
+    ? "Read it aloud. You have five seconds before the first interruption."
+    : s.lawyer
+      ? "It costs nothing. Your lawyer helps you speak and can still play evidence."
+      : "Choose a story, then go live. The practice clock is paused.";
+  const drop =
+    s.published === false
+      ? "The reporter kept quiet. A private card earns nothing and the bet is still available."
+      : s.published
+        ? "Read the evidence aloud. Give the speaker time to reply."
+        : s.bet
+          ? "A star earns 2 extra points. No stars means losing 1 point. The bet counts once the evidence goes public."
+          : "Try the reporter’s choice. Risk the front page, play it safe or keep quiet.";
+  const vote = s.sealed
+    ? s.vote === 0
+      ? "You sat this one out."
+      : "The reporter gets the star. That vote is final."
+    : played
+      ? "Did the VIP question make you laugh? You can vote for it or sit out."
+      : "Nobody played evidence. You can’t vote for yourself. How do you finish the vote?";
   return {
-    role:
-      phase === "drop"
-        ? "Reporter’s phone"
-        : phase === "vote"
-          ? "Other reporter’s phone"
-          : "Your phone",
-    cue:
-      phase === "prep"
-        ? "Try bringing a lawyer, then go live. The clock is paused."
-        : phase === "drop"
-          ? "The reporter can play this card now. Try Risk front page, then Drop evidence."
-          : "The other reporter can vote for your excuse or the VIP question. Try picking one and locking the vote.",
+    pendingAction:
+      phase === "vote" && s.vote !== null && !s.sealed ? "dc-seal" : undefined,
+    role: phase === "drop" ? "Reporter’s phone" : "Your phone",
+    cue: phase === "prep" ? prep : phase === "drop" ? drop : vote,
     draw() {
-      if (sealed)
-        return phase === "prep"
-          ? bulletin(
-              "You defend" + (lawyer ? " · Your lawyer is here" : ""),
-              headline(),
+      if (phase === "prep") {
+        if (s.air)
+          return bulletin(
+            s.lawyer ? "You defend · Your lawyer is here" : "You defend",
+            caseHeadline(s),
+          );
+        return (
+          bulletin("Your scandal · Read aloud when live", caseHeadline(s)) +
+          dcBtn(
+            "swap",
+            "Try the other scandal",
+            "link",
+            false,
+            undefined,
+            true,
+          ) +
+          option(
+            "lawyer",
+            (s.lawyer ? "Lawyer on" : "Bring a lawyer") + " · Next player",
+            s.lawyer,
+          ) +
+          submit("air", "Go live · " + liveDuration(3) / 1000 + "s")
+        );
+      }
+      if (phase === "drop") {
+        if (s.published === false)
+          return scene("No interruption", "The evidence stays private.");
+        if (s.published)
+          return bulletin(
+            s.bet ? "Read aloud · Front page" : "Read aloud · Let them answer",
+            sampleEvidence,
+            "dcPrivate",
+          );
+        return (
+          bulletin("Private · Wait for a gap", sampleEvidence, "dcPrivate") +
+          submit("drop", dropLabel(0, s.bet)) +
+          option(
+            "bet",
+            s.bet ? "Front page on · Undo" : "Risk front page",
+            s.bet,
+          ) +
+          dcBtn("wait", "Let time run out", "link", false, undefined, true)
+        );
+      }
+      if (s.sealed) return "<b>Vote sealed.</b>";
+      return (
+        (played
+          ? option(
+              "pick2",
+              "<b>VIP reporter</b><span>" + sampleEvidence + "</span>",
+              s.vote === 2,
             )
-          : phase === "drop"
-            ? bulletin(
-                bet
-                  ? "Read aloud · Front page"
-                  : "Read aloud · Let them answer",
-                sampleEvidence,
-                "dcPrivate",
-              )
-            : "<b>Vote sealed.</b>";
-      const body =
-        phase === "prep"
-          ? bulletin("Your scandal · Read aloud when live", headline()) +
-            dcBtn(
-              "swap",
-              "Try the other scandal",
-              "link",
-              false,
-              undefined,
-              true,
-            ) +
-            option(
-              "lawyer",
-              (lawyer ? "Lawyer on" : "Bring a lawyer") + " · Next player",
-              lawyer,
-            ) +
-            submit("air", "Go live · " + liveDuration(3) / 1000 + "s")
-          : phase === "drop"
-            ? bulletin(
-                "Private · Wait for a gap",
-                sampleEvidence,
-                "dcPrivate",
-              ) +
-              submit("drop", dropLabel(0, bet)) +
-              option(
-                "bet",
-                bet ? "Front page on · Undo" : "Risk front page",
-                bet,
-              )
-            : option(
-                "pick1",
-                "<b>Speaker</b><span>The defence · " +
-                  sampleHeadline +
-                  "</span>",
-                starPick === 1,
-              ) +
-              option(
-                "pick2",
-                "<b>Reporter</b><span>" + sampleEvidence + "</span>",
-                starPick === 2,
-              ) +
-              option("pick0", "Sit out this vote", starPick === 0) +
-              submit(
-                "seal",
-                starPick === 0
-                  ? "Confirm no vote"
-                  : starPick > 0
-                    ? "Lock star · " + (starPick === 1 ? "Speaker" : "Reporter")
-                    : "Lock your star",
-                starPick < 0,
-              );
-      return `<section class="dc">${body}</section>`;
+          : "") +
+        option("pick0", "Sit out this vote", s.vote === 0) +
+        submit(
+          "seal",
+          s.vote === 0
+            ? "Confirm no vote"
+            : s.vote === 2
+              ? "Lock star · VIP reporter"
+              : "Lock your star",
+          s.vote === null,
+        )
+      );
     },
     tap(action) {
       switch (action) {
         case "dc-swap":
-          alternate = !alternate;
-          this.cue =
-            "Pick the scandal you can explain with a straight face. Our story follows the funeral.";
+          s.alternate = !s.alternate;
           break;
         case "dc-lawyer":
-          lawyer = !lawyer;
-          this.cue = lawyer
-            ? "It costs nothing. Your lawyer helps you speak and can still play evidence."
-            : "You’ll be defending yourself solo.";
+          s.lawyer = !s.lawyer;
           break;
         case "dc-air":
-          sealed = true;
-          this.cue =
-            "Read it aloud. You have five seconds before the first interruption.";
+          s.air = true;
           break;
         case "dc-bet":
-          bet = !bet;
-          this.cue = bet
-            ? "A star earns 2 extra points. No stars means losing 1 point. The bet counts once the evidence goes public."
-            : "No risk. Each star earns 1 point.";
+          s.bet = !s.bet;
+          s.riskChosen = true;
           break;
         case "dc-drop":
-          sealed = true;
-          this.cue =
-            "The reporter asks about the VIP seats. With one star the reporter earns " +
-            pressScore(1, bet) +
-            (bet ? " points." : " point.");
+          s.published = true;
+          break;
+        case "dc-wait":
+          s.published = false;
+          s.vote = null;
+          s.sealed = false;
           break;
         case "dc-seal":
-          sealed = true;
-          this.cue =
-            starPick === 0
-              ? "The voter sat this one out."
-              : (starPick === 1 ? "The speaker" : "The reporter") +
-                " gets the star. That vote is final.";
+          s.sealed = true;
           break;
-        default:
-          starPick = Number(action.slice(-1));
-          this.cue = "You can change your mind until you confirm.";
+        case "dc-pick0":
+          s.vote = 0;
+          break;
+        case "dc-pick2":
+          s.vote = 2;
+          break;
+      }
+    },
+    reset() {
+      if (phase === "prep") {
+        s.alternate = false;
+        s.lawyer = false;
+        s.air = false;
+      }
+      if (phase === "drop") {
+        s.bet = false;
+        s.riskChosen = false;
+        s.published = null;
+      }
+      if (phase !== "prep") {
+        s.vote = null;
+        s.sealed = false;
       }
     },
   };
 }
-
-function offerLesson(
-  kind: "favourite" | "catch" | "purchase" | "prediction",
-): GuideScreen {
-  const seller = kind === "catch" || kind === "prediction";
-  const final = kind === "purchase" || kind === "prediction";
-  let choice: number | null = null;
-  let locked = false;
+function offerLesson(kind: PracticeBallot): GuideScreen {
+  const d = rehearsal.duel,
+    ballot = d[kind];
+  const { favourite, clause, purchase, forecast } = practiceDuel(d);
+  const final = kind === "prediction" || kind === "purchase";
   const labels =
     kind === "catch"
       ? ["Only indoors", "A very loud takeoff"]
       : kind === "prediction"
         ? ["0", "1"]
         : ["A", "B"];
-  const pair = `<div class="fpPair">${powerDeal("A", "Fly", final ? "Only indoors" : undefined, 1)}${powerDeal("B", "Read minds", final ? "You bark out loud" : undefined)}</div>`;
+  const prompts = {
+    favourite:
+      "Which pitch did the buyer like? Try A for flight or B for mind reading.",
+    catch:
+      "Pick a catch for flight. What would make flying useless on the way to work?",
+    prediction:
+      "There’s one buyer. How many sales do you expect for mind reading?",
+    purchase:
+      "Would the buyer still take their favourite? Choose the deal they actually want.",
+  };
+  const result = {
+    favourite:
+      "The buyer likes " +
+      (favourite === 1 ? "flight" : "mind reading") +
+      ". No one has bought anything yet.",
+    catch:
+      clause === "Only indoors"
+        ? "Could your rival sell indoor flight to someone who works in a warehouse?"
+        : "Your rival could argue that the noise only lasts a second.",
+    prediction:
+      "You predicted " +
+      (forecast === 1 ? "one sale." : "zero sales.") +
+      " The buyer’s decision is still secret.",
+    purchase:
+      "The buyer " +
+      (favourite === purchase ? "stuck with " : "switched to ") +
+      (purchase === 2 ? "mind reading." : "flight.") +
+      (favourite === purchase
+        ? " No switch bonus."
+        : " The winning seller earns a switch bonus."),
+  };
   return {
-    role: seller ? "Your phone" : "Buyer’s phone",
-    cue:
-      kind === "favourite"
-        ? "Try picking A for flight. The buyer can still switch after the catches come out."
-        : kind === "catch"
-          ? "Pick a catch for flight and lock it. What would make flying useless on the way to work?"
-          : kind === "prediction"
-            ? "There’s one buyer. Will they buy mind reading? Pick 1 for yes or 0 for no."
-            : "Try switching the buyer’s vote from flight to mind reading.",
+    pendingAction: ballot.pick !== null && !ballot.locked ? "sign" : undefined,
+    role:
+      kind === "catch" || kind === "prediction"
+        ? "Your phone"
+        : "Buyer’s phone",
+    cue: ballot.locked
+      ? result[kind]
+      : ballot.pick === null
+        ? prompts[kind]
+        : "Tap Lock " + kind + " to confirm. You can still change your mind.",
     draw() {
-      if (locked) return "<b>Sealed!</b>";
+      if (ballot.locked)
+        return (
+          "<b>Sealed! · " +
+          labels[ballot.pick! - (kind === "prediction" ? 0 : 1)] +
+          "</b>"
+        );
+      const pair = `<div class="fpPair">${powerDeal("A", "Fly", final ? clause : undefined, Number(favourite === 1))}${powerDeal("B", "Read minds", final ? "You bark out loud" : undefined, Number(favourite === 2))}</div>`;
       const picks = labels
         .map((label, i) =>
-          dealButton(kind === "prediction" ? i : i + 1, label, choice, false),
+          dealButton(
+            kind === "prediction" ? i : i + 1,
+            label,
+            ballot.pick,
+            false,
+          ),
         )
         .join("");
-      return `<section class="fp dc">${pair}${kind === "catch" ? `<p class="fpSecret">${icon("lock")} Secretly ruin A’s power. Pick one catch.</p>${picks}` : `<div class="fpCounts">${picks}</div>`}${button("sign", icon("lock") + "Lock " + kind, "primary", choice === null ? "disabled" : "")}</section>`;
+      return `<section class="fp dc">${pair}${kind === "catch" ? "<p>Choose a catch for flight.</p>" + picks : '<div class="fpCounts">' + picks + "</div>"}${button("sign", icon("lock") + "Lock " + kind, "primary", ballot.pick === null ? "disabled" : "")}</section>`;
     },
     tap(action) {
-      if (action !== "sign") {
-        choice = +action.split("-")[1];
-        this.cue =
-          "Tap Lock " + kind + " to confirm. You can still change your mind.";
-        return;
-      }
-      locked = true;
-      this.cue =
-        kind === "favourite"
-          ? choice === 1
-            ? "The buyer likes flight. Can the catch change their mind?"
-            : "The buyer likes mind reading. That’s a promising start, but you haven’t made a sale yet."
-          : kind === "catch"
-            ? choice === 1
-              ? "No flying to work. Could your rival still sell flight to someone who works in a warehouse?"
-              : "Your rival could argue that the noise only lasts a second."
-            : kind === "purchase"
-              ? choice === 2
-                ? "The buyer switched to mind reading. You get a sale and the switch bonus."
-                : "The buyer stuck with flight. Your rival gets a sale but no switch bonus."
-              : choice === 1
-                ? "The buyer chose mind reading. You predicted one sale and earn the bonus!"
-                : "The buyer chose mind reading. You predicted zero sales, so you miss the bonus.";
+      if (action === "sign") ballot.locked = true;
+      else ballot.pick = Number(action.split("-")[1]);
+    },
+    reset() {
+      ballot.pick = null;
+      ballot.locked = false;
     },
   };
 }

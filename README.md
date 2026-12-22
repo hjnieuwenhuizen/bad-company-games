@@ -58,7 +58,7 @@ That’s round one. Four escapes left. A diamond to steal. Who’s getting back 
 
 ## Pick a game
 
-Filter the shelf by group size, mood or time. Tap **How to play** below **Start game** for a full-screen walkthrough. Try the controls, tap **Read on** to see the rest of a step, or pick a topic from **All steps**. You can practise a turn with the clock paused. Hosts and QR guests can open them in the lobby before marking themselves ready.
+Filter the shelf by group size, mood or time. Tap **How to play** below **Start game** for a full-screen walkthrough. Try the controls, tap **Read on** to see the rest of a step, or pick a topic from **All steps**. Your choices carry through to the score. You can also read straight through and let the guide fill in the moves you skip. The practice clock stays paused. Hosts and QR guests can open them in the lobby before marking themselves ready.
 
 ### One phone each
 

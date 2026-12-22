@@ -10,6 +10,21 @@ function resetNews(): void {
 }
 
 function newsGuide(): GuideStep[] {
+  const s = rehearsal.news;
+  const { defence, evidence, risk, points } = practiceVerdict(s);
+  const played = s.published !== false;
+  const response = s.alternate
+    ? "They get to leave first."
+    : "Better view of the coffin.";
+  const lawyer = s.alternate
+    ? "My client only charged people who wanted their coats back."
+    : "My client was just trying to cover the cost of the flowers.";
+  const twist = s.alternate
+    ? "Your own mother is still waiting to get out."
+    : "You arrived late to your own funeral.";
+  const reply = s.alternate
+    ? "Mum’s on the guest list twice. She still owes me for the second exit."
+    : "Of course I was late. I was outside checking tickets. Half of you tried to get in on a family discount.";
   return [
     {
       title: "You sold tickets to your own funeral",
@@ -18,46 +33,56 @@ function newsGuide(): GuideStep[] {
         "A nervous speaker holds up a roll of funeral tickets in front of the press.",
       ),
       caption:
-        "You have to explain yourself. Your friends are reporters, and they’re about to produce evidence that makes your story much harder to believe.",
+        "You have to explain yourself. Your friends are reporters. They’ll interrupt you with evidence that makes your story much harder to believe.",
       detail:
-        "Start with an excuse. “My family’s always late. I thought if they paid for a seat, they’d finally show up on time.” Keep a straight face if you can. Everyone votes for the funniest moment.",
+        "Start with an excuse. “My family’s always late. I thought if they paid for a seat, they’d finally show up on time.” Everyone votes for the funniest moment. It could be your excuse or a friend’s interruption.",
     },
     {
       title: "Get your story straight",
       picture: () => reporterLesson("prep"),
       caption:
-        "The host goes first. When it’s your turn to speak, keep the scandal on your screen or tap <b>Try the other scandal</b>. Want backup? Tap <b>Bring a lawyer</b> before you start. The next player helps you make up an excuse.",
+        "The host goes first. When it’s your turn to speak, keep the scandal on your screen or tap <b>Try the other scandal</b>. Tap <b>Bring a lawyer</b> before you start if you want the next player to help you make up an excuse.",
       detail:
         "Tap <b>Go live</b>, read the scandal aloud and start talking. If you haven’t started after 35 seconds, anyone can start for you. You have 50–75 seconds to defend yourself, depending on the size of the group.",
+      note: s.alternate
+        ? "Try opening with “The invitation said free entry. It said nothing about leaving.”"
+        : "Keep talking until a reporter interrupts. Try the excuse about your family always being late.",
     },
     {
       title: "Here comes the evidence",
       picture: () => reporterLesson("drop"),
-      caption:
-        "Each reporter has one private card. After five seconds, a reporter can tap <b>Drop evidence</b>, read it aloud and ask you a question. “Why VIP seats?” You reply, “Better view of the coffin.”",
-      detail:
-        "Give the speaker time to answer. The next reporter must wait four seconds. A lawyer can play a card too, but should try to make it sound innocent. Reporters can also stay quiet. Unplayed evidence can’t earn stars.",
+      caption: `You’re defending the ${s.alternate ? "birthday exit fee" : "funeral tickets"}. After five seconds, a reporter can tap <b>Drop evidence</b>, read their private card aloud and interrupt. Decide what this reporter does. A reporter can also stay quiet by letting time run out.`,
+      detail: played
+        ? `The reporter reads, “A seating plan with a VIP section.” Then they ask, “Why VIP seats?” You reply, “${response}” The next reporter must wait four seconds. That gives you time to answer.`
+        : "No interruption this time. Keep explaining until breaking news arrives. Reporters must wait four seconds between interruptions.",
+      note:
+        "Each reporter gets one card. Unplayed evidence can’t earn stars. Risk front page adds two bonus points if anyone votes for that card, but costs a point if nobody does. " +
+        (s.published === null && !s.riskChosen
+          ? "If you skip this example, the reporter takes the risk."
+          : ""),
     },
     {
       title: "Would you risk the front page?",
       picture: scene(
-        "One star for the interruption",
-        `Without the risk, the reporter earns ${pressScore(1, false)} point.`,
-        `With the risk, the reporter earns ${pressScore(1, true)} points.`,
-        "If nobody votes for it, the reporter loses a point instead.",
+        played
+          ? risk
+            ? "The reporter took the risk"
+            : "The reporter played it safe"
+          : "The reporter stayed quiet",
+        "One star without the risk earns 1 point.",
+        "One star with the risk earns 3 points.",
+        "No stars with the risk means losing 1 point.",
       ),
       caption:
-        "Once per match, a reporter can tap <b>Risk front page</b> before dropping evidence. It’s a bet that someone will vote for their interruption. They can change their mind until they play the card.",
-      detail:
-        "Get at least one star and earn 2 extra points. Get no stars and lose 1 point, even if that takes your total below zero.",
+        "Once per match, a reporter can tap <b>Risk front page</b> before dropping evidence. They can change their mind until they play the card. Get at least one star and earn 2 extra points. Get no stars and lose 1 point, even if that takes your total below zero.",
+      detail: `${s.lawyer ? "Your lawyer steps in." : "If you’d brought a lawyer, they could step in now."} “${lawyer}” A lawyer can still play their own evidence. They should explain why it makes you look innocent.`,
     },
     {
-      title: "Now explain why you were late",
-      picture: `<div class="dc">${bulletin("Breaking news · Explain this too", "You arrived late to your own funeral.", "dcBreak")}${bulletin("You defend", sampleHeadline)}</div>`,
+      title: "Breaking news",
+      picture: `<div class="dc">${bulletin("Breaking news · Explain this too", twist, "dcBreak")}${bulletin("You defend", caseHeadline(s))}</div>`,
       caption:
-        "Everyone sees a twist halfway through your defence. You have to explain it without contradicting what you’ve already said.",
-      detail:
-        "“Of course I was late. I was outside checking tickets. Half of you tried to get in on a family discount.” Reporters can keep interrupting until the buzzer.",
+        "Everyone sees a twist halfway through your defence. Explain it without contradicting what you’ve already said.",
+      detail: `You reply, “${reply}” Reporters can keep interrupting until the buzzer.`,
     },
     {
       title: "Who made you laugh?",
@@ -66,17 +91,36 @@ function newsGuide(): GuideStep[] {
         "Everyone has 25 seconds to vote privately. Pick a name and tap <b>Lock star</b>. You can vote for the speaker or a reporter who played evidence. You can’t vote for yourself.",
       detail:
         "If nobody else played a card while you were speaking, tap <b>Sit out this vote</b> and confirm. A missed vote gives no star. Each star is worth 1 point.",
+      note: !played
+        ? "Both reporters kept quiet, so there’s nobody you can vote for."
+        : s.vote === null
+          ? "The other reporter didn’t play a card. If you skip this example, we’ll give your star to the VIP question."
+          : undefined,
     },
     {
-      title: "How did one star beat two?",
-      picture: `<div class="dcTable demoVerdict">${verdictRow("VIP reporter", "Front page +2", 1, pressScore(1, true))}${verdictRow("You", "Defence", 2, pressScore(2, false))}${verdictRow("Other reporter", "No evidence", 0, 0)}</div>`,
-      caption:
-        "Both reporters voted for your defence. That’s 2 points for you. You voted for the VIP question. The reporter risked the front page, so your star earned them 1 point plus two bonus points. They’re ahead by one.",
+      title: "Count the stars",
+      picture: `<div class="dcTable demoVerdict">${verdictRow("VIP reporter", risk ? (evidence ? "Front page +2" : "Front page −1") : played ? "No risk" : "No evidence", evidence, points)}${verdictRow("You", "Defence", defence, defence)}${verdictRow(s.lawyer ? "Lawyer" : "Other reporter", "No evidence", 0, 0)}</div>`,
+      caption: `${s.lawyer ? "Your lawyer and the reporter" : "Both reporters"} voted for your defence. That’s 2 points for you. ${evidence ? "You gave your star to the VIP reporter." : "You sat out, so neither reporter got a star."} ${risk ? (evidence ? "The reporter earned 1 for the star and two bonus points for taking the risk." : "The VIP reporter risked the front page and lost 1 point.") : played ? "The VIP reporter played it safe. There’s no bonus or penalty." : "Nobody played evidence. Both reporters score zero."}`,
       detail:
         "Tap <b>Next case</b> to pass the microphone to the next player. Keep your points as you change roles. Once everyone has defended a scandal, the highest total wins. If you tie for first, you share the win.",
+      example: {
+        prompt:
+          "Next case. Your card is funny, but the speaker is still answering a question. What do you do?",
+        options: [
+          [
+            "Interrupt now",
+            "Give them time to reply. The phone also blocks new evidence for four seconds.",
+          ],
+          [
+            "Wait for a gap",
+            "Right. Once they finish and four seconds have passed, tap Drop evidence and read your card aloud.",
+          ],
+        ],
+      },
     },
   ];
 }
+
 function dcHelp(): string {
   return `<details class="help"><summary>How to play · Clock keeps running</summary>
  <p>One defence each. Read your scandal aloud. Explain it, the evidence and the halfway twist without changing your story. A lawyer can help you speak.</p>

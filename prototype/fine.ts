@@ -1,10 +1,15 @@
 let contractChoice: number | null = null;
 
 function fineGuide(): GuideStep[] {
-  const roles = rosterFor(["flight", "mind", "buyer"], 1);
-  const first = { flight: 1, mind: 2, buyer: 1 };
-  const scores = settle(roles, first, { flight: 1, mind: 1, buyer: 2 });
-  const stayed = settle(roles, first, { flight: 1, mind: 1, buyer: 1 });
+  const d = rehearsal.duel;
+  const { favourite, purchase, clause, forecast, rival, you } = practiceDuel(d);
+  const indoor = clause === "Only indoors";
+  const liked = favourite === 1 ? "flight" : "mind reading";
+  const bought = purchase === 1 ? "flight" : "mind reading";
+  const switchText =
+    favourite === purchase
+      ? "stuck with " + bought
+      : "switched from " + liked + " to " + bought;
   return [
     {
       title: "Would you buy the power to fly?",
@@ -13,9 +18,9 @@ function fineGuide(): GuideStep[] {
         "A superhero trying to fly indoors hits a ceiling light.",
       ),
       caption:
-        "Sounds great, until you find out it only works indoors. That’s the game. Two sellers each pitch a superpower, then reveal the catch they picked for each other. Everyone else decides which power they’d actually buy.",
+        "Sounds great, until you find out it only works indoors. Two sellers each pitch a superpower, then reveal a catch they secretly chose for each other. Everyone else decides which power they’d actually buy.",
       detail:
-        "Imagine you’re selling mind reading. Your rival is selling flight. You want the buyer to pick your power, especially if they liked flight to begin with.",
+        "You sell mind reading. Your rival sells flight. You want the buyer to choose you, especially if they liked flight at first. You’ll try both sides of the vote here. In the game you only see your own phone.",
     },
     {
       title: "Make your pitch",
@@ -23,58 +28,64 @@ function fineGuide(): GuideStep[] {
       caption:
         "Seller A gets one sentence to sell flight. “You’ll never sit in traffic again.” You’re seller B. Try “Read minds and you’ll never lose at poker.”",
       detail:
-        "The buyer taps A or B, then <b>Lock favourite</b>. That tells you which pitch worked. It’s still too early for anyone to score. Let’s say the buyer likes flight.",
+        "The buyer taps A or B, then <b>Lock favourite</b>. This first vote tells you which pitch worked. It’s still too early for anyone to score.",
+      note:
+        d.favourite.pick !== null
+          ? undefined
+          : "You can play along or just read. If you skip a choice we’ll show an example. Here the buyer would pick flight.",
     },
     {
       title: "Give your rival a catch",
       picture: () => offerLesson("catch"),
       caption:
-        "While the buyer picks a favourite, your phone shows two ways to ruin your rival’s power. Tap one and then <b>Lock catch</b>. The one you choose applies to flight. Your rival is secretly choosing a catch for mind reading.",
+        "While the buyer picks a favourite, your phone shows two ways to ruin your rival’s power. Choose one and tap <b>Lock catch</b>. It applies to flight. Your rival is secretly choosing a catch for mind reading.",
       detail:
-        "Everyone has 40 seconds. You can change your mind until you lock. The catches come out when everyone locks or time runs out.",
+        "Everyone has 40 seconds. You can change your mind until you lock. The catches come out when everyone locks or time runs out." +
+        (d.catch.pick === null
+          ? " If you skip this example, flight only works indoors."
+          : ""),
     },
     {
       title: "Can you still sell it?",
-      picture: `<div class="fpPair">${powerDeal("A", "Fly", "Only indoors", 1)}${powerDeal("B", "Read minds", "You bark out loud")}</div>`,
-      caption:
-        "Each seller reads the catch they chose for the other power. You announce that flight only works indoors. Your rival reveals that every time you read a mind, you bark out loud.",
-      detail:
-        "Both sellers get the same twist. Today the first use is free of the catch. Each gets one sentence to save the deal. “Fly to Paris once.” Or try “One poker game. One big win. No barking.” Once both have spoken, anyone can tap <b>Start final vote</b>.",
-    },
-    {
-      title: "The buyer can switch",
-      picture: () => offerLesson("purchase"),
-      caption:
-        "Now the buyer has 40 seconds to choose which power they actually want. They tap A or B, then <b>Lock purchase</b>.",
-      detail:
-        "The buyer goes for mind reading. “I only play online poker. I’ll mute the microphone.” You’ve just won a sale and persuaded someone to switch.",
+      picture: `<div class="fpPair">${powerDeal("A", "Fly", clause, Number(favourite === 1))}${powerDeal("B", "Read minds", "You bark out loud", Number(favourite === 2))}</div>`,
+      caption: `The buyer liked ${liked}. Each seller reads the catch they chose for the other power. You announce that ${indoor ? "flight only works indoors" : "every takeoff is deafening"}. Your rival reveals that every time you read a mind, you bark out loud.`,
+      detail: `Both sellers get the same twist. Today the first use is free of the catch. Each gets one sentence to save the deal. Your rival says, “${indoor ? "Fly to Paris once." : "Sneak out quietly the first time. After that, make an entrance."}” You reply, “One poker game. One big win. No barking.” Once both have spoken, anyone can tap <b>Start final vote</b>.`,
     },
     {
       title: "How many sales will you make?",
       picture: () => offerLesson("prediction"),
       caption:
-        "While buyers make their final choices, each seller guesses how many people will buy their power. Tap a number, then <b>Lock prediction</b>. You won’t see the purchases until the vote closes.",
+        "As the buyer decides, predict how many people will buy your power. Tap a number, then <b>Lock prediction</b>. Both sides have 40 seconds. You won’t see the purchases until the vote closes.",
       detail:
-        "There’s one buyer in this example. Both sellers predict one sale. A prediction of zero can also earn a point if you sell nothing and someone buys the other power.",
+        "You earn a point for predicting correctly. A prediction of zero earns it if you sell nothing and someone buys the other power. Your rival predicts one sale." +
+        (d.prediction.pick === null
+          ? " We’ll use one for you too if you skip."
+          : ""),
     },
     {
-      title: "You made one sale. Why 3 points?",
-      picture: `<div class="fpPaper"><b>The buyer switched from flight to mind reading.</b><strong>You earned ${scores[1].points} points</strong>Your rival earned ${scores[0].points}. They sold nothing and predicted one sale.</div>`,
-      caption:
-        "Only sellers score. You get 1 point per sale. You earn 1 extra point because the buyer switched to you and 1 more for predicting your sales correctly. Even if several buyers switch to you, the switch bonus is just 1 point.",
-      example: {
-        prompt: "What if the buyer had stuck with flight?",
-        options: [
-          [
-            "Flight earns 2",
-            `Right. Your rival gets ${stayed[0].points} points, 1 for selling and 1 for predicting the sale.`,
-          ],
-          [
-            "Flight earns 3",
-            "There’s no switch bonus. The buyer liked flight all along, so your rival earns 2.",
-          ],
-        ],
-      },
+      title: "The buyer can switch",
+      picture: () => offerLesson("purchase"),
+      caption: `The buyer liked ${liked} before hearing the catches. Now they choose A or B and tap <b>Lock purchase</b>. They won’t see either prediction.`,
+      detail:
+        d.purchase.pick === null
+          ? "Imagine the buyer saying, “I play poker online. I can mute the barking.” Or maybe they’d rather fly. If you skip, they’ll buy mind reading."
+          : d.purchase.pick === 2
+            ? "“I play poker online. I can mute the barking.”"
+            : indoor
+              ? "“I work in a warehouse. Have you seen how high those shelves are?”"
+              : "“I’m already the loudest person on my street.”",
+    },
+    {
+      title: "How did the deal turn out?",
+      picture: scene(
+        "The buyer " + switchText + ".",
+        `You earned ${you.points} ${you.points === 1 ? "point" : "points"}`,
+        `Sales +${you.sales} · Switch +${Number(you.switched > 0)} · Prediction +${Number(you.exact)}`,
+        `Your rival earned ${rival.points}. Sales +${rival.sales} · Switch +${Number(rival.switched > 0)} · Prediction +${Number(rival.exact)}`,
+      ),
+      caption: `You predicted ${forecast === 1 ? "one sale" : "zero sales"} and sold ${you.sales === 1 ? "one power" : "nothing"}. You ${you.exact ? "got the prediction right" : "missed the prediction bonus"}. Your rival predicted one sale. ${favourite === purchase ? "The buyer stayed loyal, so nobody got a switch bonus." : "The buyer switched, so " + (you.switched ? "you earned" : "your rival earned") + " an extra point."}`,
+      detail:
+        "Only sellers score. You get 1 point per sale, 1 for an exact prediction and 1 if anyone switches to you. Even if several buyers switch to you, the switch bonus is just 1 point.",
     },
     {
       title: "What if someone misses a vote?",
@@ -84,7 +95,7 @@ function fineGuide(): GuideStep[] {
         "Second vote. Sellers predict their sales and buyers make their purchases.",
       ),
       caption:
-        "Miss the deadline to lock a catch and you score zero for the whole duel. Your rival gets a power with no catch. Miss only your prediction and you can still score for sales and switches.",
+        "Miss the deadline to lock a catch and you score zero for the whole duel. Your rival gets a power without a catch. Miss only your prediction and you can still score for sales and switches.",
       detail:
         "A buyer who missed the first vote can still buy, but that purchase can’t count as a switch. A missed purchase gives neither seller a sale. No final buyers means no points, even for a prediction of zero.",
     },
@@ -96,12 +107,31 @@ function fineGuide(): GuideStep[] {
         "In the other duel you’re the buyer.",
       ),
       caption:
-        "Tap <b>Next duel</b>. Your phone tells you what to do next. With four players, there are two buyers in each duel. With five players, there are three.",
+        "Tap <b>Next duel</b>. Your phone tells you what to do next. With four players there are two buyers in each duel. With five, there are three.",
       detail:
         "Everyone sells twice. After one duel per player, the highest total wins. If you tie for first, you share the win. A rematch gives you new powers and catches.",
+      example: {
+        prompt:
+          "Next duel. Two buyers switch to you. You predicted two sales. How many points do you get?",
+        options: [
+          [
+            "3 points",
+            "You also predicted correctly. Two sales, one switch bonus and one correct prediction make 4.",
+          ],
+          [
+            "4 points",
+            "Right. Two sales, one switch bonus and one correct prediction.",
+          ],
+          [
+            "5 points",
+            "The switch bonus only counts once. Two sales plus both bonuses make 4.",
+          ],
+        ],
+      },
     },
   ];
 }
+
 function fineHelp(): string {
   return `<details class="help"><summary>Rules &amp; points · Timer keeps running</summary>
  <p>A pitches, then B. One sentence each is enough. Each seller secretly picks a catch for their rival. Buyers lock a first favourite. You have 40 seconds.</p>
