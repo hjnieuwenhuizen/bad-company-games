@@ -25,6 +25,8 @@ const policy = headers.find((h) => h.key === "Content-Security-Policy").value;
 for (const name of ["default-src", "base-uri", "frame-ancestors"])
   assert(policy.includes(name + " 'none'"));
 assert(!policy.includes("unsafe-"));
+for (const name of ["manifest-src", "worker-src"])
+  assert(policy.includes(name + " 'self';"));
 assert(
   policy.includes(
     "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss://*.europe-west1.firebasedatabase.app;",
@@ -40,6 +42,12 @@ assert.deepEqual(
     "app.js",
     "rooms.js",
     "index.html",
+    "manifest.webmanifest",
+    "install.js",
+    "sw.js",
+    "icon-180.png",
+    "icon-192.png",
+    "icon-512.png",
     "licenses.txt",
     "assets",
     "assets/riot.webp",
@@ -51,7 +59,9 @@ assert.deepEqual(
 );
 const html = read(root + "/index.html");
 assert(
-  html.includes('<script src="app.js"></script>') &&
+  html.includes('<link rel="manifest" href="/manifest.webmanifest">') &&
+    html.includes('src="/install.js"') &&
+    html.includes('<script src="app.js"></script>') &&
     html.includes('href="app.css"'),
 );
 assert.doesNotMatch(

@@ -10,6 +10,7 @@ import {
 } from "node:fs";
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
+import { pwaFiles, writePwa } from "./pwa/package.mjs";
 
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const read = (file) => readFileSync(file, "utf8");
@@ -87,7 +88,17 @@ const page = `<!DOCTYPE html>
 <script>${script}</script>
 </body></html>`;
 writeFileSync("dist/A.html", page);
-const types = { woff2: "font/woff2", svg: "image/svg+xml", webp: "image/webp" };
+const types = {
+  woff2: "font/woff2",
+  svg: "image/svg+xml",
+  webp: "image/webp",
+  png: "image/png",
+  html: "text/html; charset=utf-8",
+  webmanifest: "application/manifest+json",
+  js: "text/javascript",
+  css: "text/css",
+  txt: "text/plain; charset=utf-8",
+};
 const portable = page.replace(
   /assets\/[\w-]+\.(webp|woff2|svg)/g,
   (path, extension) =>
@@ -123,6 +134,7 @@ const allowed = [
   "app.js",
   "rooms.js",
   "licenses.txt",
+  ...pwaFiles,
   ...assets.map((name) => "assets/" + name),
 ];
 mkdirSync(output + "/assets", { recursive: true });
@@ -150,10 +162,10 @@ writeFileSync(
     "\n" +
     read("../multiplayer/QR-LICENSE"),
 );
-writeFileSync(output + "/app.css", css);
+writeFileSync(output + "/app.css", css + "\n" + read("pwa/install.css"));
 writeFileSync(output + "/app.js", script);
-writeFileSync(
-  output + "/index.html",
+writePwa(
+  output,
   page
     .replace(
       "<style>" + css + "</style>",
@@ -163,28 +175,20 @@ writeFileSync(
       "<script>" + script + "</script>",
       '<script src="app.js"></script>',
     ),
+  assets,
 );
 if (!process.argv.includes("--files-only")) {
   createServer((req, res) => {
     const url = new URL(req.url, "http://127.0.0.1");
-    const path = url.pathname;
-    if (path === "/" || path === "/A.html") {
-      res.writeHead(200, {
-        "Cache-Control": "no-store",
-        "Content-Type": "text/html; charset=utf-8",
-      });
-      res.end(read("dist/A.html"));
-    } else if (/^\/assets\/[\w-]+\.(webp|woff2|svg)$/.test(path)) {
-      try {
-        const asset = readFileSync("." + path);
-        res.writeHead(200, {
-          "Content-Type": types[path.split(".").pop()],
-        });
-        res.end(asset);
-      } catch {
-        res.writeHead(404).end();
-      }
-    } else res.writeHead(404).end();
+    const file = url.pathname.slice(1) || "index.html";
+    if (file !== "A.html" && !allowed.includes(file))
+      return res.writeHead(404).end();
+    const directory = file === "A.html" ? "dist" : output;
+    res.writeHead(200, {
+      "Cache-Control": "no-cache",
+      "Content-Type": types[file.split(".").pop()],
+    });
+    res.end(readFileSync(directory + "/" + file));
   }).listen(4377, "127.0.0.1", () =>
     console.log("Local prototype at http://127.0.0.1:4377/"),
   );

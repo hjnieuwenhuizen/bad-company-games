@@ -1,86 +1,130 @@
-# Bad Company Games
+# [![Bad Company Games](docs/riot-club.svg)](https://bad-company-games.web.app/)
 
-**Good friends. Terrible decisions. One phone each.**
+<div align="center">
 
-We were sitting around a fire with time to kill and no board games.
-Everyone had a phone. What if that was enough?
+**Good friends. Terrible decisions.**
 
-Bad Company Games is a collection of party games designed for people sitting together.
-The idea is simple. One person picks a game, everyone joins with a QR code or room code,
-and the phones deal the secrets. The arguments happen in person.
+**[Play Riot Club ↗](https://bad-company-games.web.app/)**　·　[Join a room](https://bad-company-games.web.app/#join)　·　[Pick a game](#pick-a-game)　·　[Play offline](https://github.com/hjnieuwenhuizen/bad-company-games/releases/latest/download/Riot-Club.html)　·　[Run locally](#run-locally)
 
-[**Play Riot Club**](https://bad-company-games.web.app/) · [Riot Club instructions](prototype/NOTES.md) · [Play Getaway without the app](games/getaway.md)
+</div>
 
-## How to start
+We were sitting around a fire with time to kill and no board games. Everyone had a phone. What if that was enough?
 
-Choose a game and tap **Start game**. For Getaway, Damage Control or The Fine Print, enter a nickname and tap **Create room & show QR**. Each friend scans with their phone or enters the code under **Join room**. Everyone taps **I’m ready** in the lobby. The host then starts the match.
+**Riot Club** is our shelf of party games for people sitting together. The phones deal the secrets, keep time and settle the score. The arguments happen in person.
 
-Each game has a visual **How to play** guide below the start button. Getaway covers all five rounds in eight illustrated steps. Jump straight to agendas, flagged bikes, Double Cross, police, stealing the diamond or the final score. QR guests see the same guide. The game teaches Double Cross, police and the diamond as they appear.
+<details>
+<summary><strong>Add to Home Screen</strong> · iPhone and Android</summary>
 
-Read the [Getaway balance results](games/getaway-balance.md). Use the [group playtest](games/playtest.md) for every new game. Watch what people choose to replay.
+Open [the shelf](https://bad-company-games.web.app/) before joining a room.
 
-## Play together
+- **[iPhone · Safari](https://support.apple.com/guide/iphone/bookmark-a-website-iph42ab2f3a7/ios)** — Tap **Share → Add to Home Screen**, enable **Open as Web App** if shown, then tap **Add**.
+- **[Android · Chrome](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en)** — Open **⋮** and choose **Install** or **Add to Home screen**.
 
-| Game | Players | Phones | How to play |
-| --- | --- | --- | --- |
-| **Getaway · Multiplayer** | 4–8 | One per player | Host a room, scan the QR code or enter the eight-character code. Make deals, betray partners and steal the diamond. |
-| **[Damage Control](games/damage-control.md) · Multiplayer** | 3–8 | One per player | Defend a scandal while friends interrupt with private evidence. Explain a twist, then vote for the funniest moment. |
-| **[The Fine Print](games/fine-print.md) · Multiplayer** | 3–8 | One per player | Pitch a power. Write your rival’s catch. Buyers can switch after the reveal. Each vote lasts up to 40 seconds. |
-| **Getaway · Offline download** | 4–8 | One shared | Reveal your escape route with fingers. One phone keeps score. |
-| **Loud & Wrong** | 4–10 | One shared | Two teams take turns helping a teammate guess the card on their forehead. |
-| **Am I a Bin?** | 2–10 | One shared | Ask up to eight yes/no questions to identify the card on your forehead. |
+Open the installed app online once to cache **Loud & Wrong** and **Am I a Bin?** for offline play. Rooms need internet. Rejoin in the same app or browser you used to take your seat.
 
-For either forehead game, choose **Objects** for 400 everyday items suitable for teens, **Party mix** for 1,700 cards without celebrity trivia, or **Everything** for all 2,000. Both games share [six themed packs and a local draw history](prototype/NOTES.md#shared-phone-categories). One person holds the phone facing out while a friend taps.
+</details>
 
-For multiplayer, use a different phone for each person. Open the invitation in your normal browser and keep using that browser to resume. Enter a nickname only. A room code is an invitation. Share it privately. The roster freezes at the start. Getaway gives you 60 seconds to pick a ride. Damage Control gives you 25 seconds to vote. Any player can advance after the reveal. Use a new room to change the crew.
+## Getaway · Do you trust Dev?
 
-## The first game
+You’re Sam. You’ve just robbed a casino with Ari, Bo and Dev. You promised Ari and Bo you’d be the third person in the van. Dev says, “I call the bike.”
 
-### Getaway &nbsp; / &nbsp; 4–8 players &nbsp; / &nbsp; 10 minutes
+![First escape. The van needs exactly three riders for 4 points each. The motorbike needs exactly one rider for 5 points.](docs/first-deal.svg)
 
-You've just robbed a casino. Three of you have agreed to take the van.
-You'd trust these people with your life. Unfortunately, there's also a motorbike
-worth five points and it only fits one.
+**Is Dev bluffing?** Open your choice to reveal everyone’s picks.
 
-Negotiate out loud. Pick an escape route in secret. Reveal together.
-If the wrong number of people show up for a vehicle, everyone on it gets caught.
+<details>
+<summary><strong>Lock Van</strong> · Keep your promise</summary>
 
-> “You said you were in the van.”
+Ari and Bo kept theirs. With you, that’s exactly three in the van. **You each score 4.** Dev rides off alone with **5**.
+
+You’re a point behind, but Dev’s plates are now flagged. The bike pays Dev just **1** next round.
+
+</details>
+
+<details>
+<summary><strong>Lock Motorbike</strong> · Go for five</summary>
+
+Dev picked the bike too. Two people on a one-seater. Two people in a van that needs three. **Everyone scores zero.**
+
+> **Ari**　“You said you were in the van.”
 >
-> “I said the van was a good idea.”
+> **Sam**　“I said the van was a good idea.”
 
-[Full rules, five rounds and an example reveal →](games/getaway.md)
+</details>
+
+That’s round one. Four escapes left. A diamond to steal. Who’s getting back in the van with you?
+
+[Host Getaway ↗](https://bad-company-games.web.app/#host) · [All five rounds](games/getaway.md) · [Play with fingers and paper](games/getaway.md#classic--one-shared-phone-or-paper)
+
+## Pick a game
+
+Filter the shelf by group size, mood or time. Each game has an illustrated **How to play** guide below **Start game**. QR guests can read it in the lobby too.
+
+### One phone each
+
+| Game | What happens around the table |
+| --- | --- |
+| **[Getaway](games/getaway.md)**<br>4–8 players · 10 min | Make a deal out loud. You have 60 seconds to lock a ride in secret. Everyone reveals together. |
+| **[Damage Control](games/damage-control.md)**<br>3–8 players · 5–15 min | Explain why there was a horse in the lift. A friend produces a receipt for six more horses. Keep talking. You get 25 seconds to vote for the funniest moment. |
+| **[The Fine Print](games/fine-print.md)**<br>3–8 players · 10 min | Pitch a power. Write your rival’s catch. Buyers can switch after the reveal. Each vote lasts up to 40 seconds. |
+
+1. **Host**　Pick a game, tap **Start game**, enter a nickname and tap **Create room & show QR**.
+2. **Friends**　Scan the QR code or enter the eight-character code under **[Join room](https://bad-company-games.web.app/#join)**.
+3. **Everyone**　Read **How to play** and tap **I’m ready**. The host starts when everyone is ready. After a reveal, anyone can advance.
+
+> [!TIP]
+> Keep the invite private. Anyone with the code can take an open seat. To reconnect, open the invite in the same browser on the same phone. The roster locks at the start, so create a new room to change the crew.
+
+### One shared phone
+
+| Game | What happens around the table |
+| --- | --- |
+| **[Loud & Wrong](prototype/NOTES.md#loud--wrong--410-players--two-teams)**<br>4–10 players · 6 min | Two teams. Five cards. 45 seconds per turn. How would you get a teammate to guess “vacuum cleaner” using only sound effects and gestures? |
+| **[Am I a Bin?](prototype/NOTES.md#am-i-a-bin--210-players--one-group)**<br>2–10 players · 10 min | Hold the answer against your forehead. Ask up to eight yes/no questions. Take a hint after four and a correct guess earns one point instead of two. |
+| **[Getaway Classic](games/getaway.md#classic--one-shared-phone-or-paper)**<br>4–8 players · 10 min | Open the [offline download](https://github.com/hjnieuwenhuizen/bad-company-games/releases/latest/download/Riot-Club.html). Count down together, show one to four fingers for your route and let one phone keep score. |
+
+For either forehead game, pick a pack and tap **Start game**. Face the screen towards your friends and let one of them tap. Start with **Objects** (400 cards), skip celebrity trivia with **Party mix** (1,700) or play **Everything** (2,000). Both games share [six packs and a local draw history](prototype/NOTES.md#shared-phone-categories).
 
 ## On the drawing board
 
-| Game | Players | What happens around the table |
+<details>
+<summary><strong>Four pitches</strong> · From a secret phrase to a haunted teacup</summary>
+
+| Game | Players | The pitch |
 | --- | --- | --- |
-| **Mouth Trap** | 4–10 | Secretly get another player to say a particular phrase in normal conversation. Play in the background all evening. Accuse someone too early and you give them a point. |
-| **Cut the Wrong Wire** | 2–5 | One player sees a bizarre control panel. Everyone else holds different parts of the manual. Explain how to disarm it without showing anyone your screen. |
-| **Last Biscuit** | 3–6 | Take another biscuit or bank your haul. The tin rattles before disaster strikes. Spend a limited trick card to swap tins, peek or palm a biscuit before a rival opens the lid. |
-| **Pocket Poltergeist** | 2–6 | One player hides a virtual ghost near a real object. The hunters get contradictory clues and three camera scans to find it. This is the optional augmented reality game. |
+| **Mouth Trap** | 4–10 | Get a friend to say a secret phrase before dinner ends. A false accusation hands them a point. |
+| **Cut the Wrong Wire** | 2–5 | You can see the bomb. Everyone else has a different page of the manual. Nobody can show their screen. |
+| **Last Biscuit** | 3–6 | The tin rattles. Bank your biscuits, risk one more or spend a trick to swap tins before a friend lifts the lid. |
+| **Pocket Poltergeist** | 2–6 | Someone hid a ghost near a real object. The clues disagree. You have three camera scans to find it. |
 
-## What the app should feel like
+</details>
 
-- Open a link and play as a guest. Installing the PWA is optional.
-- Filter the shelf by group size, time and mood. Explain a game in under a minute.
-- Put the phones down between decisions. No TV, printed cards or permanent referee.
-- Keep choices private until the reveal. Make it easy to rejoin after a dropped connection.
-- Offer a one-phone fallback for a patchy signal. Keep the camera optional.
+## Would they play again?
 
-## Development and release
+The aim is to teach a game in under a minute, then give people a reason to look up from their phones. Guests should be able to play without installing anything, turning on a camera or appointing a permanent referee.
 
-Use Node 24, npm and the Firebase CLI. The [multiplayer notes](multiplayer/README.md) explain access, expiry, limitations and the room tests. The local preview opens the live site for room setup. The [standalone HTML download](https://github.com/hjnieuwenhuizen/bad-company-games/releases/latest/download/Riot-Club.html) has a shared-phone edition of Getaway. Only the deployed origins connect to real rooms.
+The [group playtest](games/playtest.md) starts with a phone and no introduction. Watch who makes the first deal, who gets left out and what people choose when the match ends. The [Getaway balance results](games/getaway-balance.md) cover the strategies worth trying at the table.
+
+## Run locally
+
+Use Node 24 and npm. Run these commands and open [the local shelf](http://127.0.0.1:4377/).
 
 ```sh
 npm ci
 npm run preview
 ```
 
-Before release, package the playtest and verify the allowlisted static files. When changing rules, publish them before the interface. Never deploy the repository root or the local study folder.
+Room setup opens the live site. Only the deployed origins connect to real rooms. The standalone HTML runs Getaway Classic and both forehead games offline.
+
+[Riot Club instructions](prototype/NOTES.md) · [Room access, expiry and tests](multiplayer/README.md) · [Game artwork](prototype/ART.md)
+
+## Development and release
+
+Package the playtest and verify the allowlisted static files. Use the Firebase CLI to publish changed rules before the interface. Never deploy the repository root or the local study folder.
 
 ```sh
 npm run package:playtest
+node --test prototype/pwa.spec.mjs
 node --test prototype/tutorial.spec.mjs
 npm run check:release
 firebase deploy --only database --project bad-company-games

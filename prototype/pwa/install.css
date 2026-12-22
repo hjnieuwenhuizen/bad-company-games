@@ -1,0 +1,24 @@
+#install-help,
+#install-help [hidden] {
+  display: none;
+}
+@media (display-mode: browser) {
+  #app:has(.catalog) ~ #install-help:not([hidden]) {
+    display: block;
+    max-width: 1160px;
+    margin: 28px auto 0;
+    border-top: 1px solid var(--line);
+  }
+  #install-help summary {
+    padding: 16px 0;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  #install-help button {
+    padding: 0 16px;
+  }
+  #install-help p {
+    margin-top: 8px;
+  }
+}

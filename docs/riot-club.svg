@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="432" viewBox="0 0 1200 432" role="img" aria-labelledby="title desc">
+  <!-- Original vector artwork and lettering for Bad Company Games, inspired by the Riot Club crown and Getaway cover. -->
+  <title id="title">Bad Company Games</title>
+  <desc id="desc">A crowned raccoon grins at a stolen diamond on a phone. A yellow sunburst breaks through the purple comic cover.</desc>
+  <defs>
+    <clipPath id="cover"><rect width="1200" height="432" rx="22"/></clipPath>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.5"/>
+      <circle cx="9" cy="9" r="2.5"/>
+    </pattern>
+    <path id="flash" d="M0-32Q3-4 24 0Q3 3 0 32Q-3 4-24 0Q-3-3 0-32Z"/>
+    <path id="bolt" d="M-54-19L24-8 7 6 54 28-29 17-9 3Z"/>
+
+    <!-- Hand-lettered cover type. Each row is inked as a unit so adjacent outlines merge. -->
+    <path id="a" d="M-2 100L14 1 54-1 68 99 42 101 40 82H26L24 100ZM28 62H38L33 25Z"/>
+    <path id="m" d="M0 100L2 0H31L41 45 51-1 80 1 82 99 59 100 58 48 48 89H34L23 49V100Z"/>
+    <g id="company" fill-rule="evenodd">
+      <path d="M0 100V1L33 0Q60-1 60 21V31Q60 44 48 48Q63 51 63 68V76Q63 99 37 100ZM25 20V39H30Q36 39 36 32V26Q36 20 30 20ZM25 58V80H31Q38 80 38 73V65Q38 58 31 58Z"/>
+      <use xlink:href="#a" x="66"/>
+      <path transform="translate(137)" d="M0 100V0H30Q62-1 62 27V73Q62 101 30 100ZM25 21V79H30Q37 79 37 69V30Q37 21 30 21Z"/>
+      <path transform="translate(236)" d="M62 40L37 42V28Q37 21 31 21T25 28V73Q25 80 31 80T37 73V58L62 56V75Q62 102 31 102T0 75V26Q0-2 31-2T62 26Z"/>
+      <path transform="translate(303)" d="M0 25Q0-2 32-2T64 25V75Q64 102 32 102T0 75ZM26 28V72Q26 80 32 80T38 72V28Q38 20 32 20T26 28Z"/>
+      <use xlink:href="#m" x="372"/>
+      <path transform="translate(460)" d="M0 100V0H34Q62 0 62 24V41Q62 66 35 66H26V100ZM26 21V45H31Q38 45 38 38V28Q38 21 31 21Z"/>
+      <use xlink:href="#a" x="519"/>
+      <path transform="translate(591)" d="M0 100V1L24-1 43 48 41 0H65V100H41L22 53 24 100Z"/>
+      <path transform="translate(659)" d="M0 1L27-2 36 36 45 0H71L48 63V100H22V63Z"/>
+    </g>
+    <g id="games" fill-rule="evenodd">
+      <path d="M63 34L38 36V27Q38 20 32 20T26 27V73Q26 81 33 81T40 73V64H32V45H64V99H49L46 92Q40 102 26 102Q0 102 0 75V25Q0-2 32-2T63 25Z"/>
+      <use xlink:href="#a" x="68"/>
+      <use xlink:href="#m" x="140"/>
+      <path transform="translate(228)" d="M0 100V0H54L53 22H25V39H49V59H25V78H55L54 100Z"/>
+      <path transform="translate(287)" d="M60 28L36 31V26Q36 18 30 18Q24 18 24 26C24 39 62 45 62 72Q62 102 31 102Q-1 102-1 74V69L24 66V74Q24 82 31 82Q37 82 37 75C37 59 0 57 0 26Q0-2 31-2Q60-2 60 28Z"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#cover)" fill="#15121e" stroke="#15121e" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="none">
+      <rect width="1200" height="432" fill="#ad86ff"/>
+      <path fill="#9563ef" d="M0 59L466 173 0 149ZM0 276L330 237 0 345ZM139 432L642 230 347 432ZM442 0L714 166 591 0Z"/>
+      <path fill="url(#dots)" opacity=".24" d="M0 0H1210V432H0Z"/>
+      <path fill="#ffde31" d="M751 0H1200V432H599L712 346 643 349 769 210 709 219 793 82 712 115 773 28 716 50Z"/>
+      <path fill="#ffac24" d="M950 213L881 0H819ZM950 213L1011 0H1093ZM950 213L1200 15V86ZM950 213L1200 145V188ZM950 213L1200 272V353ZM950 213L1121 432H1024ZM950 213L666 432H788ZM950 213L704 304 762 248ZM950 213L752 99 786 85Z"/>
+      <path fill="url(#dots)" opacity=".24" d="M813 0H1200V54L1124 29 1167 61 1086 33 957 91ZM1200 269V432H775Z"/>
+      <path d="M0 20L198 51 0 44ZM0 52L118 72 0 63ZM0 425L125 395 46 432H0ZM1200 72L1117 134 1200 94ZM1200 113L1152 142 1200 122ZM1200 327L1115 307 1200 356Z"/>
+    </g>
+
+    <g transform="translate(82 90) rotate(-4) skewX(-9)" stroke-width="12">
+      <g transform="scale(.88 1.19)">
+        <use xlink:href="#company" x="5" y="9" stroke-width="16"/>
+        <use xlink:href="#company" x="3" y="7" fill="#ff4081" stroke="#ff4081" stroke-width="6"/>
+        <use xlink:href="#company"/>
+        <use xlink:href="#company" fill="#fff8e9" stroke="none"/>
+      </g>
+      <g transform="translate(91 148) scale(1.27 1.34)">
+        <use xlink:href="#games" x="5" y="9" stroke-width="15"/>
+        <use xlink:href="#games" x="3" y="7" fill="#ff4081" stroke="#ff4081" stroke-width="5"/>
+        <use xlink:href="#games" stroke-width="10"/>
+        <use xlink:href="#games" fill="#ffde31" stroke="none"/>
+      </g>
+      <g fill="#ff4081" stroke-width="7">
+        <use xlink:href="#bolt" transform="translate(23 208) rotate(-4) scale(.88)"/>
+        <use xlink:href="#bolt" transform="translate(599 211) scale(-.88 .88) rotate(-5)"/>
+      </g>
+    </g>
+
+    <!-- Jacket and turned-up collar -->
+    <g stroke-width="10">
+      <path fill="#423852" d="M783 457Q777 361 873 320L1047 302Q1153 329 1193 453Z"/>
+      <path d="M844 456L784 315 879 341 1007 340 1146 309 1107 393 1147 389 1104 457Z"/>
+      <path fill="#76658c" d="M977 444L1124 331 1088 394 1117 392 1076 445Z"/>
+      <circle cx="1068" cy="401" r="10" fill="#fff8e9" stroke-width="6"/>
+      <path d="M1137 376Q1175 404 1186 439L1162 430Z" stroke="none"/>
+    </g>
+
+    <!-- The getaway driver -->
+    <g transform="translate(953 216) rotate(9)" stroke-width="10">
+      <path fill="#a6a0bd" d="M-143-27Q-176-88-160-142Q-103-144-62-97L59-99Q94-147 160-151Q178-99 146-33Z"/>
+      <path fill="#ff739f" stroke-width="7" d="M-128-48Q-148-83-142-120Q-114-116-83-84ZM95-86Q117-116 143-126Q149-91 128-58Z"/>
+      <path fill="#ada7c2" d="M-162-26Q-133-91-71-106L-86-122-38-116-47-137 4-118Q106-127 155-42L171-57 164-17 190-24 171 13 209 21 178 44 199 58Q127 65 74 124Q7 186-67 133L-78 140Q-100 98-181 81L-163 65-211 49-175 24-198 6-164 2-183-38Z"/>
+      <path fill="#fff8e9" stroke="none" d="M-161-16Q-99-90-15-11Q70-94 156-47L147-14 179-15 159 17 195 24 166 46 180 56Q126 59 64 125Q2 176-60 132L-75 129Q-100 94-165 80L-151 63-198 47-165 23-185 10-147 6Z"/>
+      <path fill="#706583" stroke="none" d="M-128-66Q-61-116 57-95L28-78 67-73Q16-64-14-36L-41-65-28-66Q-72-86-128-66Z"/>
+      <path fill="url(#dots)" opacity=".28" stroke="none" d="M21 139L98 57 185 44Q118 71 73 122L23 149Z"/>
+      <path d="M-154 50L-181 39-151 24-172 16-131 3Q-115-66-20-9Q60-89 126-22L166-10 145 3 176 9 134 34Q80 75-8 41Q-86 87-154 50Z" stroke-width="5"/>
+      <g fill="#fff8e9" stroke-width="7">
+        <path d="M-123-22Q-85-35-27-1Q-35 46-82 38Q-118 34-123-22Z"/>
+        <path d="M-5-3Q63-57 104-46Q107 15 53 27Q13 36-5-3Z"/>
+      </g>
+      <g stroke="none">
+        <ellipse cx="-87" cy="5" rx="17" ry="22"/>
+        <ellipse cx="29" cy="-5" rx="18" ry="23"/>
+        <circle cx="-93" cy="11" r="5" fill="#fff"/>
+        <circle cx="23" cy="2" r="5" fill="#fff"/>
+        <path d="M-128-46Q-82-70-45-36Q-85-52-128-46ZM18-55Q59-89 107-68Q59-72 18-55Z"/>
+      </g>
+      <path fill="#fff8e9" stroke-width="6" d="M-65 71Q-52 29-19 30Q24 19 51 61L16 99Z"/>
+      <path d="M-44 28Q-41 14-16 14Q12 11 12 24Q10 38-12 48Q-23 53-44 28Z" stroke-width="5"/>
+      <path d="M-34 26Q-27 21-17 21" stroke="#fff8e9" stroke-width="5" fill="none"/>
+      <path d="M-90 68Q-6 87 92 34Q51 125-8 131Q-53 136-90 68Z" stroke-width="7"/>
+      <path fill="#ff5086" d="M-55 107Q-41 88-10 102Q13 86 36 107Q-14 151-55 107Z" stroke-width="4"/>
+      <path fill="#fff" stroke-width="4" d="M-85 71Q-5 88 87 39L54 79 49 63Q8 90-49 87L-51 102Z"/>
+      <path d="M76 34Q93 30 99 44M-95 78L-86 63M117 55L142 53M-125 74L-141 72" fill="none" stroke-width="6"/>
+      <g transform="translate(4 -111) rotate(4) scale(1 .86)" stroke-width="8">
+        <path fill="#ffde31" d="M-64 12L-91-72-37-45-18-99 17-49 69-88 57-2Z"/>
+        <path d="M-71-10L60-26 60 1-64 15Z" fill="#ff9b26"/>
+        <path fill="#ff4081" stroke-width="5" d="M-23-30L-12-51 5-33-7-16Z"/>
+        <path d="M-50-26L-62-42M28-34L44-53" stroke="#fff8e9" stroke-width="6"/>
+      </g>
+    </g>
+
+    <!-- Phone, diamond and paw -->
+    <g transform="translate(679 233) rotate(-14)" stroke-width="9">
+      <rect x="9" y="6" width="119" height="214" rx="22" fill="#807391"/>
+      <rect width="119" height="214" rx="22" fill="#17131e"/>
+      <rect x="8" y="9" width="103" height="196" rx="15" fill="#ff4081" stroke="none"/>
+      <path fill="url(#dots)" stroke="none" opacity=".35" d="M8 175L111 69V191Q111 205 96 205H23Q8 205 8 190Z"/>
+      <path d="M45 17H74"/>
+      <g transform="translate(60 93)" stroke-width="5">
+        <path fill="#51ede3" d="M-43-10L-24-32H24L43-10 0 37Z"/>
+        <path fill="#fff" d="M-43-10H43M-17-10L0-32 17-10 0 37Z" stroke-width="4"/>
+        <path fill="#52aaff" stroke-width="4" d="M-17-10H17L0 37Z"/>
+        <path fill="#fff" stroke="none" d="M-31-43L-27-30-14-27-27-23-31-9-35-23-48-27-35-30Z"/>
+      </g>
+      <path fill="#b3abc6" d="M10 243L-9 189C-36 176-23 146 5 148L43 154C68 162 59 190 39 188L48 193Q65 211 40 222L49 241Z"/>
+      <path fill="#b3abc6" d="M124 249Q113 220 100 198C85 178 101 163 119 167L126 126C131 99 158 103 160 126Q169 209 194 245Z"/>
+      <path d="M4 181L41 188M9 211L41 220M119 167L139 175" stroke-width="6"/>
+    </g>
+    <g fill="#fff8e9" stroke-width="5">
+      <use xlink:href="#flash" transform="translate(42 227) scale(.72)"/>
+      <use xlink:href="#flash" transform="translate(596 364) scale(.88)"/>
+      <use xlink:href="#flash" transform="translate(1155 169) scale(.95)"/>
+      <use xlink:href="#flash" transform="translate(1177 203) scale(.5)"/>
+      <use xlink:href="#flash" transform="translate(736 163) scale(.76)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Bad Company Games</title>
+  <!-- The shelf's crowned grin, inset for Android's circular mask. -->
+  <rect width="512" height="512" fill="#14131b"/>
+  <g transform="translate(256 256) rotate(-9) scale(6.75) translate(-25 -24)">
+    <path fill="#ffde31" d="M4 3l12 8L24 0l8 11L46 3l-3 14H7zM6 20h38v7a19 19 0 01-38 0z"/>
+    <path fill="none" stroke="#14131b" stroke-width="3" d="m13 23 8 4-8 2m24-6-8 4 8 2M15 34q10 10 20 0"/>
+  </g>
+</svg>
