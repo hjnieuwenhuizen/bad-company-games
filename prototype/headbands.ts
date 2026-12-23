@@ -58,8 +58,11 @@ function wordSize(word: string): string {
 function wordFace(word: string): string {
   return `<div class="word"><h1 class="${wordSize(word)}${word.length > 14 ? " phrase" : ""}">${word}</h1></div>`;
 }
-function hintList(card: WordCard): string {
-  return `<div class="spokenHints"><b>Read one aloud. Still stuck? Try the other.</b><ol>${card.hints.map((hint) => `<li>${hint}</li>`).join("")}</ol></div>`;
+function hintList(
+  card: WordCard,
+  instruction = "Read one aloud. Still stuck? Try the other.",
+): string {
+  return `<div class="spokenHints"><b>${instruction}</b><ol>${card.hints.map((hint) => `<li>${hint}</li>`).join("")}</ol></div>`;
 }
 function binClues(
   current: WordCard,

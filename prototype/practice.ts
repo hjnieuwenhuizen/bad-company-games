@@ -1,4 +1,4 @@
-// One short-lived practice match per open guide. No room, timers, storage or live draws.
+// One short-lived practice match per open guide. No room, live timers, storage or live draws.
 type PracticeBallot = "favourite" | "catch" | "prediction" | "purchase";
 type PracticeRide = { choice: Route | null; armed: boolean; locked: boolean };
 type PracticeCase = {
@@ -16,6 +16,13 @@ type PracticeDuel = Record<
   { pick: number | null; locked: boolean }
 >;
 type Practice = {
+  tryFirst: number | null;
+  tryBought: number | null;
+  pitch: number | null;
+  defence: number | null;
+  clueRound: number;
+  sprint: Sprint;
+  mystery: Mystery;
   rides: PracticeRide[];
   classic: Route[];
   counted: boolean;
@@ -39,6 +46,13 @@ function practiceRide(): PracticeRide {
 function newPractice(id: number): Practice {
   const ballot = () => ({ pick: null, locked: false });
   return {
+    tryFirst: null,
+    tryBought: null,
+    pitch: null,
+    defence: null,
+    clueRound: 0,
+    sprint: newSprint(),
+    mystery: newMystery(),
     rides: Array.from({ length: 5 }, practiceRide),
     classic: [3, 3, 3, 1],
     counted: false,
@@ -76,7 +90,12 @@ function practiceEscape(rides: PracticeRide[]): Outcome[] {
     const plan = escapePlan(0, i + 1, 4);
     const prev = history.at(-1);
     const available = canCross(plan, prev?.spent[2] ?? false);
-    const fallback = i === 3 && !available ? 2 : defaults[i];
+    const fallback =
+      i === 4 && prev?.holder === 2
+        ? 4
+        : i === 3 && !available
+          ? 2
+          : defaults[i];
     const move = ride.choice
       ? lockedMove(ride.choice, available && ride.armed)
       : fallback;
@@ -86,7 +105,8 @@ function practiceEscape(rides: PracticeRide[]): Outcome[] {
       [7, 3, move, 4],
       [2, 4, move, 1],
       [4, prev?.spent[2] ? 6 : 2, move, 1],
-      [3, 3, move, 4],
+      // The partner targets a known diamond holder before seeing their secret ride.
+      [3, prev?.holder === 2 && !prev.spent[1] ? 7 : 3, move, 4],
     ];
     const raid = patrol(plan, [0, 0, 1, 2, 0][i], i === 3 ? 1 : 0);
     history.push(resolveEscape(plan, crew[i], prev, raid, i === 3 ? 1 : 0, 2));

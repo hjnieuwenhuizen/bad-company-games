@@ -28,3 +28,17 @@ Start from the shelf with no outside instructions. Let the player choose freely 
 | Am I a Bin? | Swap Elephant, answer four questions, open hints and score Giraffe. | Four questions remain until another answer. The hints describe Giraffe and the solved card stays worth 1. |
 
 Record group size, seconds to first action, people participating, repeated questions, next choice and one memorable moment. If people need coaching, revise the example. If they understand the game but stop engaging, change the decision or shorten the wait before adding more content. A voluntary rematch is encouraging evidence. Try another group before drawing conclusions.
+
+### First-time tutorial scorecard
+
+Give each group the shelf or a fresh invitation and no coaching. For each game and role, count how many people start or join unaided, explain the objective accurately and complete a first turn without help. Record how many achieved all three out of everyone who tried. Aim for 90% or better on all three together for each game. A tiny sample is inconclusive. Record requests for help and time to first decision. Ask players to explain a loss or a change of score, then see whether they start another turn by choice.
+
+After that first attempt, check these examples separately.
+
+- **Getaway**. After stealing the diamond in the sidecar, compare the van with walking. Following the guide’s other suggested moves gives 16 versus 22. Ask who got the diamond and why.
+- **The Fine Print**. Choose without seeing either catch. Switch, then play as the seller. Can they distinguish the initial favourite, the sale and the prediction?
+- **Damage Control**. Choose a defence, then improvise another. Repeat without publishing evidence. Check that a quiet reporter stays quiet and a lawyer only speaks when invited.
+- **Loud & Wrong**. Give a clue under each rule. Rotate the phone, start the short round, pause, resume, then correct a mark. Check that scoring never needs a scroll while time runs.
+- **Am I a Bin?**. Start a new animal. Ask a broad question, make a wrong guess, take the hints and try the last guess. Explain how the real guesser must hold the phone.
+
+Record the device, sound and motion settings. Keep individual observations anonymous and outside source control. Separate browser observations, scripted assertions and human outcomes.

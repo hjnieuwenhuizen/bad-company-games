@@ -9,6 +9,8 @@ Score the most points after five escapes. Tied winners share the glory.
 
 [Play online](https://bad-company-games.web.app/) with one phone each. Tap **Start game**, enter a nickname and show friends your QR code. Play the five practice escapes or jump directly to a mechanic, then tap **I’m ready**. Everyone, including the host, must be ready before the first 60-second timer starts. Tap **Undo** to take more time before launch.
 
+In **How to play**, try keeping your promise in the first van. Save Double Cross until round four and use it in your partner’s sidecar. Now try the last van. Your partner takes the diamond back. Reset only the last round and walk instead. You keep the diamond and get 1 point for walking. Your friends decide how to play in a real room.
+
 The host taps **Start Getaway** once the whole group has joined and is ready. Read the round event. Keep your agenda and any police tip private. The suggested line is optional. Talk, promise, lie. Pick a ride and lock it privately within 60 seconds. Everyone reveals together. A timeout earns zero and takes no seat.
 
 **First deal.** You agree to join two friends in the van. The fourth player takes the bike. If you keep your promise, the three of you earn 4 each and the bike rider earns 5. If you sneak onto the bike too, the van is one short and the bike is overloaded. Everyone earns zero.

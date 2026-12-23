@@ -367,6 +367,7 @@ function submitCard(correct: boolean): void {
   go(finishCard(match, correct, Date.now()) ? "recap" : "card");
 }
 function tick(): void {
+  if (tour) updateSprint();
   if (stage !== "card" || match.mode !== "loud") return;
   const seconds = secondsLeft();
   if (!seconds) return submitCard(false);

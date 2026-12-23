@@ -24,3 +24,13 @@ Generated with OpenAI imagegen as original comic panels with heavy black ink, ha
 
 - `assets/hold-the-phone.webp` has two rows. The guesser holds a landscape phone facing a friend. The turquoise screen reads ELEPHANT for Am I a Bin? and the pink screen reads TOASTER for Loud & Wrong. Keep both faces, hands and the whole word in frame.
 - `assets/at-the-table.webp` has three rows. Three raccoons escape in the Getaway van. A speaker faces reporters with tickets to their own funeral in Damage Control. In The Fine Print, a hero discovers the downside of flying indoors.
+
+## Animated practice scenes
+
+Original OpenAI imagegen illustrations commissioned for these tutorials. Each WebP is a 900 × 900 three-by-three contact sheet encoded with cwebp at quality 82. Read left to right. The CSS crops individual squares. All dialogue, scores, button names and costs are live text.
+
+- `assets/crew.webp` shows the driver, partner and bike rider, the van, diamond and police, then flight, mind reading and barking.
+- `assets/cast.webp` shows the speaker, reporter and lawyer, describing, crouching and springing up, then the one-word gesture and phone handoff. The last square is unused.
+- `assets/rides.webp` shows the motorbike, sidecar and walk, indoor flight, a noisy takeoff and money, then the guesser and friends answering yes or no.
+
+The 26 panels are bundled locally. CSS animates the seat arrivals, score reveals, conversations, flips and gestures. In reduced motion mode the mime uses two stills side by side. Optional chimes use synthesized Web Audio tones. The rival reads the displayed line on request using an available local English speech voice. No recordings ship.

@@ -1,5 +1,7 @@
 // Controls are isolated from the live room. Rebuild the view from the same practice match after each tap.
 type GuideScreen = {
+  resetLabel?: string;
+  replay?: boolean;
   pendingAction?: string;
   role: string;
   cue: string;
@@ -20,15 +22,15 @@ function rideLesson(round: number): GuideScreen {
 
   const finalDeal =
     holder === 2
-      ? "You have the diamond. Two friends offer you the last van seat. The bike rider says they’ll walk. What will you do?"
+      ? "You have the diamond. Your partner wants you in the van. The bike rider says they’ll walk. Who can you trust?"
       : (holder === -1
           ? "The diamond is gone."
           : practiceNames[holder] + " has the diamond.") +
-        " Two friends offer you the last van seat. The bike rider says they’ll walk. What will you do?";
+        " Your partner is in the van. The bike rider plans to walk. What will you do?";
   const prompts = [
     "Try tapping Van, then Lock Van. Or break the deal. The clock is paused.",
-    "Your partner and the driver promise to take the van. The driver looks shifty. Would you risk your Double Cross?",
-    "The driver offers you a sidecar seat. The bike rider whispers, “Stay out of the van. It’s crawling with cops.”",
+    "Your partner is in. Do you trust the driver or risk your Double Cross?",
+    "The driver offers you a sidecar seat. Only the bike rider knows where the police are. Do you believe them?",
     allowed
       ? "Your partner has the diamond. They offer you the sidecar. Will you take it?"
       : "Your partner has the diamond. They know you already spent your Double Cross. Do you trust their offer of a sidecar seat?",
@@ -53,26 +55,14 @@ function rideLesson(round: number): GuideScreen {
         " to see your score, or change your ride.";
   }
   return {
+    replay: ride.locked,
     pendingAction: ride.choice && !ride.locked ? "commit" : undefined,
     role: "Your phone",
     cue,
     draw() {
-      if (ride.locked) {
-        const lines = result.routes.map(
-          (r, j) =>
-            practiceNames[j] +
-            " · " +
-            plan.offers[r - 1].name +
-            (result.crossed[j] ? " (Double Cross)" : "") +
-            " +" +
-            result.points[j],
-        );
-        return scene(
-          "Round " + round + " · You earned " + result.points[2],
-          ...lines,
-        );
-      }
+      if (ride.locked) return escapeComic(plan, result);
       return (
+        crewTalk(round, history) +
         `<section class="heist"><div class="pulse"><b>Round ${round} / 5</b><strong>Paused</strong></div>${rideControls(plan, prev?.hot[2] ?? false, allowed, ride.choice, allowed && ride.armed, true)}</section>` +
         (round > 1 && allowed ? "<p>You still have your Double Cross.</p>" : "")
       );
@@ -180,16 +170,19 @@ function cardLesson(): GuideScreen {
       : binQuestion(game)
     : "Tap a card to correct it before you pass the phone.";
   return {
+    resetLabel: loud && guidePage === 3 ? "Reset marks" : "Reset turn",
     role: loud ? "Giving clues" : "What you see",
     cue: rehearsal.feedback || fallback,
     draw() {
       if (game.current) return card(game, 45);
       const cost = game.risk
         ? hits >= 4
-          ? "You won the dare. Add 2 points."
-          : "You missed the dare. Lose 1 point, down to zero."
+          ? `${hits} correct + 2 for the dare = ${resultPoints(game)} points.`
+          : hits === 0
+            ? "No correct answers. The dare can’t take you below zero."
+            : `${hits} correct − 1 for missing the dare = ${resultPoints(game)}.`
         : "";
-      return `<div class="standings"><b>${loud ? "The Rats" : "Your group"}</b><b>+${resultPoints(game)} this turn</b></div>${cost}<div class="review">${reviewCards(game)}</div>`;
+      return `<div class="standings">${loud && game.risk ? '<span class="dareMark">Dare</span>' : ""}<b>${loud ? "The Rats" : "Your group"}</b><b>+${resultPoints(game)} this turn</b></div>${cost}<div class="review">${reviewCards(game)}</div>`;
     },
     tap(action) {
       rehearsal.feedback = "";
@@ -401,6 +394,7 @@ function reporterLesson(phase: "prep" | "drop" | "vote"): GuideScreen {
       switch (action) {
         case "dc-swap":
           s.alternate = !s.alternate;
+          rehearsal.defence = null;
           break;
         case "dc-lawyer":
           s.lawyer = !s.lawyer;
@@ -434,10 +428,12 @@ function reporterLesson(phase: "prep" | "drop" | "vote"): GuideScreen {
     reset() {
       if (phase === "prep") {
         s.alternate = false;
+        rehearsal.defence = null;
         s.lawyer = false;
         s.air = false;
       }
       if (phase === "drop") {
+        rehearsal.defence = null;
         s.bet = false;
         s.riskChosen = false;
         s.published = null;

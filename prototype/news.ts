@@ -19,9 +19,6 @@ function newsGuide(): GuideStep[] {
   const lawyer = s.alternate
     ? "My client only charged people who wanted their coats back."
     : "My client was just trying to cover the cost of the flowers.";
-  const twist = s.alternate
-    ? "Your own mother is still waiting to get out."
-    : "You arrived late to your own funeral.";
   const reply = s.alternate
     ? "Mum’s on the guest list twice. She still owes me for the second exit."
     : "Of course I was late. I was outside checking tickets. Half of you tried to get in on a family discount.";
@@ -79,10 +76,14 @@ function newsGuide(): GuideStep[] {
     },
     {
       title: "Breaking news",
-      picture: `<div class="dc">${bulletin("Breaking news · Explain this too", twist, "dcBreak")}${bulletin("You defend", caseHeadline(s))}</div>`,
+      picture: pressExchange,
       caption:
         "Everyone sees a twist halfway through your defence. Explain it without contradicting what you’ve already said.",
-      detail: `You reply, “${reply}” Reporters can keep interrupting until the buzzer.`,
+      detail:
+        (rehearsal.defence === null
+          ? `One way out of this mess is to say, “${reply}” `
+          : "") +
+        "In a real case there are no multiple-choice answers. Improvise with what you’ve heard. The reporters can keep interrupting until the buzzer.",
     },
     {
       title: "Who made you laugh?",

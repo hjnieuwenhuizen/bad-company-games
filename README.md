@@ -58,7 +58,9 @@ That’s round one. Four escapes left. A diamond to steal. Who’s getting back 
 
 ## Pick a game
 
-Filter the shelf by group size, mood or time. Tap **How to play** below **Start game** for a full-screen walkthrough. Try the controls, tap **Read on** to see the rest of a step, or pick a topic from **All steps**. Your choices carry through to the score. You can also read straight through and let the guide fill in the moves you skip. The practice clock stays paused. Hosts and QR guests can open them in the lobby before marking themselves ready.
+Filter the shelf by group size, mood or time. Tap **How to play** below **Start game** for a full-screen walkthrough. Try the controls, tap **Read on** to see the rest of a step, or pick a topic from **All steps**. Your choices carry through to the score. You can also read straight through and let the guide fill in the moves you skip. Practice waits for you. Loud & Wrong also offers a separate 20-second turn that starts only when you ask. Hosts and QR guests can open a guide in the lobby before marking themselves ready.
+
+Try walking away with the diamond in Getaway or switching powers after the cards flip in The Fine Print. In Damage Control, choose an excuse and see what the reporter asks next. In Am I a Bin?, take the guesser’s seat and narrow down a hidden animal. You can replay animated reveals without changing your choices. Sounds are off by default. The rival’s pitch can be read aloud on devices with a local English voice.
 
 ### One phone each
 

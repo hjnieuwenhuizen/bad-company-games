@@ -65,10 +65,10 @@ test("the main action always starts setup, with an optional illustrated guide be
     click("guide-open");
     assert.ok(d.querySelector("dialog.guide[open]"));
     assert.ok(d.querySelector('[data-do="guide-prev"]').disabled);
-    const pages = { 0: 9, 1: 7, 2: 9, 7: 6, 8: 6 }[id];
-    assert.ok(d.querySelector(".picture .lessonArt[role=img]"));
+    const pages = { 0: 9, 1: 7, 2: 9, 7: 7, 8: 7 }[id];
+    assert.ok(d.querySelector(".picture [role=img]"));
     assert.match(
-      d.querySelector(".lessonArt").getAttribute("aria-label"),
+      d.querySelector(".picture [role=img]").getAttribute("aria-label"),
       /\w+ \w+/,
     );
     for (let i = 1; i <= pages; i++) {
@@ -855,7 +855,7 @@ test("Getaway teaches the diamond, police, betrayal, agenda and finale on all en
     has("diamond along with 6 points");
     click("guide-next");
     click("guide-next");
-    has("You finish with 29 points");
+    has("You finish with 22 points");
     click("guide-3");
     has("police recognise you");
     click("guide-next");
@@ -1262,7 +1262,7 @@ const essentialLessons = new Map([
       "diamond along with 6 points",
       "random player who scored",
       "Vehicles pay double",
-      "You finish with 29 points",
+      "You finish with 22 points",
       "tie for first",
     ],
   ],
@@ -1676,9 +1676,283 @@ test("Reset on the dare recap restores the original marks and keeps all five car
   click("guide-next");
   tryDemo(d, "correct-0");
   has("+2 this turn");
+  has("3 correct − 1 for missing the dare = 2.");
   tryDemo(d, "reset");
   has("+6 this turn");
+  has("4 correct + 2 for the dare = 6 points.");
   assert.equal(d.querySelectorAll(".demo .adjust").length, 5);
   click("guide-5");
   has("You win by 3");
+});
+
+test("The diamond changes hands on the last van, but walking keeps the bonus", (t) => {
+  const { d, click, has, run } = session(t, site);
+  click("open-0");
+  click("guide-open");
+  click("guide-7");
+  tryDemo(d, "ride-3");
+  tryDemo(d, "commit");
+  has("Your partner betrayed you");
+  has("Robbed");
+  const savedRides = run("JSON.stringify(rehearsal.rides)");
+  tryDemo(d, "replay");
+  assert.equal(run("JSON.stringify(rehearsal.rides)"), savedRides);
+  assert.match(d.querySelector(".passenger:has(.loot)").textContent, /Partner/);
+  assert.equal(
+    d.querySelector(".passenger:has(b) span:not(.ink)").textContent,
+    "Partner",
+  );
+  assert.equal(d.querySelectorAll(".passenger").length, 4);
+  click("guide-next");
+  has("You finish with 16 points");
+  has("Diamond +0");
+  click("guide-prev");
+  tryDemo(d, "reset");
+  tryDemo(d, "ride-4");
+  tryDemo(d, "commit");
+  has("You kept the diamond!");
+  click("guide-next");
+  has("You finish with 22 points");
+  assert.equal(run("votes.size"), 0);
+});
+
+test("Buy blind, see both catches, stay or switch, then start a separate seller duel", (t) => {
+  const { d, click, has, run } = session(t, site);
+  click("open-2");
+  for (const first of [1, 2])
+    for (const buy of [1, 2]) {
+      click("guide-open");
+      const art = () => d.querySelector(".pairArt");
+      assert.doesNotMatch(d.querySelector(".slide").innerHTML, /indoors|bark/i);
+      tryDemo(d, "buy-" + first);
+      has("Only indoors");
+      tryDemo(d, "replay");
+      assert.equal(run("rehearsal.tryBought"), null);
+      has("You bark out loud");
+      assert.equal(art().querySelectorAll(".powerPanel").length, 2);
+      tryDemo(d, "buy-" + buy);
+      has(first === buy ? "You stuck with" : "You switched to");
+      assert.equal(run("rehearsal.duel.favourite.pick"), null);
+      click("guide-next");
+      has("You’re seller B");
+      click("guide-3");
+      tryDemo(d, "pitch-1");
+      has("first hand");
+      tryDemo(d, "pitch-2");
+      has("three cats");
+      click("guide-next");
+      click("guide-prev");
+      has("three cats");
+      click("guide-0");
+      has(buy === 1 ? "fly upstairs" : "dog park");
+      tryDemo(d, "reset");
+      assert.doesNotMatch(art().textContent, /indoors|bark/);
+      click("guide-close");
+    }
+  assert.equal(run("votes.size"), 0);
+});
+
+test("The press follows the selected scandal, interruption, lawyer and all three excuses", (t) => {
+  const { d, click, has } = session(t, site);
+  click("open-1");
+  for (const alternate of [false, true])
+    for (const publish of [true, false]) {
+      click("guide-open");
+      click("guide-1");
+      if (alternate) tryDemo(d, "dc-swap");
+      if (publish) tryDemo(d, "dc-lawyer");
+      tryDemo(d, "dc-air");
+      click("guide-2");
+      tryDemo(d, publish ? "dc-drop" : "dc-wait");
+      click("guide-4");
+      const panel = () => d.querySelector(".demoScreen").textContent;
+      assert.equal(panel().includes("VIP"), publish);
+      assert.equal(panel().includes("Your lawyer"), publish);
+      const options = alternate
+        ? ["weekend package", "guest list", "bouncer"]
+        : ["family discount", "sandwiches", "hearse"];
+      for (const [i, line] of options.entries()) {
+        tryDemo(d, "excuse-" + i);
+        assert.ok(panel().includes(line));
+        if (!publish) has("Keep going");
+      }
+      click("guide-close");
+    }
+});
+
+test("Clue styles and a separate 20 second practice round handle navigation, timeouts and corrections", (t) => {
+  const { d, click, has, run } = session(t, site);
+  Object.defineProperty(d, "hidden", { value: false, configurable: true });
+  run("window.testNow=200;Date.now=()=>testNow");
+  const before = run("JSON.stringify(match)+seenWords.size");
+  click("open-7");
+  click("guide-open");
+  click("guide-4");
+  for (const [i, reason] of [
+    "Toast is part",
+    "is a word",
+    "two words",
+  ].entries()) {
+    tryDemo(d, "clue-" + i);
+    has(reason);
+  }
+  click("guide-6");
+  const end = () => run("rehearsal.sprint.game.endAt");
+  assert.equal(end(), 0);
+  tryDemo(d, "start");
+  assert.equal(end(), 20200);
+  has("20s");
+  tryDemo(d, "got");
+  tryDemo(d, "miss");
+  run("testNow+=5000;tick()");
+  has("15s");
+  click("guide-prev");
+  assert.equal(end(), 0);
+  click("guide-next");
+  has("Resume practice");
+  assert.equal(d.querySelector("[data-sprint]"), null);
+  tryDemo(d, "resume");
+  run("testNow+=15000;tick()");
+  has("You earned 1 of 5");
+  has("Time up");
+  tryDemo(d, "correct-2");
+  has("You earned 2 of 5");
+  tryDemo(d, "reset");
+  tryDemo(d, "start");
+  for (let i = 0; i < 5; i++) tryDemo(d, "got");
+  has("You earned 5 of 5");
+  assert.equal(
+    new Set(run("rehearsal.sprint.game.cards.map(c=>c.word)")).size,
+    5,
+  );
+  tryDemo(d, "reset");
+  tryDemo(d, "start");
+  Object.defineProperty(d, "hidden", { value: true, configurable: true });
+  run("tick()");
+  has("Resume practice");
+  assert.equal(end(), 0);
+  tryDemo(d, "resume");
+  click("guide-close");
+  assert.equal(end(), 0);
+  assert.equal(run("JSON.stringify(match)+seenWords.size"), before);
+});
+
+test("The guesser sees identical markup for eight secrets, can narrow each down and gets one last guess", (t) => {
+  const { d, click, has, run } = session(t, site);
+  click("open-8");
+  click("guide-open");
+  const before = run("JSON.stringify(match)+seenWords.size");
+  let blind;
+  for (const [id, yes] of Object.entries({
+    zebra: [1, 7],
+    tiger: [0, 1],
+    panda: [5, 7],
+    lion: [0],
+    giraffe: [3],
+    elephant: [2],
+    hippo: [6],
+    kangaroo: [4],
+  })) {
+    run(
+      'rehearsal.mystery=newMystery();rehearsal.mystery.game.current=byWordId.get("' +
+        id +
+        '")',
+    );
+    click("guide-6");
+    const panel = d.querySelector(".demo").innerHTML;
+    blind ??= panel;
+    assert.equal(panel, blind);
+    for (let i = 0; i < 8; i++) {
+      tryDemo(d, "ask-" + i);
+      assert.ok(
+        d
+          .querySelector(".speech")
+          .textContent.endsWith(yes.includes(i) ? "Yes." : "No."),
+      );
+      if (i === 3 && id === "tiger") {
+        tryDemo(d, "help");
+        has("Orange with black stripes");
+      }
+    }
+    has("Last guess");
+    has("1 still possible");
+    assert.equal(d.querySelector(".possibles").textContent.toLowerCase(), id);
+    tryDemo(d, "guess-" + (id === "hippo" ? "panda" : id));
+    has(
+      id === "hippo"
+        ? "You earned 0 points"
+        : id === "tiger"
+          ? "You earned 1 point"
+          : "You earned 2 points",
+    );
+  }
+  tryDemo(d, "reset");
+  assert.notEqual(run("rehearsal.mystery.game.current.id"), "kangaroo");
+  tryDemo(d, "guessMenu");
+  tryDemo(d, "guess-kangaroo");
+  has("7 questions left");
+  click("guide-prev");
+  click("guide-next");
+  has("7 questions left");
+  assert.equal(run("JSON.stringify(match)+seenWords.size"), before);
+});
+
+test("A pitch is opt-in, local, matches the visible catch and stops on navigation", (t) => {
+  const { d, run, click } = session(t, site);
+  const w = d.defaultView;
+  let spoken;
+  let cancelled = 0;
+  const voices = [
+    { lang: "en-US", localService: false },
+    { lang: "fr-FR", localService: true },
+  ];
+  w.SpeechSynthesisUtterance = class {
+    constructor(text) {
+      this.text = text;
+    }
+  };
+  w.speechSynthesis = {
+    getVoices: () => voices,
+    speak: (line) => {
+      spoken = line;
+    },
+    cancel: () => cancelled++,
+  };
+  click("open-2");
+  click("guide-open");
+  click("guide-3");
+  assert.equal(d.querySelector('[data-demo="listen"]'), null);
+  voices.push({ lang: "en-ZA", localService: true });
+  click("guide-prev");
+  tryDemo(d, "contract-2");
+  tryDemo(d, "sign");
+  click("guide-next");
+  assert.equal(spoken, undefined);
+  tryDemo(d, "listen");
+  assert.equal(spoken.voice, voices[2]);
+  assert.match(spoken.text, /quietly/);
+  assert.ok(d.querySelector(".speech").textContent.includes(spoken.text));
+  assert.equal(run("rehearsal.pitch"), null);
+  click("guide-next");
+  assert.equal(cancelled, 1);
+});
+test("The crew reveal returns to the score at the top even when Lock is below the fold", (t) => {
+  const { d, click, has } = session(t, site);
+  let location;
+  d.defaultView.HTMLElement.prototype.scrollIntoView = function (options) {
+    location = [this, options.block];
+  };
+  click("open-0");
+  click("guide-open");
+  click("guide-6");
+  tryDemo(d, "ride-2");
+  tryDemo(d, "betray");
+  tryDemo(d, "commit");
+  assert.equal(location[0], d.querySelector(".demo"));
+  assert.equal(location[1], "start");
+  has("Repeat bike");
+  has("Police −2");
+  has("That was your one Double Cross.");
+  tryDemo(d, "replay");
+  has("You stole the diamond!");
 });

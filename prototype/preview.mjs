@@ -63,6 +63,10 @@ const script = stripTypeScriptTypes(
     "\n" +
     read("practice.ts") +
     "\n" +
+    read("comic.ts") +
+    "\n" +
+    read("rehearsal.ts") +
+    "\n" +
     read("walkthrough.ts") +
     "\n" +
     read("tutorial.ts") +
@@ -81,7 +85,9 @@ const css =
   "\n" +
   read("fine.css") +
   "\n" +
-  read("walkthrough.css");
+  read("walkthrough.css") +
+  "\n" +
+  read("comic.css");
 const page = `<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
@@ -135,6 +141,9 @@ const assets = [
   "forehead.webp",
   "at-the-table.webp",
   "hold-the-phone.webp",
+  "crew.webp",
+  "cast.webp",
+  "rides.webp",
 ];
 const allowed = [
   "index.html",

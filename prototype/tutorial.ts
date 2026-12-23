@@ -178,7 +178,7 @@ function getawayGuide(): GuideStep[] {
       title: "Round 3 · Trust the tip?",
       picture: () => rideLesson(3),
       caption:
-        "From round 3, one player gets a private police tip each round. They can bluff. The police take 2 points from everyone who scores on the watched ride, down to zero. Walking avoids them.",
+        "From round 3, one player gets a private police tip each round. They can bluff. The police take 2 points from everyone who scores on the watched ride. You can’t earn less than zero. Walking avoids them.",
       detail:
         "If the police catch two honest riders in the sidecar, they take 2 of their 3 points, leaving 1 each. Here you must whisper your deals. Other games might ban the bike or pay 6 for walking alone.",
     },
@@ -187,9 +187,13 @@ function getawayGuide(): GuideStep[] {
       picture: () => rideLesson(4),
       caption:
         "One player gets a diamond. It’s worth 5 points to whoever holds it at the end. To steal it, share a van or sidecar with the holder, fill every seat exactly and be the only person to use Double Cross.",
-      detail: spent
-        ? "This round shows who can still betray. A passenger who sees you’ve spent yours can take your share. Walking guarantees a point."
-        : "This round shows who can still betray. You saved yours. Betray your partner in a full sidecar and you can take the diamond along with 6 points if the police miss you.",
+      detail: rehearsal.rides[3].locked
+        ? fourth.stolen[2]
+          ? "That was your one Double Cross. Your partner still has theirs. Now you need to keep the diamond for one more round."
+          : "The diamond is worth nothing until the end. Check who has it and who can still use Double Cross before you make your last deal."
+        : spent
+          ? "This round shows who can still betray. A passenger who sees you’ve spent yours can take your share. Walking guarantees a point."
+          : "This round shows who can still betray. You saved yours. Betray your partner in a full sidecar and you can take the diamond along with 6 points if the police miss you.",
       note: "If two riders betray each other, both get zero and the holder keeps the diamond. In some matches everyone gets a free use just this round, even if they spent theirs already.",
     },
     {
@@ -273,8 +277,7 @@ function binGuide(): GuideStep[] {
       ),
       caption:
         "Your friend holds the phone against their forehead with the screen facing you. You can see the word <b>Elephant</b>. They have to work out what it is by asking you yes or no questions.",
-      detail:
-        "They might ask, “Do I have four legs?” You say “Yes.” Then they ask, “Do I have stripes?” You say “No.” Keep the word a secret until they guess it.",
+      detail: binConversation(),
       note: "You’re all on one team. Everyone gets one turn to guess. With four players you need 4 points together.",
     },
     {
@@ -350,10 +353,20 @@ function binGuide(): GuideStep[] {
         ],
       },
     },
+    {
+      title: "Now you’re the guesser",
+      picture: mysteryLesson,
+      caption:
+        "New turn. Keep the screen in front of you for this solo example. We’ve hidden an animal and we’ll answer for your friend.",
+      detail:
+        "Watch the list shrink with each answer. A broad question can rule out several animals at once. A wrong guess uses a question too. After eight questions you get one last guess.",
+      note: "In the real game, hold the phone against your forehead. Ask your own questions out loud. Your friends answer and tap.",
+    },
   ];
 }
 function loudGuide(): GuideStep[] {
   const g = rehearsal.cards;
+  const sprint = rehearsal.sprint;
   const pts = resultPoints(g),
     total = pts + 7;
   return [
@@ -399,16 +412,12 @@ function loudGuide(): GuideStep[] {
             (rehearsal.filled === 1 ? " card" : " cards") +
             " for you. "
           : "") +
-        "Pass the phone to the other team. They get new cards and the same rule.",
+        "Pass the phone to the other team. They get new cards and the same rule." +
+        passScene(),
     },
     {
       title: "A new way to give clues",
-      picture: scene(
-        "How would you describe a toaster?",
-        "Round 1. “It makes bread jump.”",
-        "Round 2. Crouch down, then pop up with a ding.",
-        "Round 3. Say “Breakfast.” Wait for a guess before you try “Bread.”",
-      ),
+      picture: clueWorkshop,
       caption:
         "After both teams play, pick new guessers. In round two, act out the answer. Sounds are allowed, but you can’t say words. In round three, give one clue word per guess. Take turns so your team only gives one word at a time.",
       detail:
@@ -448,6 +457,16 @@ function loudGuide(): GuideStep[] {
           ],
         ],
       },
+    },
+    {
+      title: "Ready for a quick round?",
+      picture: sprintLesson,
+      caption: sprint.started
+        ? ""
+        : "Grab a teammate for a separate 20-second turn with five fresh cards. You give clues and tap. The real game gives you 45 seconds.",
+      detail: sprint.started
+        ? ""
+        : "The clock starts only when you tap Start. You can pause, or tap Finish to leave without playing.",
     },
   ];
 }
@@ -508,9 +527,12 @@ function tutorial(game: number): string {
   );
 }
 function closeGuide(restore = true): void {
+  stopPitch();
   if (!tour) return;
   sizeObserver?.disconnect();
   sizeObserver = undefined;
+  if (rehearsal.sprint.game.endAt)
+    sprintTap(rehearsal.sprint, "pause", Date.now());
   tour.close?.();
   tour.remove();
   tour = undefined;
@@ -525,7 +547,7 @@ function closeGuide(restore = true): void {
 
 function demoMarkup(screen: GuideScreen): string {
   // Keep example controls out of the document's live game and form handlers.
-  return `<div class="demoTop"><b>${screen.role} · Example</b>${button("reset", "Reset", "resetDemo")}</div>
+  return `<div class="demoTop"><b>${screen.role} · Example</b>${screen.replay ? button("replay", "Replay", "resetDemo playAgain", 'aria-label="Replay animation"') : ""}${button("reset", screen.resetLabel ?? "Reset", "resetDemo")}</div>
    <div class="demoCue" role="status" tabindex="-1">${screen.cue}${screen.pendingAction ? " Moving ahead also confirms this practice choice." : ""}</div>
    <div class="demoScreen">${screen.draw()}</div>`
     .replaceAll("data-do=", "data-demo=")
@@ -541,19 +563,43 @@ function tryControl(event: Event): void {
   event.stopPropagation();
   const action = el.dataset.demo;
   if (event.type === "click" && !action) return;
-  if (action === "reset") exampleScreen.reset();
-  else
+  if (
+    event instanceof MouseEvent &&
+    event.detail > 1 &&
+    (action === "got" || action === "miss" || action?.startsWith("buy-"))
+  )
+    return;
+  if (action === "replay") {
+    refreshPractice(action);
+    return;
+  }
+  if (action === "listen") {
+    exampleScreen.tap(action);
+    return;
+  }
+  if (action === "reset") {
+    stopPitch();
+    exampleScreen.reset();
+  } else
     exampleScreen.tap(
       action ??
         "seat-" + el.dataset.seat + "-" + (el as HTMLSelectElement).value,
     );
+  comicTone(action ?? "tap");
+  refreshPractice(action, el.dataset.seat);
+}
+function refreshPractice(action?: string, seat?: string): void {
+  if (!tour) return;
   const panel = tour.querySelector<HTMLElement>(".demo")!;
   const step = guideSteps(stage === "room" ? roomGame(table) : featured)[
     guidePage
   ];
   if (typeof step.picture !== "function") return;
   exampleScreen = step.picture();
+  const alreadyFlipped = !!panel.querySelector(".flipped");
   panel.innerHTML = demoMarkup(exampleScreen);
+  if (alreadyFlipped && action !== "replay")
+    panel.querySelector(".flipped")?.classList.add("settled");
   tour.querySelector<HTMLElement>(".lead")!.innerHTML = step.caption;
   tour.querySelector<HTMLElement>(".explain")!.innerHTML = explanation(
     step,
@@ -561,21 +607,41 @@ function tryControl(event: Event): void {
   );
   const focus =
     panel.querySelector<HTMLElement>(
-      action
-        ? `[data-demo="${action}"]:enabled`
-        : `[data-seat="${el.dataset.seat}"]`,
+      action ? `[data-demo="${action}"]:enabled` : `[data-seat="${seat}"]`,
     ) ?? panel.querySelector<HTMLElement>(".demoCue")!;
   focus.focus({ preventScroll: true });
-  panel.scrollIntoView?.({ block: "nearest" });
+  const reply =
+    action?.startsWith("pitch-") || action?.startsWith("excuse-")
+      ? panel.querySelector(".demoScreen>.comic:last-child")
+      : null;
+  const answer =
+    action?.startsWith("ask-") || action?.startsWith("guess-")
+      ? panel.querySelector(".speech")
+      : null;
+  // A long reveal can otherwise keep the old lock button's scroll position,
+  // leaving the player's own result above the viewport.
+  const reveal =
+    action === "commit" || action === "replay" || action?.startsWith("buy-");
+  (reply ?? answer ?? panel).scrollIntoView?.({
+    block: reveal ? "start" : "nearest",
+  });
 }
 
 function explanation(step: GuideStep, interactive: boolean): string {
   return [interactive ? undefined : step.caption, step.detail, step.note]
-    .filter(Boolean)
-    .map((line) => "<p>" + line + "</p>")
+    .filter((line): line is string => !!line)
+    .map((line) => (line.includes("<div") ? line : "<p>" + line + "</p>"))
     .join("");
 }
 function changeGuide(direction: string): void {
+  if (direction === "sound" && tour) {
+    soundEnabled = !soundEnabled;
+    comicTone("toggle");
+    const control = tour.querySelector("button.comicAudio")!;
+    control.setAttribute("aria-pressed", String(soundEnabled));
+    control.textContent = soundEnabled ? "Sound on" : "Sound off";
+    return;
+  }
   if (direction === "close") return closeGuide();
   if (direction === "more") {
     const viewport = tour?.querySelector<HTMLElement>(".tourScroll");
@@ -596,7 +662,10 @@ function changeGuide(direction: string): void {
   }
   if (!tour) return;
   const game = stage === "room" ? roomGame(table) : featured;
+  stopPitch();
   if (direction === "open") rehearsal = newPractice(game);
+  else if (rehearsal.sprint.game.endAt)
+    sprintTap(rehearsal.sprint, "pause", Date.now());
   if (
     (direction === "next" || Number(direction) > guidePage) &&
     exampleScreen?.pendingAction
@@ -620,6 +689,7 @@ function changeGuide(direction: string): void {
   tour.className = `guide g${game}`;
   tour.innerHTML = `<div class="tourBar">
     <div class="tourTitle">${coverArt(game)}<div><b id="tourTitle">${games[game].name}</b><span>How to play</span></div></div>
+    ${soundButton()}
     ${button("guide-close", "×", "tourClose", 'aria-label="Close tutorial"')}
     <div class="progress" aria-hidden="true">${steps.map((_, i) => `<i class="${i <= guidePage ? "filled" : ""}"></i>`).join("")}</div>
   </div>
@@ -637,6 +707,7 @@ function changeGuide(direction: string): void {
   </div>
   <div class="guideNav">${button("guide-prev", icon("left") + " Back", "guideBtn", guidePage === 0 ? "disabled" : "")}
   ${button("guide-next", last ? "Finish" : "Next " + icon("right"), "guideBtn forward")}</div>`;
+  if (direction === "next") comicTone("next");
   if (!tour.open) {
     if (tour.showModal) tour.showModal();
     else tour.setAttribute("open", "");

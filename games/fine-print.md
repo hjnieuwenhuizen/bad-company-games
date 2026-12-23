@@ -6,6 +6,8 @@ Sell a superpower. Your rival writes the small print. Can you get someone to swi
 
 Open The Fine Print on the shelf. Tap **Start game** and show the QR code. Each friend joins on their own phone. Choose a nickname, read the example and tap **I’m ready**. The host starts when everyone is ready.
 
+In **How to play**, tap a power as the buyer before either catch is visible. After the cards flip, stick or switch. That ends the buyer example. The next duel starts fresh with you as seller B. Your first purchase doesn’t decide what this new buyer will do.
+
 ## Try a duel
 
 1. **Pitch your power.** Your rival goes first and pitches flight. You pitch mind reading. “I’ll never lose at poker.” The buyer prefers flight and taps **Lock favourite**. At the same time, you each secretly choose a catch for the other seller’s power and tap **Lock catch**.

@@ -12,23 +12,22 @@ function fineGuide(): GuideStep[] {
       : "switched from " + liked + " to " + bought;
   return [
     {
-      title: "Would you buy the power to fly?",
-      picture: lessonArt(
-        2,
-        "A superhero trying to fly indoors hits a ceiling light.",
-      ),
+      title: "Which power would you buy?",
+      picture: firstPurchase,
       caption:
-        "Sounds great, until you find out it only works indoors. Two sellers each pitch a superpower, then reveal a catch they secretly chose for each other. Everyone else decides which power they’d actually buy.",
-      detail:
-        "You sell mind reading. Your rival sells flight. You want the buyer to choose you, especially if they liked flight at first. You’ll try both sides of the vote here. In the game you only see your own phone.",
+        "Two sellers each offer you a superpower. Pick a favourite, then find out what they left out of the pitch.",
+      detail: rehearsal.tryFirst
+        ? "Each seller secretly picked a catch for the other power. You can change your mind when you hear it."
+        : "Try the cards above or tap Next to see how the sellers set you up.",
+      note: "In the next example you’ll play a fresh duel as a seller.",
     },
     {
-      title: "Make your pitch",
+      title: "Now it’s your turn to sell",
       picture: () => offerLesson("favourite"),
       caption:
-        "Seller A gets one sentence to sell flight. “You’ll never sit in traffic again.” You’re seller B. Try “Read minds and you’ll never lose at poker.”",
+        "In this new duel, Seller A gets one sentence to sell flight. “You’ll never sit in traffic again.” You’re seller B. Try “Read minds and you’ll never lose at poker.”",
       detail:
-        "The buyer taps A or B, then <b>Lock favourite</b>. This first vote tells you which pitch worked. It’s still too early for anyone to score.",
+        "This is a friend’s screen. In a real game you only see yours. The buyer taps A or B, then <b>Lock favourite</b>. This first vote tells you which pitch worked. It’s still too early for anyone to score.",
       note:
         d.favourite.pick !== null
           ? undefined
@@ -47,9 +46,11 @@ function fineGuide(): GuideStep[] {
     },
     {
       title: "Can you still sell it?",
-      picture: `<div class="fpPair">${powerDeal("A", "Fly", clause, Number(favourite === 1))}${powerDeal("B", "Read minds", "You bark out loud", Number(favourite === 2))}</div>`,
-      caption: `The buyer liked ${liked}. Each seller reads the catch they chose for the other power. You announce that ${indoor ? "flight only works indoors" : "every takeoff is deafening"}. Your rival reveals that every time you read a mind, you bark out loud.`,
-      detail: `Both sellers get the same twist. Today the first use is free of the catch. Each gets one sentence to save the deal. Your rival says, “${indoor ? "Fly to Paris once." : "Sneak out quietly the first time. After that, make an entrance."}” You reply, “One poker game. One big win. No barking.” Once both have spoken, anyone can tap <b>Start final vote</b>.`,
+      picture: rescuePitch,
+      caption: `The buyer liked ${liked}. Read the catch you picked for flight aloud. ${indoor ? "“You can only fly indoors.”" : "“Every takeoff is deafening.”"} Your rival says, “Every time you read a mind, you bark out loud.”`,
+      detail:
+        "Both sellers get the same twist. Today the first use is free of the catch. You each get one sentence to save your deal. Once you’ve both spoken, anyone can tap <b>Start final vote</b>.",
+      note: "Try one of the pitches above or invent a better one. The buyer has the last word.",
     },
     {
       title: "How many sales will you make?",
