@@ -31,7 +31,7 @@ function pickExample(index: number): void {
   current.scrollIntoView?.({ block: "nearest" });
 }
 function roomGame(t?: RoomTable): number {
-  return t?.edition === 7 ? 2 : t?.edition === 6 ? 1 : 0;
+  return t?.edition === 8 ? 9 : t?.edition === 7 ? 2 : t?.edition === 6 ? 1 : 0;
 }
 
 let guidePage = 0;
@@ -483,6 +483,8 @@ function guideSteps(game: number): GuideStep[] {
       return loudGuide();
     case 8:
       return binGuide();
+    case 9:
+      return lineGuide();
     default:
       throw Error("Missing tutorial");
   }
@@ -614,8 +616,9 @@ function refreshPractice(action?: string, seat?: string): void {
     action?.startsWith("pitch-") || action?.startsWith("excuse-")
       ? panel.querySelector(".demoScreen>.comic:last-child")
       : null;
-  const answer =
-    action?.startsWith("ask-") || action?.startsWith("guess-")
+  const answer = action?.startsWith("line-")
+    ? panel.querySelector(".linePaper")
+    : action?.startsWith("ask-") || action?.startsWith("guess-")
       ? panel.querySelector(".speech")
       : null;
   // A long reveal can otherwise keep the old lock button's scroll position,

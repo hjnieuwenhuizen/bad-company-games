@@ -23,7 +23,14 @@ function newsText(file) {
   return JSON.stringify(data);
 }
 const script = stripTypeScriptTypes(
-  "const powerSource = " +
+  "const lineSource = " +
+    newsText("lines.txt") +
+    ";\nconst setupSource = " +
+    newsText("setups.txt") +
+    ";\n" +
+    read("lines.ts") +
+    "\n" +
+    "const powerSource = " +
     newsText("powers.txt") +
     ";\nconst clauseSource = " +
     newsText("clauses.txt") +
@@ -52,6 +59,10 @@ const script = stripTypeScriptTypes(
     read("press.ts") +
     "\n" +
     read("contracts.ts") +
+    "\n" +
+    read("uncalled.ts") +
+    "\n" +
+    read("uncalled-guide.ts") +
     "\n" +
     read("fine.ts") +
     "\n" +
@@ -87,7 +98,9 @@ const css =
   "\n" +
   read("walkthrough.css") +
   "\n" +
-  read("comic.css");
+  read("comic.css") +
+  "\n" +
+  read("uncalled.css");
 const page = `<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
@@ -144,6 +157,7 @@ const assets = [
   "crew.webp",
   "cast.webp",
   "rides.webp",
+  "uncalled.webp",
 ];
 const allowed = [
   "index.html",

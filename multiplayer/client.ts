@@ -23,6 +23,8 @@ import {
   broadcast,
   publish,
   verdict,
+  submitLine,
+  awardLine,
   begin,
   ballot,
   reveal,
@@ -100,7 +102,13 @@ export class Session {
             uid,
             name,
             size + 1,
-            edition === 7 ? { stock: 0 } : edition === 6 ? 0 : undefined,
+            edition === 8
+              ? { stock: 0, uncalled: true }
+              : edition === 7
+                ? { stock: 0 }
+                : edition === 6
+                  ? 0
+                  : undefined,
           ),
         );
       } catch (error) {
@@ -145,6 +153,23 @@ export class Session {
   }
   verdict(turn: number, seat: number): Promise<void> {
     return update(this.path(), verdict(turn, this.uid, seat));
+  }
+  async hand(turn: number, cards: number[]): Promise<number[]> {
+    const path = this.path("/hands/" + turn + "/" + this.uid);
+    const existing = await get(path);
+    if (existing.exists()) return existing.val();
+    await update(this.path(), { ["hands/" + turn + "/" + this.uid]: cards });
+    return cards;
+  }
+  submitLine(turn: number, card: number): Promise<void> {
+    return update(this.path(), submitLine(turn, this.uid, card));
+  }
+  async lines(turn: number): Promise<number[]> {
+    const snap = await get(this.path("/entries/" + turn));
+    return Object.keys(snap.val() ?? {}).map(Number);
+  }
+  award(turn: number, card: number): Promise<void> {
+    return update(this.path(), awardLine(turn, card));
   }
   finish(turn: number): Promise<void> {
     return update(this.path(), reveal(turn));

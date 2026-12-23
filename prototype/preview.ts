@@ -107,6 +107,15 @@ const games = [
     "",
     "Hold the phone to your forehead. Ask up to eight yes/no questions to figure out what you are. Everyone gets a turn.",
   ],
+  [
+    "Uncalled For",
+    4,
+    8,
+    10,
+    "Comedy",
+    "Keep a straight face.",
+    "Fill the blank. Make a friend read it aloud. Try to look innocent.",
+  ],
 ].map(([name, min, max, time, mood, line, pitch]) => ({
   name: String(name),
   min: Number(min),
@@ -189,12 +198,12 @@ function visible(): number[] {
   );
 }
 function riot(ids: number[], live: boolean): string {
-  return `<section class="shelf">${ids.map((i) => button("open-" + i, `<span class="cover">${coverArt(i)}<span class="sticker">${games[i].mood}</span><strong>${games[i].name}</strong></span><span class="foot"><span>${meta(i)}${live ? `<span class="devices">${isNetworkGame(i) ? "Multiplayer · 1 phone each" : "1 shared phone"}</span>` : ""}</span><span class="go">${icon("right")}</span></span>`, "box g" + i)).join("")}${live && ids.length > 1 ? button("random", icon("dice") + "Surprise me", "random") : ""}</section>`;
+  return `<section class="shelf">${ids.map((i) => button("open-" + i, `<span class="cover">${coverArt(i)}<span class="sticker">${games[i].mood}${i === 9 ? " · 18+" : ""}</span><strong>${games[i].name}</strong></span><span class="foot"><span>${meta(i)}${live ? `<span class="devices">${isNetworkGame(i) ? "Multiplayer · 1 phone each" : "1 shared phone"}</span>` : ""}</span><span class="go">${icon("right")}</span></span>`, "box g" + i)).join("")}${live && ids.length > 1 ? button("random", icon("dice") + "Surprise me", "random") : ""}</section>`;
 }
 function isNetworkGame(i: number): boolean {
-  return i === 2 || i === 1 || (i === 0 && !portableGame);
+  return i === 9 || i === 2 || i === 1 || (i === 0 && !portableGame);
 }
-const playable = [0, 1, 2, 7, 8];
+const playable = [0, 1, 2, 7, 8, 9];
 function inPlay(): number[] {
   const ids = visible();
   return playable.filter((id) => ids.includes(id));
@@ -221,11 +230,13 @@ function details(): string {
         "primary startGame",
       );
   const intro = online
-    ? featured === 2
-      ? "Pitch a superpower. Secretly give your rival’s power a ridiculous catch. Can you win over their buyers?"
-      : featured === 1
-        ? "Defend an absurd scandal. Friends interrupt with evidence. Vote for the funniest moment."
-        : "Host a room. Friends scan your QR code to join."
+    ? featured === 9
+      ? "<b>Adult humour · 18+</b><br>Finish a sentence in secret. The judge reads every answer aloud and picks the funniest. Everyone gets a turn to judge."
+      : featured === 2
+        ? "Pitch a superpower. Secretly give your rival’s power a ridiculous catch. Can you win over their buyers?"
+        : featured === 1
+          ? "Defend an absurd scandal. Friends interrupt with evidence. Vote for the funniest moment."
+          : "Host a room. Friends scan your QR code to join."
     : featured === 0
       ? "Everyone shows their choice with fingers. One phone keeps score."
       : featured === 7
@@ -233,7 +244,7 @@ function details(): string {
         : "Ask yes or no questions to guess the card on your forehead.";
   return `<section class="details playable">
     <div class="gameIntro">${coverArt(featured)}<div><small>${online ? "Multiplayer · 1 phone each" : "1 shared phone"}</small><h1>${g.name}</h1>${meta(featured)}</div></div>
-    <div class="gameBody"><p class="introLine">${intro}</p>${featured <= 2 ? "" : categoryPicker(chosenTheme)}${play}${tutorial(featured)}</div>
+    <div class="gameBody"><p class="introLine">${intro}</p>${featured !== 7 && featured !== 8 ? "" : categoryPicker(chosenTheme)}${play}${tutorial(featured)}</div>
   </section>`;
 }
 const roundTag = (): string =>
@@ -388,6 +399,8 @@ document.addEventListener("click", (event) => {
   )
     return;
   switch (action) {
+    case "line":
+      return lineAction(n);
     case "dc":
       return newsAction(n);
     case "onlineHost":

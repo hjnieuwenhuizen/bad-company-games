@@ -57,6 +57,7 @@ assert.deepEqual(
     "assets/crew.webp",
     "assets/cast.webp",
     "assets/rides.webp",
+    "assets/uncalled.webp",
     "assets/bangers.woff2",
     "assets/bold.woff2",
     "assets/dm-sans.woff2",

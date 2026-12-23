@@ -14,8 +14,10 @@ export type Conference = {
   air?: Broadcast;
   leaks?: Record<string, Scoop>;
 };
-export type Catalogue = { stock: number };
+export type Catalogue = { stock: number; uncalled?: boolean };
+export type Award = { card: number; at: number };
 export type Table = {
+  awards?: Record<number, Award>;
   stock?: number;
   issue?: number;
   press?: Record<number, Conference>;
@@ -55,7 +57,7 @@ export function admission(
   const numbers = crypto.getRandomValues(new Uint32Array(dealTurns.length));
   return {
     ["rooms/" + code + "/deals/" + uid]:
-      typeof issue === "object"
+      typeof issue === "object" && !issue.uncalled
         ? clauseHand(seat)
         : issue !== undefined
           ? { 3: numbers[0] }
@@ -65,7 +67,13 @@ export function admission(
       ? {
           [path + "created"]: now,
           [path + "edition"]:
-            typeof issue === "object" ? 7 : issue === undefined ? 5 : 6,
+            typeof issue === "object"
+              ? issue.uncalled
+                ? 8
+                : 7
+              : issue === undefined
+                ? 5
+                : 6,
           ...(typeof issue === "object"
             ? { [path + "stock"]: issue.stock }
             : issue === undefined
@@ -106,6 +114,15 @@ export function publish(
 }
 export function verdict(turn: number, uid: string, seat: number): Command {
   return { ["picks/" + turn + "/" + uid]: seat, ["table/locks/" + uid]: turn };
+}
+export function submitLine(turn: number, uid: string, card: number): Command {
+  return {
+    ...verdict(turn, uid, card),
+    ...(card ? { ["entries/" + turn + "/" + card]: true } : {}),
+  };
+}
+export function awardLine(turn: number, card: number): Command {
+  return { ["table/awards/" + turn]: { at: now, card } };
 }
 export function reveal(turn: number): Command {
   return { ["table/ends/" + turn]: now };

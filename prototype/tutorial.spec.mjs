@@ -65,7 +65,7 @@ test("the main action always starts setup, with an optional illustrated guide be
     click("guide-open");
     assert.ok(d.querySelector("dialog.guide[open]"));
     assert.ok(d.querySelector('[data-do="guide-prev"]').disabled);
-    const pages = { 0: 9, 1: 7, 2: 9, 7: 7, 8: 7 }[id];
+    const pages = { 0: 9, 1: 7, 2: 9, 7: 7, 8: 7, 9: 5 }[id];
     assert.ok(d.querySelector(".picture [role=img]"));
     assert.match(
       d.querySelector(".picture [role=img]").getAttribute("aria-label"),
@@ -97,7 +97,8 @@ test("the main action always starts setup, with an optional illustrated guide be
     click("guide-close");
     assert.equal(d.activeElement, d.querySelector(".guideLaunch"));
     start.click();
-    if (id <= 2) {
+    if (id <= 2 || id === 9) {
+      if (id === 9) has("Host Uncalled For");
       if (id === 2) has("Host The Fine Print");
       if (id === 1) has("Host Damage Control");
       has("Create room & show QR");
@@ -1360,6 +1361,26 @@ const essentialLessons = new Map([
       "Missed it",
     ],
   ],
+  [
+    9,
+    [
+      "one phone each",
+      "starts as judge",
+      "45 seconds",
+      "four cards",
+      "Lock answer",
+      "pass or a timeout earns zero",
+      "without names",
+      "75 seconds",
+      "Award the point",
+      "no verdict means no points",
+      "1 point each",
+      "no extra points",
+      "After five seconds",
+      "join order",
+      "Tied leaders share the win",
+    ],
+  ],
 ]);
 test("Next alone teaches the rules on every shelf, host and guest path", (t) => {
   const { d, run, click } = session(t, site);
@@ -1369,14 +1390,16 @@ test("Next alone teaches the rules on every shelf, host and guest path", (t) => 
     "Add the new playable game's mechanic checklist",
   );
   for (const [id, lessons] of essentialLessons) {
-    for (const path of id <= 2 ? ["shelf", "host", "guest"] : ["shelf"]) {
+    for (const path of id <= 2 || id === 9
+      ? ["shelf", "host", "guest"]
+      : ["shelf"]) {
       if (path === "shelf") click("open-" + id);
       else
         run(
           'room={uid:"' +
             path +
             '",code:"FRESH234",now:()=>50};table={created:1,size:2,edition:' +
-            (id + 5) +
+            (id === 9 ? 8 : id + 5) +
             ',seats:{1:"host",2:"guest"},players:{host:"Sam",guest:"Jo"}};go("room")',
         );
       click("guide-open");
@@ -1955,4 +1978,99 @@ test("The crew reveal returns to the score at the top even when Lock is below th
   has("That was your one Double Cross.");
   tryDemo(d, "replay");
   has("You stole the diamond!");
+});
+
+test("Uncalled For hides names, carries every answer and pass through the judge's choice, and resets the round", (t) => {
+  const { d, click, has, run } = session(t, site + "#room=FRESH234&uncalled=1");
+  has("Uncalled For");
+  click("shelf");
+  click("open-9");
+  has("18+");
+  assert.equal(d.querySelector("#theme"), null);
+  click("guide-open");
+  click("guide-next");
+  for (const choice of [0, 1, 5, 6, 7]) {
+    const pile = [...new Set([2, choice, 5].filter(Boolean))];
+    for (const pick of pile) {
+      const tap = (a) => tryDemo(d, "line-" + a);
+      tryDemo(d, "reset");
+      tap(0);
+      has("Confirm pass");
+      tap(choice);
+      if (choice === 5)
+        assert.match(d.querySelector(".linePaper mark").textContent, /pigeon/);
+      tap("lock");
+      assert.equal(d.querySelector("[data-demo=line-lock]"), null);
+      click("guide-next");
+      for (const item of pile) {
+        tap("next");
+        assert.equal(
+          d.querySelector(".linePaper mark").textContent,
+          run("lineCards[" + (item - 1) + "]"),
+        );
+        assert.equal(d.querySelector(".lineTag"), null);
+      }
+      assert.ok(d.querySelector("[data-demo=line-award]").disabled);
+      tap(pick);
+      tap("award");
+      click("guide-next");
+      has(choice === pick ? "You earned 1 point" : "You earned 0 points");
+      has("Mum says he’d have wanted it streamed.");
+      if (choice === 5 && pick === 5) has("both played the pigeon");
+      click("guide-prev");
+      has("The judge has chosen");
+      click("guide-prev");
+    }
+  }
+  assert.equal(run("votes.size+deals.size"), 0);
+  click("guide-4");
+  click("example-0");
+  has("short-change");
+  click("example-1");
+  has("automatically");
+});
+
+test("Uncalled For keeps the judge out of the hand, replays stable draws and scores ten fresh matches at every size", (t) => {
+  const { run } = session(t, site);
+  assert.deepEqual(
+    Array.from(
+      run(
+        "[lineSetups.length,new Set(lineSetups.map(s=>s.phrase)).size,new Set(lineSetups.map(s=>s.tag)).size,lineCards.length,new Set(lineCards).size]",
+      ),
+    ),
+    [80, 80, 80, 640, 640],
+  );
+  assert.equal(
+    run(
+      'lineSetups.every(({phrase,tag})=>phrase.split("___").length===2&&tag.length>0)&&lineCards.every(a=>a.trim()===a&&!/[.!?]$/.test(a))',
+    ),
+    true,
+  );
+  for (let size = 4; size <= 8; size++) {
+    const stats = run(`(()=>{
+   const size=${size},ids=Array.from({length:size},(_,i)=>String(i));
+   const history=new Map(),awards={},seen=new Set(),scripts=new Set();
+   const points=ids.map(()=>0);
+   for(let n=1;n<=size*10;n++){
+    const judge=(n-1)%size, picks={};
+    if(judge===0)points.fill(0);
+    scripts.add(lineSetup(79,n,size).phrase);
+    for(let i=0;i<size;i++){
+      const draw=()=>lineHand(79,n,size,i,(i+1)*987654321,history);
+      const cards=draw();
+      if(cards.join()!=draw().join()||cards.length!==(i===judge?0:4)||new Set(cards).size!==cards.length)throw Error('bad hand');
+      if(cards.some(id=>id<1||id>640||seen.has(id)))throw Error('reused answer');
+      const offset=lineIndex(79,n,size)*8;
+      if(i!==judge && cards.filter(id=>id>offset&&id<=offset+4).length!==1)throw Error('missing paired card');
+      if(i!==judge)picks[i]=cards[(n+i)%4];
+    }
+    Object.values(picks).forEach(id=>seen.add(id));history.set(n,picks);
+    const card=picks[(judge+1)%size];awards[n]={card};
+    for(let i=0;i<size;i++)if(picks[i]===card)points[i]++;
+    for(const {id,total} of lineScores(ids,history,awards,n))if(points[Number(id)]!==total)throw Error('score drift');
+   }
+   return scripts.size;
+  })()`);
+    assert.equal(stats, size * 10);
+  }
 });

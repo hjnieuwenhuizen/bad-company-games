@@ -3,7 +3,7 @@ const portableGame = location.protocol === "file:";
 function roomLink(host: boolean, label: string, cls: string): string {
   if (onlineAvailable)
     return button(host ? "onlineHost" : "onlineJoin", label, cls);
-  return `<a class="${cls}" href="https://bad-company-games.web.app/#${host ? (featured === 2 ? "fine" : featured === 1 ? "press" : "host") : "join"}">${label}</a>`;
+  return `<a class="${cls}" href="https://bad-company-games.web.app/#${host ? (featured === 9 ? "uncalled" : featured === 2 ? "fine" : featured === 1 ? "press" : "host") : "join"}">${label}</a>`;
 }
 type RoomClient = typeof import("../multiplayer/client.ts");
 type RoomSession = import("../multiplayer/client.ts").Session;
@@ -58,13 +58,19 @@ function inviteUrl(code: string): string {
     location.origin +
     "/#room=" +
     code +
-    (featured === 2 ? "&fine=1" : featured === 1 ? "&press=1" : "")
+    (featured === 9
+      ? "&uncalled=1"
+      : featured === 2
+        ? "&fine=1"
+        : featured === 1
+          ? "&press=1"
+          : "")
   );
 }
 function roomForm(): string {
   const game = games[featured].name;
   return `<small>${isCreator || invitation ? game + " · " : ""}Online multiplayer</small><h1>${isCreator ? "Host " + game : "Join room"}</h1>
- <p>${isCreator ? "Choose a nickname to get your QR code. Have " + (featured !== 0 ? "2–7" : "3–7") + " friends scan it on their phones." : "Enter your nickname to join. Keep this phone with you for your secret choices."}</p>
+ <p>${isCreator ? "Choose a nickname to get your QR code. Have " + (games[featured].min === 3 ? "2–7" : "3–7") + " friends scan it on their phones." : "Enter your nickname to join. Keep this phone with you for your secret choices."}</p>
  <form id="room-form">${isCreator ? "" : `<label>Room code<input id="room-key" placeholder="8 characters" maxlength="9" autocapitalize="characters" autocomplete="off" value="${invitation}" required></label>`}
  <label>Your nickname<input id="alias" placeholder="e.g. Pickles" maxlength="16" autocomplete="off" required></label>
  <p class="hint">Use a nickname, not personal details. Room access expires after two hours.</p>
@@ -79,6 +85,7 @@ function exitRoom(forget = false, preserveHash = false): void {
   connected = false;
   pending = false;
   joining = false;
+  currentLine = newLineRound();
   clearHeist();
   resetNews();
   requestAfter = 0;
@@ -132,11 +139,13 @@ async function enterRoom(
       name,
       code,
       create,
-      create && featured === 2
-        ? { stock: fineStock() }
-        : create && featured === 1
-          ? nextIssue()
-          : undefined,
+      create && featured === 9
+        ? { stock: lineStock(), uncalled: true }
+        : create && featured === 2
+          ? { stock: fineStock() }
+          : create && featured === 1
+            ? nextIssue()
+            : undefined,
     );
     if (generation !== viewerGeneration) {
       if (!room) session.disconnect();
@@ -160,6 +169,14 @@ async function enterRoom(
           return stopRoom("Room closed. Start a new room.");
         const news = value.edition === 6;
         featured = roomGame(value);
+        if (value.edition === 8 && !table) {
+          inviteQr = api.qrCode(inviteUrl(session.code));
+          history.replaceState(null, "", inviteUrl(session.code));
+        }
+        const awarded =
+          !!value.turn &&
+          !!value.awards?.[value.turn] &&
+          !table?.awards?.[value.turn];
         const liveNow =
           news &&
           value.turn &&
@@ -170,7 +187,15 @@ async function enterRoom(
           !!value.turn &&
           !!value.ends?.[value.turn] &&
           !table?.ends?.[value.turn];
-        if (moved || revealed) {
+        if (moved || revealed || awarded) {
+          currentLine = newLineRound();
+          if (
+            moved &&
+            value.edition === 8 &&
+            value.turn &&
+            value.seats[1] === session.uid
+          )
+            keepLines(value, value.turn);
           contractChoice = null;
           if (
             value.edition === 7 &&
@@ -187,7 +212,7 @@ async function enterRoom(
           requestAfter = 0;
         }
         table = value;
-        render(moved || revealed || !!liveNow);
+        render(moved || revealed || awarded || !!liveNow);
         syncRoom();
       },
       error() {
@@ -244,7 +269,7 @@ function liveLobby(s: RoomSession, t: RoomTable): string {
   const canStart = host || s.now() >= t.created + 90000;
   const news = t.edition === 6,
     game = roomGame(t),
-    min = game ? 3 : 4;
+    min = games[game].min;
   const needsReady = (t.edition ?? 0) >= 5;
   const ready = t.ready?.[s.uid] === true;
   const seats = orderSeats(t);
@@ -285,8 +310,8 @@ function liveLobby(s: RoomSession, t: RoomTable): string {
         )
       : "";
   const help = needsReady ? "All players must be ready. " : "";
-  return `<h1>${host ? (game === 2 ? "Open for business" : news ? "Call the press" : "Assemble the crew") : "You’re in!"}</h1>
-  ${host ? invite : ""}
+  return `<h1>${host ? (game === 9 ? "Court is in session" : game === 2 ? "Open for business" : news ? "Call the press" : "Assemble the crew") : "You’re in!"}</h1>
+  ${game === 9 ? "<p>Uncalled For · Adult humour · 18+</p>" : ""}${host ? invite : ""}
   ${tutorial(game)}
   ${toggle}
   <div class="roll"><b>${needsReady ? total + " / " + t.size + " ready · " + min + "–8 players" : t.size + " / 8 seats"}</b>${roll}</div>
@@ -377,20 +402,28 @@ function onlineRoom(): string {
     fine = table.edition === 7;
   const body = !n
     ? liveLobby(room, table)
-    : fine
-      ? fineView(table, room, n)
-      : news
-        ? pressRoom(table, room, n)
-        : (table.edition ?? 0) >= 4
-          ? heistView(table, room.uid, room.now())
-          : table.ends?.[n]
-            ? liveResult(room, table, n)
-            : liveRound(room, table, n);
+    : table.edition === 8
+      ? lineView(table, room, n)
+      : fine
+        ? fineView(table, room, n)
+        : news
+          ? pressRoom(table, room, n)
+          : (table.edition ?? 0) >= 4
+            ? heistView(table, room.uid, room.now())
+            : table.ends?.[n]
+              ? liveResult(room, table, n)
+              : liveRound(room, table, n);
   const canClose =
     room.uid === table.seats[1] &&
     (!n ||
-      (n % (fine ? 2 * table.size : news ? table.size : 5) === 0 &&
-        table.ends?.[n]));
+      (n %
+        (fine
+          ? 2 * table.size
+          : news || table.edition === 8
+            ? table.size
+            : 5) ===
+        0 &&
+        (table.edition === 8 ? table.awards?.[n] : table.ends?.[n])));
   return `<small>${games[roomGame(table)].name} · ${room.code} · ${connected ? "Connected" : "Reconnecting…"}</small>
  ${body}<p id="notice" role="alert">${roomError}</p>${canClose ? button("close", "Close room for everyone", "link") : ""}`;
 }
@@ -446,7 +479,7 @@ function syncRoom(): void {
     if (
       !pending &&
       launch?.disabled &&
-      t.size >= (roomGame(t) ? 3 : 4) &&
+      t.size >= games[roomGame(t)].min &&
       lobbyReady(t) &&
       now >= t.created + 90000
     )
@@ -477,15 +510,23 @@ function syncRoom(): void {
   if (now >= requestAfter) {
     if ((t.edition ?? 0) >= 4) fetchDeals(s, t, n);
     for (
-      let turn = fine
-        ? n - ((n - 1) % (2 * t.size))
-        : news
-          ? n - speakerIndex(n, t.size)
-          : n - roundNumber(n) + 1;
+      let turn =
+        t.edition === 8
+          ? n - ((n - 1) % t.size)
+          : fine
+            ? n - ((n - 1) % (2 * t.size))
+            : news
+              ? n - speakerIndex(n, t.size)
+              : n - roundNumber(n) + 1;
       turn <= n;
       turn++
     ) {
-      if (!t.ends?.[turn] || votes.has(turn) || loadingVotes.has(turn))
+      if (
+        (t.edition === 8 && !t.awards?.[turn]) ||
+        !t.ends?.[turn] ||
+        votes.has(turn) ||
+        loadingVotes.has(turn)
+      )
         continue;
       loadingVotes.add(turn);
       void s
@@ -507,6 +548,7 @@ function syncRoom(): void {
         });
     }
   }
+  if (t.edition === 8) return syncLines(t, s, n);
   if (end) {
     const advance = document.querySelector<HTMLButtonElement>(
       '[data-do="advance"]',
@@ -585,7 +627,7 @@ function onlineAction(action: string): void {
         );
       break;
     case "launch":
-      if (n || t.size < (roomGame(t) ? 3 : 4) || !lobbyReady(t)) return;
+      if (n || t.size < games[roomGame(t)].min || !lobbyReady(t)) return;
       void roomCommand(
         () => s.start(1),
         "Check everyone is ready and try again.",
@@ -625,10 +667,17 @@ function onlineAction(action: string): void {
 function bootRoom(): void {
   if (!onlineAvailable) return;
   const params = new URLSearchParams(location.hash.slice(1));
-  featured = params.has("fine") ? 2 : params.has("press") ? 1 : 0;
+  featured = params.has("uncalled")
+    ? 9
+    : params.has("fine")
+      ? 2
+      : params.has("press")
+        ? 1
+        : 0;
   if (
     location.hash === "#fine" ||
     location.hash === "#press" ||
+    location.hash === "#uncalled" ||
     location.hash === "#host" ||
     location.hash === "#join"
   ) {
@@ -650,6 +699,7 @@ window.addEventListener("hashchange", () => {
     location.hash.startsWith("#room=") ||
     location.hash === "#fine" ||
     location.hash === "#press" ||
+    location.hash === "#uncalled" ||
     location.hash === "#host" ||
     location.hash === "#join"
   )

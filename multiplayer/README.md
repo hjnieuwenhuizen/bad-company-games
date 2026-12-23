@@ -1,10 +1,18 @@
 # Online rooms
 
-Firebase Hosting serves the game. The online module loads for Getaway, Damage Control and The Fine Print rooms on the two production origins. The local preview links to [the hosted game](https://bad-company-games.web.app/) with `#host`, `#press`, `#fine` and `#join` for setup. The downloadable HTML runs a shared-phone version of Getaway offline and links to the two other multiplayer games online.
+Firebase Hosting serves the game. The online module loads for Getaway, Damage Control, The Fine Print and Uncalled For rooms on the two production origins. The local preview links to [the hosted game](https://bad-company-games.web.app/) with `#host`, `#press`, `#fine`, `#uncalled` and `#join` for setup. The downloadable HTML runs a shared-phone version of Getaway offline and links to the three other multiplayer games online.
 
 ## Version compatibility
 
-Refresh phones before starting a new room with v0.9.0. Edition 7 selects The Fine Print. Edition 6 selects Damage Control. Edition 5 remains Getaway. All three require readiness. Existing seats can finish older heists. Current clients check the lobby edition when joining by code. The illustrated examples do not submit moves.
+Refresh phones before starting a new room with v0.14.0. Edition 7 selects The Fine Print. Edition 6 selects Damage Control. Edition 5 remains Getaway. Edition 8 selects Uncalled For. All four require readiness. Existing seats can finish older heists. Current clients check the lobby edition when joining by code. The illustrated examples do not submit moves.
+
+## Uncalled For
+
+[Uncalled For](../games/uncalled-for.md) uses 4–8 seats. Edition 8 freezes four distinct card IDs per writer and round, readable only by that writer. A submission locks the seat and records the choice and anonymous entry together. The judge can read the deduplicated entries after submissions close. Only the judge can award a submitted line during judging. An empty pile or expired verdict allows a zero award. Author identities open to the room only after the award. Rounds advance after five seconds.
+
+Rules enforce pack membership and the stored hand. A modified client can bias its initial hand within a pack. The host controls the public starting index. Rules also reject earlier submissions within the match. Shuffle quality and the mix of tailored and wildcard options rely on trusted clients. Keep card IDs and setup order stable for active rooms.
+
+Run `multiplayer/uncalled.spec.ts` and `prototype/uncalled-room.spec.mjs` separately under the Realtime Database emulator. The first checks permissions, a full eight-seat game and start of a rematch. The second uses the packaged UI with four simulated phones, a reconnect and a unanimous pass.
 
 ## The Fine Print
 

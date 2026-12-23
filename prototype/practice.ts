@@ -16,6 +16,7 @@ type PracticeDuel = Record<
   { pick: number | null; locked: boolean }
 >;
 type Practice = {
+  joke: LinePractice;
   tryFirst: number | null;
   tryBought: number | null;
   pitch: number | null;
@@ -46,6 +47,7 @@ function practiceRide(): PracticeRide {
 function newPractice(id: number): Practice {
   const ballot = () => ({ pick: null, locked: false });
   return {
+    joke: newLinePractice(),
     tryFirst: null,
     tryBought: null,
     pitch: null,

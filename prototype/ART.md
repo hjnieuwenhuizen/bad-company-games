@@ -34,3 +34,7 @@ Original OpenAI imagegen illustrations commissioned for these tutorials. Each We
 - `assets/rides.webp` shows the motorbike, sidecar and walk, indoor flight, a noisy takeoff and money, then the guesser and friends answering yes or no.
 
 The 26 panels are bundled locally. CSS animates the seat arrivals, score reveals, conversations, flips and gestures. In reduced motion mode the mime uses two stills side by side. Optional chimes use synthesized Web Audio tones. The rival reads the displayed line on request using an available local English speech voice. No recordings ship.
+
+## Uncalled For
+
+`assets/uncalled.webp` is an original illustration generated with OpenAI imagegen for this game. A snorting pink pig in a powdered judge’s wig reads a blank slip with a raised gavel on an acid-green halftone background. Encoded at 720 × 720 with cwebp quality 84. The shelf, reading screen and guide share it. All joke text and selections are rendered separately.

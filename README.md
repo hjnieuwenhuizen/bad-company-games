@@ -68,6 +68,7 @@ Try walking away with the diamond in Getaway or switching powers after the cards
 | --- | --- |
 | **[Getaway](games/getaway.md)**<br>4–8 players · 10 min | Make a deal out loud. You have 60 seconds to lock a ride in secret. Everyone reveals together. |
 | **[Damage Control](games/damage-control.md)**<br>3–8 players · 5–15 min | Explain why there was a horse in the lift. A friend produces a receipt for six more horses. Keep talking. You get 25 seconds to vote for the funniest moment. |
+| **[Uncalled For](games/uncalled-for.md)**<br>4–8 players · 10 min · 18+ | Finish an outrageous sentence with a private card. A rotating judge reads the answers anonymously and picks the funniest. [Host a room](https://bad-company-games.web.app/#uncalled) |
 | **[The Fine Print](games/fine-print.md)**<br>3–8 players · 10 min | Pitch a power. Write your rival’s catch. Buyers can switch after the reveal. Each vote lasts up to 40 seconds. |
 
 1. **Host**　Pick a game, tap **Start game**, enter a nickname and tap **Create room & show QR**.
@@ -116,7 +117,7 @@ npm ci
 npm run preview
 ```
 
-Room setup opens the live site. Only the deployed origins connect to real rooms. The standalone HTML runs Getaway Classic and both forehead games offline.
+Room setup opens the live site. Only the deployed origins connect to real rooms. The standalone HTML runs Getaway Classic and both forehead games offline. It links to the hosted rooms for all three comedy games.
 
 [Riot Club instructions](prototype/NOTES.md) · [Room access, expiry and tests](multiplayer/README.md) · [Game artwork](prototype/ART.md)
 
